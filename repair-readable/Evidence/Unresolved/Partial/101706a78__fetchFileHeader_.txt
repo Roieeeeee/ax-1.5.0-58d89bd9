@@ -1,0 +1,23 @@
+UNVERIFIED MECHANICAL TRANSCRIPT: not buildable source or an equivalent implementation.
+Original archive member: AXPro-src-full/AXPro/Classes/Partial.m
+Original IMP: 0x101706a78
+
+- (void *)_fetchFileHeader:(unsigned long long)_fetchFileHeader
+{
+    uint8_t frame[0x20];
+    uint64_t t_6a8c;
+    uint64_t t_6a94;
+    uint64_t t_6aa4;
+L_101706a78:;
+    uint64_t t_6a8c = (uint64_t)objc_msgSend$objectForKeyedSubscript:(self->_fileHeaders, a1, _fetchFileHeader);  /* 0x101706a8c */
+    uint64_t t_6a94 = (uint64_t)_objc_retainAutoreleasedReturnValue(t_6a8c);  /* 0x101706a94 */
+    if (t_6a94 == 0) goto L_101706ac4;  /* 0x101706a9c */
+L_101706aa0:;
+    uint64_t t_6aa4 = (uint64_t)objc_msgSend$zipCentralDirectoryFileHeaderValue(t_6a94, a1, _fetchFileHeader);  /* 0x101706aa4 */
+    _objc_release(t_6a94);  /* 0x101706ab0 */
+    return t_6aa4;  /* 0x101706ac0 */
+L_101706ac4:;
+    _objc_release(t_6a94);  /* 0x101706acc */
+    return 0x0;  /* 0x101706adc */
+}
+

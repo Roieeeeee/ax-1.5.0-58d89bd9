@@ -1,0 +1,16 @@
+0x1013c5b28: pacibsp  
+0x1013c5b2c: sub      sp, sp, #0x20
+0x1013c5b30: stp      x29, x30, [sp, #0x10]
+0x1013c5b34: add      x29, sp, #0x10
+0x1013c5b38: str      xzr, [sp, #8]
+0x1013c5b3c: adrp     x8, #0x10193c000
+0x1013c5b40: ldr      x1, [x8, #0xe60]   ; global 0x10193ce60
+0x1013c5b44: add      x3, sp, #8
+0x1013c5b48: mov      w4, #8
+0x1013c5b4c: bl       #0x1018dae44  -> _objc_msgSend
+0x1013c5b50: ldr      x8, [sp, #8]
+0x1013c5b54: cmp      w0, #0
+0x1013c5b58: csel     x0, x8, xzr, ne
+0x1013c5b5c: ldp      x29, x30, [sp, #0x10]
+0x1013c5b60: add      sp, sp, #0x20
+0x1013c5b64: retab    

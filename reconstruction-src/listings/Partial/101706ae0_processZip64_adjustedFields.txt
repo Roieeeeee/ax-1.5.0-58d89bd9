@@ -1,0 +1,211 @@
+0x101706ae0: pacibsp  
+0x101706ae4: sub      sp, sp, #0x90
+0x101706ae8: stp      x22, x21, [sp, #0x60]
+0x101706aec: stp      x20, x19, [sp, #0x70]
+0x101706af0: stp      x29, x30, [sp, #0x80]
+0x101706af4: add      x29, sp, #0x80
+0x101706af8: adrp     x8, #0x101930000
+0x101706afc: ldr      x8, [x8, #0xeb8]   ; global 0x101930eb8
+0x101706b00: ldr      x8, [x8]
+0x101706b04: stur     x8, [x29, #-0x28]
+0x101706b08: ldp      w9, w8, [x2, #0x14]
+0x101706b0c: ldur     w10, [x2, #0x2a]
+0x101706b10: ldrh     w11, [x2, #0x22]
+0x101706b14: ldrb     w12, [x0, #0x18]
+0x101706b18: cbz      w12, #0x101706d04
+0x101706b1c: cmn      w9, #1
+0x101706b20: ccmn     w8, #1, #4, ne
+0x101706b24: ccmn     w10, #1, #4, ne
+0x101706b28: mov      w12, #0xffff
+0x101706b2c: ccmp     w11, w12, #4, ne
+0x101706b30: b.ne     #0x101706d04
+0x101706b34: ldrh     w13, [x2, #0x1e]
+0x101706b38: cmp      w13, #3
+0x101706b3c: b.hi     #0x101706b98
+0x101706b40: adrp     x8, #0x10193e000
+0x101706b44: ldr      x19, [x8, #0x870]   ; global 0x10193e870
+0x101706b48: adrp     x8, #0x101930000
+0x101706b4c: ldr      x8, [x8, #0xd78]   ; global 0x101930d78
+0x101706b50: ldr      x8, [x8]
+0x101706b54: stur     x8, [x29, #-0x38]
+0x101706b58: adrp     x8, #0x10193e000
+0x101706b5c: ldr      x0, [x8, #0x650]   ; global 0x10193e650
+0x101706b60: mov      w8, #4
+0x101706b64: stp      x8, x13, [sp]
+0x101706b68: adrp     x2, #0x101936000
+0x101706b6c: add      x2, x2, #0xda8   ; global 0x101936da8
+0x101706b70: bl       #0x1018dbc20  -> objc_msgSend$stringWithFormat:
+0x101706b74: mov      x29, x29
+0x101706b78: bl       #0x1018daed4  -> _objc_retainAutoreleasedReturnValue
+0x101706b7c: mov      x20, x0
+0x101706b80: stur     x0, [x29, #-0x30]
+0x101706b84: adrp     x8, #0x10193e000
+0x101706b88: ldr      x0, [x8, #0x640]   ; global 0x10193e640
+0x101706b8c: sub      x2, x29, #0x30
+0x101706b90: sub      x3, x29, #0x38
+0x101706b94: b        #0x101706dc8
+0x101706b98: cmn      w8, #1
+0x101706b9c: cset     w12, eq
+0x101706ba0: lsl      w12, w12, #3
+0x101706ba4: add      w14, w12, #8
+0x101706ba8: cmn      w9, #1
+0x101706bac: csel     w12, w14, w12, eq
+0x101706bb0: add      w14, w12, #8
+0x101706bb4: cmn      w10, #1
+0x101706bb8: csel     w12, w14, w12, eq
+0x101706bbc: orr      w14, w12, #4
+0x101706bc0: mov      w15, #0xffff
+0x101706bc4: cmp      w11, w15
+0x101706bc8: csel     w14, w14, w12, eq
+0x101706bcc: ldrh     w12, [x2, #0x1c]
+0x101706bd0: add      x12, x2, x12
+0x101706bd4: add      x12, x12, #0x2e
+0x101706bd8: add      x13, x12, w13, uxtw #2
+0x101706bdc: ldrh     w16, [x12, #2]
+0x101706be0: add      x17, x16, #4
+0x101706be4: sub      x15, x13, x12
+0x101706be8: asr      x15, x15, #2
+0x101706bec: cmp      x17, x15
+0x101706bf0: b.hi     #0x101706c10
+0x101706bf4: ldrh     w15, [x12]
+0x101706bf8: cmp      w15, #1
+0x101706bfc: b.eq     #0x101706c68
+0x101706c00: add      x12, x17, x12
+0x101706c04: cmp      x13, x12
+0x101706c08: b.hi     #0x101706bdc
+0x101706c0c: b        #0x101706cfc
+0x101706c10: adrp     x8, #0x10193e000
+0x101706c14: adrp     x9, #0x101930000
+0x101706c18: ldr      x9, [x9, #0xd78]   ; global 0x101930d78
+0x101706c1c: ldr      x19, [x8, #0x870]
+0x101706c20: ldr      x8, [x9]
+0x101706c24: str      x8, [sp, #0x38]
+0x101706c28: adrp     x8, #0x10193e000
+0x101706c2c: ldr      x0, [x8, #0x650]   ; global 0x10193e650
+0x101706c30: ldrh     w8, [x12, #2]
+0x101706c34: stp      x15, x8, [sp]
+0x101706c38: adrp     x2, #0x101936000
+0x101706c3c: add      x2, x2, #0xdc8   ; global 0x101936dc8
+0x101706c40: bl       #0x1018dbc20  -> objc_msgSend$stringWithFormat:
+0x101706c44: mov      x29, x29
+0x101706c48: bl       #0x1018daed4  -> _objc_retainAutoreleasedReturnValue
+0x101706c4c: mov      x20, x0
+0x101706c50: str      x0, [sp, #0x40]
+0x101706c54: adrp     x8, #0x10193e000
+0x101706c58: ldr      x0, [x8, #0x640]   ; global 0x10193e640
+0x101706c5c: add      x2, sp, #0x40
+0x101706c60: add      x3, sp, #0x38
+0x101706c64: b        #0x101706dc8
+0x101706c68: cmp      w14, w16
+0x101706c6c: b.ne     #0x101706c80
+0x101706c70: cmn      w8, #1
+0x101706c74: b.eq     #0x101706cd8
+0x101706c78: add      x14, x12, #4
+0x101706c7c: b        #0x101706ce0
+0x101706c80: adrp     x8, #0x10193e000
+0x101706c84: adrp     x9, #0x101930000
+0x101706c88: ldr      x9, [x9, #0xd78]   ; global 0x101930d78
+0x101706c8c: ldr      x19, [x8, #0x870]
+0x101706c90: ldr      x8, [x9]
+0x101706c94: str      x8, [sp, #0x28]
+0x101706c98: adrp     x8, #0x10193e000
+0x101706c9c: ldr      x0, [x8, #0x650]   ; global 0x10193e650
+0x101706ca0: ldrh     w8, [x12, #2]
+0x101706ca4: stp      x14, x8, [sp]
+0x101706ca8: adrp     x2, #0x101936000
+0x101706cac: add      x2, x2, #0xde8   ; global 0x101936de8
+0x101706cb0: bl       #0x1018dbc20  -> objc_msgSend$stringWithFormat:
+0x101706cb4: mov      x29, x29
+0x101706cb8: bl       #0x1018daed4  -> _objc_retainAutoreleasedReturnValue
+0x101706cbc: mov      x20, x0
+0x101706cc0: str      x0, [sp, #0x30]
+0x101706cc4: adrp     x8, #0x10193e000
+0x101706cc8: ldr      x0, [x8, #0x640]   ; global 0x10193e640
+0x101706ccc: add      x2, sp, #0x30
+0x101706cd0: add      x3, sp, #0x28
+0x101706cd4: b        #0x101706dc8
+0x101706cd8: ldur     x8, [x12, #4]
+0x101706cdc: add      x14, x12, #0xc
+0x101706ce0: cmn      w9, #1
+0x101706ce4: b.eq     #0x101706d54
+0x101706ce8: cmn      w10, #1
+0x101706cec: b.eq     #0x101706d60
+0x101706cf0: mov      w15, #0xffff
+0x101706cf4: cmp      w11, w15
+0x101706cf8: b.eq     #0x101706d70
+0x101706cfc: cmp      x12, x13
+0x101706d00: b.eq     #0x101706d7c
+0x101706d04: mov      x19, #0
+0x101706d08: stp      x8, x9, [x3]
+0x101706d0c: str      x10, [x3, #0x10]
+0x101706d10: str      w11, [x3, #0x18]
+0x101706d14: ldur     x8, [x29, #-0x28]
+0x101706d18: adrp     x9, #0x101930000
+0x101706d1c: ldr      x9, [x9, #0xeb8]   ; global 0x101930eb8
+0x101706d20: ldr      x9, [x9]
+0x101706d24: cmp      x9, x8
+0x101706d28: b.ne     #0x101706e28
+0x101706d2c: mov      x0, x19
+0x101706d30: ldp      x29, x30, [sp, #0x80]
+0x101706d34: ldp      x20, x19, [sp, #0x70]
+0x101706d38: ldp      x22, x21, [sp, #0x60]
+0x101706d3c: add      sp, sp, #0x90
+0x101706d40: autibsp  
+0x101706d44: eor      x16, x30, x30, lsl #1
+0x101706d48: tbz      x16, #0x3e, #0x101706d50
+0x101706d4c: brk      #0xc471
+0x101706d50: b        #0x1018dad84
+0x101706d54: ldr      x9, [x14], #8
+0x101706d58: cmn      w10, #1
+0x101706d5c: b.ne     #0x101706cf0
+0x101706d60: ldr      x10, [x14], #8
+0x101706d64: mov      w15, #0xffff
+0x101706d68: cmp      w11, w15
+0x101706d6c: b.ne     #0x101706cfc
+0x101706d70: ldr      w11, [x14]
+0x101706d74: cmp      x12, x13
+0x101706d78: b.ne     #0x101706d04
+0x101706d7c: adrp     x8, #0x10193e000
+0x101706d80: ldr      x19, [x8, #0x870]   ; global 0x10193e870
+0x101706d84: adrp     x8, #0x101930000
+0x101706d88: ldr      x8, [x8, #0xd78]   ; global 0x101930d78
+0x101706d8c: ldr      x8, [x8]
+0x101706d90: str      x8, [sp, #0x18]
+0x101706d94: adrp     x8, #0x10193e000
+0x101706d98: ldr      x0, [x8, #0x650]   ; global 0x10193e650
+0x101706d9c: adrp     x2, #0x101936000
+0x101706da0: add      x2, x2, #0xe08   ; global 0x101936e08
+0x101706da4: bl       #0x1018dbc20  -> objc_msgSend$stringWithFormat:
+0x101706da8: mov      x29, x29
+0x101706dac: bl       #0x1018daed4  -> _objc_retainAutoreleasedReturnValue
+0x101706db0: mov      x20, x0
+0x101706db4: str      x0, [sp, #0x20]
+0x101706db8: adrp     x8, #0x10193e000
+0x101706dbc: ldr      x0, [x8, #0x640]   ; global 0x10193e640
+0x101706dc0: add      x2, sp, #0x20
+0x101706dc4: add      x3, sp, #0x18
+0x101706dc8: mov      w4, #1
+0x101706dcc: bl       #0x1018db7c0  -> objc_msgSend$dictionaryWithObjects:forKeys:count:
+0x101706dd0: mov      x29, x29
+0x101706dd4: bl       #0x1018daed4  -> _objc_retainAutoreleasedReturnValue
+0x101706dd8: mov      x21, x0
+0x101706ddc: adrp     x2, #0x101936000
+0x101706de0: add      x2, x2, #0xbe8   ; global 0x101936be8
+0x101706de4: mov      x0, x19
+0x101706de8: mov      x3, #0
+0x101706dec: mov      x4, x21
+0x101706df0: bl       #0x1018db7e0  -> objc_msgSend$errorWithDomain:code:userInfo:
+0x101706df4: mov      x29, x29
+0x101706df8: bl       #0x1018daed4  -> _objc_retainAutoreleasedReturnValue
+0x101706dfc: mov      x19, x0
+0x101706e00: mov      x0, x21
+0x101706e04: bl       #0x1018dae94  -> _objc_release
+0x101706e08: mov      x0, x20
+0x101706e0c: bl       #0x1018dae94  -> _objc_release
+0x101706e10: ldur     x8, [x29, #-0x28]
+0x101706e14: adrp     x9, #0x101930000
+0x101706e18: ldr      x9, [x9, #0xeb8]   ; global 0x101930eb8
+0x101706e1c: ldr      x9, [x9]
+0x101706e20: cmp      x9, x8
+0x101706e24: b.eq     #0x101706d2c
+0x101706e28: bl       #0x1018da534  -> ___stack_chk_fail

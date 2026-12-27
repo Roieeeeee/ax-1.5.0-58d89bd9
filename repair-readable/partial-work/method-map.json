@@ -1,0 +1,107 @@
+{
+  "classification": "independent-corrected-ordinary-zip-reader",
+  "binary_equivalence_claimed": false,
+  "methods": [
+    {
+      "selector": "partialZipWithURL:error:",
+      "sign": "+",
+      "source_address": "0x101705a04",
+      "replacement": "AXPartialZipReader convenience constructor; fileURL-only policy added"
+    },
+    {
+      "selector": "initWithURL:error:",
+      "sign": "-",
+      "source_address": "0x1017058b4",
+      "replacement": "calls initWithSize:reader:error:, all three stages required"
+    },
+    {
+      "selector": "_makeSynchronousRequest:returningResponse:error:",
+      "sign": "-",
+      "source_address": "0x101705a70",
+      "replacement": "not implemented; no networking in this replacement"
+    },
+    {
+      "selector": "_getBytesInRange:error:",
+      "sign": "-",
+      "source_address": "0x101705eac",
+      "replacement": "exact range callback and zero-length/overflow/short-read handling"
+    },
+    {
+      "selector": "_getMetadata",
+      "sign": "-",
+      "source_address": "0x1017060b4",
+      "replacement": "validates injected reader; size supplied by caller/local handle"
+    },
+    {
+      "selector": "_fetchEndOfCentralDirectory",
+      "sign": "-",
+      "source_address": "0x101706434",
+      "replacement": "AXZipLocateDirectory, nil NSError means success"
+    },
+    {
+      "selector": "_fetchCentralDirectory",
+      "sign": "-",
+      "source_address": "0x1017067d0",
+      "replacement": "AXZipLoadDirectory plus filename dictionary, owned buffers"
+    },
+    {
+      "selector": "files",
+      "sign": "-",
+      "source_address": "0x101706a70",
+      "replacement": "immutable array of entry paths, directory order"
+    },
+    {
+      "selector": "_fetchFileHeader:",
+      "sign": "-",
+      "source_address": "0x101706a78",
+      "replacement": "dictionary lookup returns owned AXZipEntry pointer"
+    },
+    {
+      "selector": "_processZip64:adjustedFields:",
+      "sign": "-",
+      "source_address": "0x101706ae0",
+      "replacement": "replaced by C adjust_zip64; explicit little-endian bounded fields"
+    },
+    {
+      "selector": "_fetchCompressedFile:error:",
+      "sign": "-",
+      "source_address": "0x101706e2c",
+      "replacement": "AXZipPayloadRange and exact read; central/local validation"
+    },
+    {
+      "selector": "_decompressFile:fileHeader:error:",
+      "sign": "-",
+      "source_address": "0x101707164",
+      "replacement": "stored/raw-deflate, sizes/CRC checked"
+    },
+    {
+      "selector": "getFileForPath:error:",
+      "sign": "-",
+      "source_address": "0x101707524",
+      "replacement": "lookup -> fetch -> decompress; NSError propagated"
+    },
+    {
+      "selector": "dealloc",
+      "sign": "-",
+      "source_address": "0x1017076d0",
+      "replacement": "AXZipClose and ARC, no explicit runtime .cxx_destruct selector"
+    },
+    {
+      "selector": "size",
+      "sign": "-",
+      "source_address": "0x101707738",
+      "replacement": "64-bit archive.size getter"
+    },
+    {
+      "selector": ".cxx_destruct",
+      "sign": "-",
+      "source_address": "0x101707740",
+      "replacement": "not written as Objective-C source method; ARC owns object lifetime"
+    }
+  ],
+  "limitations": [
+    "The original private network helper is intentionally absent.",
+    "Foundation adapter not compiled or executed on this Windows host.",
+    "Portable parser fixture tests do not establish original-binary equivalence."
+  ]
+}

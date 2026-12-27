@@ -1,0 +1,30 @@
+0x1010bda84: pacibsp  
+0x1010bda88: sub      sp, sp, #0x40
+0x1010bda8c: stp      x29, x30, [sp, #0x30]
+0x1010bda90: add      x29, sp, #0x30
+0x1010bda94: mov      x8, sp
+0x1010bda98: mov      x9, sp
+0x1010bda9c: movk     x9, #0x6ae1, lsl #48
+0x1010bdaa0: adrp     x10, #0x101930000
+0x1010bdaa4: ldr      x10, [x10, #0xe68]   ; global 0x101930e68
+0x1010bdaa8: pacda    x10, x9
+0x1010bdaac: str      x10, [sp]
+0x1010bdab0: adrp     x9, #0x1018eb000
+0x1010bdab4: ldr      d0, [x9, #0xd60]
+0x1010bdab8: str      d0, [sp, #8]
+0x1010bdabc: add      x8, x8, #0x10
+0x1010bdac0: adrp     x9, #0x1010bd000
+0x1010bdac4: add      x9, x9, #0xafc   ; global 0x1010bdafc
+0x1010bdac8: pacia    x9, x8
+0x1010bdacc: adrp     x8, #0x101933000
+0x1010bdad0: add      x8, x8, #0xcc0   ; global 0x101933cc0
+0x1010bdad4: stp      x9, x8, [sp, #0x10]
+0x1010bdad8: str      x0, [sp, #0x20]
+0x1010bdadc: strb     w2, [sp, #0x28]
+0x1010bdae0: adrp     x0, #0x101930000
+0x1010bdae4: ldr      x0, [x0, #0xed0]   ; global 0x101930ed0
+0x1010bdae8: mov      x1, sp
+0x1010bdaec: bl       #0x1018da754  -> _dispatch_async
+0x1010bdaf0: ldp      x29, x30, [sp, #0x30]
+0x1010bdaf4: add      sp, sp, #0x40
+0x1010bdaf8: retab    

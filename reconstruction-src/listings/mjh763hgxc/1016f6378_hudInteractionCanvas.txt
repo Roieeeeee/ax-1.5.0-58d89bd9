@@ -1,0 +1,13 @@
+0x1016f6378: pacibsp  
+0x1016f637c: stp      x29, x30, [sp, #-0x10]!
+0x1016f6380: mov      x29, sp
+0x1016f6384: adrp     x8, #0x10193e000
+0x1016f6388: ldrsw    x8, [x8, #0xc98]
+0x1016f638c: add      x0, x0, x8
+0x1016f6390: bl       #0x1018dae34  -> _objc_loadWeakRetained
+0x1016f6394: ldp      x29, x30, [sp], #0x10
+0x1016f6398: autibsp  
+0x1016f639c: eor      x16, x30, x30, lsl #1
+0x1016f63a0: tbz      x16, #0x3e, #0x1016f63a8
+0x1016f63a4: brk      #0xc471
+0x1016f63a8: b        #0x1018dad84

@@ -1,0 +1,71 @@
+0x1013b2d14: pacibsp  
+0x1013b2d18: sub      sp, sp, #0x70
+0x1013b2d1c: stp      x24, x23, [sp, #0x30]
+0x1013b2d20: stp      x22, x21, [sp, #0x40]
+0x1013b2d24: stp      x20, x19, [sp, #0x50]
+0x1013b2d28: stp      x29, x30, [sp, #0x60]
+0x1013b2d2c: add      x29, sp, #0x60
+0x1013b2d30: mov      x19, x2
+0x1013b2d34: mov      x20, x0
+0x1013b2d38: adrp     x8, #0x101f9e000
+0x1013b2d3c: add      x8, x8, #0x9c8   ; global 0x101f9e9c8
+0x1013b2d40: mov      w21, #0x98ba
+0x1013b2d44: movk     w21, #0xb451, lsl #16
+0x1013b2d48: str      x8, [sp, #0x28]
+0x1013b2d4c: adrp     x9, #0x101eb9000
+0x1013b2d50: ldr      w9, [x9, #0xe24]   ; global 0x101eb9e24
+0x1013b2d54: adrp     x10, #0x101eb9000
+0x1013b2d58: ldr      w10, [x10, #0xe28]   ; global 0x101eb9e28
+0x1013b2d5c: orr      w9, w9, w10
+0x1013b2d60: mov      w10, #0x629
+0x1013b2d64: movk     w10, #0x3d8, lsl #16
+0x1013b2d68: orr      w9, w9, w10
+0x1013b2d6c: mov      w10, #0x25cb
+0x1013b2d70: movk     w10, #0x5fb3, lsl #16
+0x1013b2d74: cmp      w9, w10
+0x1013b2d78: cset     w9, eq
+0x1013b2d7c: str      w9, [sp, #0x24]
+0x1013b2d80: ldr      x8, [x8, w9, uxtw #3]
+0x1013b2d84: adrp     x9, #0x101f9e000
+0x1013b2d88: add      x9, x9, #0x9d8   ; global 0x101f9e9d8
+0x1013b2d8c: str      x9, [sp, #0x18]
+0x1013b2d90: adrp     x9, #0x101eba000
+0x1013b2d94: add      x9, x9, #0x490   ; global 0x101eba490
+0x1013b2d98: str      x9, [sp, #8]
+0x1013b2d9c: mov      w9, #0xdf9a
+0x1013b2da0: str      w9, [sp, #4]
+0x1013b2da4: adrp     x22, #0x10193e000
+0x1013b2da8: mov      x17, #0xda0f
+0x1013b2dac: braa     x8, x17
+0x1013b2db0: ldp      x29, x30, [sp, #0x60]
+0x1013b2db4: ldp      x20, x19, [sp, #0x50]
+0x1013b2db8: ldp      x22, x21, [sp, #0x40]
+0x1013b2dbc: ldp      x24, x23, [sp, #0x30]
+0x1013b2dc0: add      sp, sp, #0x70
+0x1013b2dc4: retab    
+0x1013b2dc8: ldrsw    x8, [x22, #0xac4]
+0x1013b2dcc: add      x0, x20, x8
+0x1013b2dd0: mov      x1, x19
+0x1013b2dd4: bl       #0x1018daf14  -> _objc_storeStrong
+0x1013b2dd8: adrp     x8, #0x101eb9000
+0x1013b2ddc: ldr      w8, [x8, #0xe2c]   ; global 0x101eb9e2c
+0x1013b2de0: adrp     x9, #0x101eb9000
+0x1013b2de4: ldr      w9, [x9, #0xe30]   ; global 0x101eb9e30
+0x1013b2de8: and      w8, w8, w9
+0x1013b2dec: mov      w9, #0xc56c
+0x1013b2df0: movk     w9, #0x8b85, lsl #16
+0x1013b2df4: add      w9, w21, w9
+0x1013b2df8: add      w8, w8, w9
+0x1013b2dfc: mov      w9, #0x5033
+0x1013b2e00: movk     w9, #0x4932, lsl #16
+0x1013b2e04: cmp      w8, w9
+0x1013b2e08: cset     w23, lo
+0x1013b2e0c: ldrsw    x8, [x22, #0xac4]
+0x1013b2e10: add      x0, x20, x8
+0x1013b2e14: mov      x1, x19
+0x1013b2e18: bl       #0x1018daf14  -> _objc_storeStrong
+0x1013b2e1c: str      w23, [sp, #0x14]
+0x1013b2e20: ldr      x8, [sp, #0x18]
+0x1013b2e24: ldr      x8, [x8, w23, uxtw #3]
+0x1013b2e28: mov      x17, #0xda0f
+0x1013b2e2c: braa     x8, x17

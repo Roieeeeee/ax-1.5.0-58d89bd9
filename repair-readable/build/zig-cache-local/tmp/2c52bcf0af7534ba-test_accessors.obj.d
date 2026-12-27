@@ -1,0 +1,32 @@
+repair-readable\build\zig-cache-local\tmp\2c52bcf0af7534ba-test_accessors.obj: \
+  D:/tools/rea/analysis/ax-1.5.0-58d89bd9/repair-readable/tests/test_accessors.c \
+  D:/tools/rea/analysis/ax-1.5.0-58d89bd9/repair-readable/Readable/Portable/ax_accessors.h \
+  python-deps/ziglang/lib/include/stdbool.h \
+  python-deps/ziglang/lib/include/stddef.h \
+  python-deps/ziglang/lib/libc/include/any-windows-any/stddef.h \
+  python-deps/ziglang/lib/include/__stddef_header_macro.h \
+  python-deps/ziglang/lib/include/__stddef_ptrdiff_t.h \
+  python-deps/ziglang/lib/include/__stddef_size_t.h \
+  python-deps/ziglang/lib/include/__stddef_wchar_t.h \
+  python-deps/ziglang/lib/include/__stddef_null.h \
+  python-deps/ziglang/lib/include/__stddef_max_align_t.h \
+  python-deps/ziglang/lib/include/__stddef_offsetof.h \
+  python-deps/ziglang/lib/include/stdint.h \
+  python-deps/ziglang/lib/libc/include/any-windows-any/stdint.h \
+  python-deps/ziglang/lib/libc/include/any-windows-any/crtdefs.h \
+  python-deps/ziglang/lib/libc/include/any-windows-any/corecrt.h \
+  python-deps/ziglang/lib/libc/include/any-windows-any/_mingw.h \
+  python-deps/ziglang/lib/libc/include/any-windows-any/_mingw_mac.h \
+  python-deps/ziglang/lib/libc/include/any-windows-any/_mingw_secapi.h \
+  python-deps/ziglang/lib/include/vadefs.h \
+  python-deps/ziglang/lib/libc/include/any-windows-any/vadefs.h \
+  python-deps/ziglang/lib/libc/include/any-windows-any/sdks/_mingw_ddk.h \
+  python-deps/ziglang/lib/include/__stddef_wint_t.h \
+  python-deps/ziglang/lib/libc/include/any-windows-any/assert.h \
+  python-deps/ziglang/lib/libc/include/any-windows-any/stdio.h \
+  python-deps/ziglang/lib/libc/include/any-windows-any/corecrt_stdio_config.h \
+  python-deps/ziglang/lib/libc/include/any-windows-any/_mingw_off_t.h \
+  python-deps/ziglang/lib/libc/include/any-windows-any/swprintf.inl \
+  python-deps/ziglang/lib/libc/include/any-windows-any/sec_api/stdio_s.h \
+  python-deps/ziglang/lib/libc/include/any-windows-any/string.h \
+  python-deps/ziglang/lib/libc/include/any-windows-any/sec_api/string_s.h

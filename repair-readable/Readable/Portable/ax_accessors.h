@@ -1,0 +1,101 @@
+/* Host verification API: bounded raw-object spans, not Objective-C ABI. */
+#ifndef AX_ACCESSORS_H
+#define AX_ACCESSORS_H
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+typedef struct { double x,y; } AXPoint;
+typedef struct { double width,height; } AXSize;
+typedef struct { AXPoint origin; AXSize size; } AXRect;
+typedef struct { uint8_t *data; size_t size; } AXObjectView;
+
+bool AX_dTnjAbp1Sf_FuBL8tEQMw(AXObjectView object, double *out);
+bool AX_kpkFDE6wOK_sampleCount(AXObjectView object, uint64_t *out);
+bool AX_kpkFDE6wOK_setSampleCount(AXObjectView object, uint64_t value);
+bool AX_kpkFDE6wOK_qvlYiJY7kL(AXObjectView object, uint64_t *out);
+bool AX_kpkFDE6wOK_setQvlYiJY7kL(AXObjectView object, uint64_t value);
+bool AX_kpkFDE6wOK_cP4y5mpK1g(AXObjectView object, uint64_t *out);
+bool AX_kpkFDE6wOK_setCP4y5mpK1g(AXObjectView object, uint64_t value);
+bool AX_kpkFDE6wOK_Dau59untQd(AXObjectView object, uint64_t *out);
+bool AX_rmTXO2rDx2_h7fpNnqmVT(AXObjectView object, double *out);
+bool AX_rmTXO2rDx2_setH7fpNnqmVT(AXObjectView object, double value);
+bool AX_AppDelegate_menuContextId(AXObjectView object, uint32_t *out);
+bool AX_AppDelegate_setMenuContextId(AXObjectView object, uint32_t value);
+bool AX_AppDelegate_drawContextId(AXObjectView object, uint32_t *out);
+bool AX_AppDelegate_setDrawContextId(AXObjectView object, uint32_t value);
+bool AX_AppDelegate_menuWindowLevel(AXObjectView object, double *out);
+bool AX_AppDelegate_setMenuWindowLevel(AXObjectView object, double value);
+bool AX_BYG6trFgTr5X_AqXXIHrBtT(AXObjectView object, uint8_t *out);
+bool AX_BYG6trFgTr5X_NoAAdmo4AF(AXObjectView object, uint8_t *out);
+bool AX_BYG6trFgTr5X_yF6tV2qN8m(AXObjectView object, int64_t *out);
+bool AX_BYG6trFgTr5X_setYF6tV2qN8m(AXObjectView object, int64_t value);
+bool AX_BYG6trFgTr5X_KTT4uPa9Sv(AXObjectView object, uint64_t *out);
+bool AX_Qv8Kp2ZmR5_setTrojanMem(AXObjectView object, uint64_t value);
+bool AX_Qv8Kp2ZmR5_trojanMemIsStackFallback(AXObjectView object, uint8_t *out);
+bool AX_Qv8Kp2ZmR5_setTrojanMemIsStackFallback(AXObjectView object, uint8_t value);
+bool AX_Qv8Kp2ZmR5_trojanMemScratchOffset(AXObjectView object, uint64_t *out);
+bool AX_Qv8Kp2ZmR5_setTrojanMemScratchOffset(AXObjectView object, uint64_t value);
+bool AX_Qv8Kp2ZmR5_pid(AXObjectView object, int32_t *out);
+bool AX_Qv8Kp2ZmR5_setPid(AXObjectView object, int32_t value);
+bool AX_Qv8Kp2ZmR5_callThreadAddr(AXObjectView object, uint64_t *out);
+bool AX_Qv8Kp2ZmR5_setCallThreadAddr(AXObjectView object, uint64_t value);
+bool AX_Qv8Kp2ZmR5_trojanThreadAddr(AXObjectView object, uint64_t *out);
+bool AX_Qv8Kp2ZmR5_setTrojanThreadAddr(AXObjectView object, uint64_t value);
+bool AX_Nt4Xc9LsH7_cT9nL4pX7d(AXObjectView object, uint64_t *out);
+bool AX_AXHUDReusableLayerPool_usedCount(AXObjectView object, uint64_t *out);
+bool AX_AXHUDReusableLayerPool_setUsedCount(AXObjectView object, uint64_t value);
+bool AX_AXHUDCoreAnimationRenderer_commandIndex(AXObjectView object, uint64_t *out);
+bool AX_AXHUDCoreAnimationRenderer_setCommandIndex(AXObjectView object, uint64_t value);
+bool AX_AXHUDCoreAnimationRenderer_contentsScale(AXObjectView object, double *out);
+bool AX_AXHUDCoreAnimationRenderer_setContentsScale(AXObjectView object, double value);
+bool AX_AXHUDCoreAnimationRenderer_frameTime(AXObjectView object, double *out);
+bool AX_AXHUDCoreAnimationRenderer_setFrameTime(AXObjectView object, double value);
+bool AX_AXHUDCoreAnimationRenderer_frameActive(AXObjectView object, uint8_t *out);
+bool AX_AXHUDCoreAnimationRenderer_setFrameActive(AXObjectView object, uint8_t value);
+bool AX_gdr2sae1a_GZYY14bTff(AXObjectView object, uint8_t *out);
+bool AX_gdr2sae1a_renderingWithCoreAnimation(AXObjectView object, uint8_t *out);
+bool AX_gdr2sae1a_setRenderingWithCoreAnimation(AXObjectView object, uint8_t value);
+bool AX_gdr2sae1a_FoVmbOTwYg(AXObjectView object, int64_t *out);
+bool AX_gdr2sae1a_XlmGrRW4tK(AXObjectView object, uint8_t *out);
+bool AX_gdr2sae1a_hudPortraitSurfaceBounds(AXObjectView object, AXRect *out);
+bool AX_gdr2sae1a_setHudPortraitSurfaceBounds(AXObjectView object, AXRect value);
+bool AX_STPendingTouchAction_kind(AXObjectView object, uint8_t *out);
+bool AX_STPendingTouchAction_setKind(AXObjectView object, uint8_t value);
+bool AX_STPendingTouchAction_pointerID(AXObjectView object, int64_t *out);
+bool AX_STPendingTouchAction_setPointerID(AXObjectView object, int64_t value);
+bool AX_STPendingTouchAction_expirationTime(AXObjectView object, double *out);
+bool AX_STPendingTouchAction_setExpirationTime(AXObjectView object, double value);
+bool AX_mjfuey2a_XkgOA4SifX(AXObjectView object, int64_t *out);
+bool AX_mjfuey2a_fI1vRsjJUb(AXObjectView object, uint8_t *out);
+bool AX_mjfuey2a_setFI1vRsjJUb(AXObjectView object, uint8_t value);
+bool AX_mjfuey2a_orientationUpdateGeneration(AXObjectView object, uint64_t *out);
+bool AX_mjfuey2a_setOrientationUpdateGeneration(AXObjectView object, uint64_t value);
+bool AX_mjfuey2a_hudPortraitSurfaceBounds(AXObjectView object, AXRect *out);
+bool AX_mjfuey2a_setHudPortraitSurfaceBounds(AXObjectView object, AXRect value);
+bool AX_mjfuey2a_pvXRpldpj0(AXObjectView object, AXPoint *out);
+bool AX_mjfuey2a_setPvXRpldpj0(AXObjectView object, AXPoint value);
+bool AX_mjfuey2a_MPaLK2D4D2(AXObjectView object, uint8_t *out);
+bool AX_mjfuey2a_OOx4iQ38XZ(AXObjectView object, uint8_t *out);
+bool AX_mjfuey2a_Uv7m2Qx9Lp(AXObjectView object, uint64_t *out);
+bool AX_mjfuey2a_KErnPO9fuG(AXObjectView object, int64_t *out);
+bool AX_mjfuey2a_wHnWah4KEA(AXObjectView object, int64_t *out);
+bool AX_mjfuey2a_setWHnWah4KEA(AXObjectView object, int64_t value);
+bool AX_mjfuey2a_tmdeUrPHbN(AXObjectView object, AXPoint *out);
+bool AX_mjfuey2a_setTmdeUrPHbN(AXObjectView object, AXPoint value);
+bool AX_mjfuey2a_qv4m8nx2bk(AXObjectView object, uint8_t *out);
+bool AX_mjfuey2a_setQv4m8nx2bk(AXObjectView object, uint8_t value);
+bool AX_mjfuey2a_px7n3vq9mt(AXObjectView object, uint8_t *out);
+bool AX_mjfuey2a_setPx7n3vq9mt(AXObjectView object, uint8_t value);
+bool AX_mjh763hgxc_hudContentRequiresFullScreen(AXObjectView object, uint8_t *out);
+bool AX_mjh763hgxc_setHudContentRequiresFullScreen(AXObjectView object, uint8_t value);
+bool AX_mjh763hgxc_hudGeometryTransitionGeneration(AXObjectView object, uint64_t *out);
+bool AX_mjh763hgxc_setHudGeometryTransitionGeneration(AXObjectView object, uint64_t value);
+bool AX_mjh763hgxc_hudInteractionGeometryConfigured(AXObjectView object, uint8_t *out);
+bool AX_mjh763hgxc_setHudInteractionGeometryConfigured(AXObjectView object, uint8_t value);
+bool AX_mjh763hgxc_hudCompactGeometryApplied(AXObjectView object, uint8_t *out);
+bool AX_mjh763hgxc_setHudCompactGeometryApplied(AXObjectView object, uint8_t value);
+bool AX_mjh763hgxc_hudSurfaceBounds(AXObjectView object, AXRect *out);
+bool AX_mjh763hgxc_setHudSurfaceBounds(AXObjectView object, AXRect value);
+bool AX_Partial_size(AXObjectView object, uint64_t *out);
+
+#endif

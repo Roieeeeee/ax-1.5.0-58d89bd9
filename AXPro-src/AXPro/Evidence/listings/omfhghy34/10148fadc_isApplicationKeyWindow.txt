@@ -1,0 +1,53 @@
+0x10148fadc: sub      sp, sp, #0x30
+0x10148fae0: mov      w8, #0xef2
+0x10148fae4: movk     w8, #0xe57c, lsl #16
+0x10148fae8: mov      w9, #0xea00
+0x10148faec: movk     w9, #0x8343, lsl #16
+0x10148faf0: mov      w10, #0xaa11
+0x10148faf4: movk     w10, #0x2a2b, lsl #16
+0x10148faf8: adrp     x11, #0x101fd1000
+0x10148fafc: add      x11, x11, #0x9c0   ; global 0x101fd19c0
+0x10148fb00: str      x11, [sp, #0x28]
+0x10148fb04: str      wzr, [sp, #0x24]
+0x10148fb08: adrp     x11, #0x101fd1000
+0x10148fb0c: add      x11, x11, #0x9d0   ; global 0x101fd19d0
+0x10148fb10: str      x11, [sp, #0x18]
+0x10148fb14: adrp     x11, #0x101fd1000
+0x10148fb18: add      x11, x11, #0x8b0   ; global 0x101fd18b0
+0x10148fb1c: str      x11, [sp, #8]
+0x10148fb20: mov      w11, #0xc
+0x10148fb24: str      w11, [sp, #4]
+0x10148fb28: adrp     x11, #0x101fd1000
+0x10148fb2c: adrp     x12, #0x101fd1000
+0x10148fb30: mov      w13, #0xe679
+0x10148fb34: movk     w13, #0xbdf9, lsl #16
+0x10148fb38: mov      w14, #0x960d
+0x10148fb3c: movk     w14, #0xab16, lsl #16
+0x10148fb40: ldr      w15, [x11, #0x898]
+0x10148fb44: ldr      w16, [x12, #0x89c]
+0x10148fb48: sub      w15, w15, w16
+0x10148fb4c: orr      w15, w15, w13
+0x10148fb50: mvn      w16, w15
+0x10148fb54: bic      w17, w8, w15
+0x10148fb58: bic      w15, w15, w8
+0x10148fb5c: bic      w0, w8, w10
+0x10148fb60: bic      w1, w10, w8
+0x10148fb64: orr      w15, w17, w15
+0x10148fb68: orr      w17, w0, w1
+0x10148fb6c: eor      w15, w15, w17
+0x10148fb70: orn      w16, w16, w10
+0x10148fb74: orn      w15, w15, w16
+0x10148fb78: mvn      w16, w15
+0x10148fb7c: orn      w16, w16, w9
+0x10148fb80: orr      w15, w15, w9
+0x10148fb84: and      w15, w16, w15
+0x10148fb88: cmp      w15, w14
+0x10148fb8c: cset     w15, eq
+0x10148fb90: str      w15, [sp, #0x14]
+0x10148fb94: ldr      x16, [sp, #0x18]
+0x10148fb98: ldr      x15, [x16, w15, uxtw #3]
+0x10148fb9c: mov      x17, #0x803d
+0x10148fba0: braa     x15, x17
+0x10148fba4: mov      w0, #0
+0x10148fba8: add      sp, sp, #0x30
+0x10148fbac: ret      

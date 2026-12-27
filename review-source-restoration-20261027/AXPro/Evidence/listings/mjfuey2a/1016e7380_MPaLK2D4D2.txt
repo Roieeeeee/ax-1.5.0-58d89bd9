@@ -1,0 +1,73 @@
+0x1016e7380: sub      sp, sp, #0x30
+0x1016e7384: mov      w9, #0x7f25
+0x1016e7388: movk     w9, #0x805, lsl #16
+0x1016e738c: adrp     x8, #0x102077000
+0x1016e7390: add      x8, x8, #0x5b8   ; global 0x1020775b8
+0x1016e7394: str      x8, [sp, #0x28]
+0x1016e7398: adrp     x10, #0x102051000
+0x1016e739c: ldr      w10, [x10, #0xbd0]   ; global 0x102051bd0
+0x1016e73a0: adrp     x11, #0x102051000
+0x1016e73a4: ldr      w11, [x11, #0xbd4]   ; global 0x102051bd4
+0x1016e73a8: eor      w12, w10, w11
+0x1016e73ac: bic      w12, w11, w12
+0x1016e73b0: sub      w11, w11, w12, lsl #1
+0x1016e73b4: add      w10, w10, w11
+0x1016e73b8: mov      w11, #0x4b57
+0x1016e73bc: movk     w11, #0x4bb0, lsl #16
+0x1016e73c0: orr      w10, w10, w11
+0x1016e73c4: mov      w11, #0xa5fa
+0x1016e73c8: movk     w11, #0x3c73, lsl #16
+0x1016e73cc: add      w10, w10, w11
+0x1016e73d0: mov      w11, #0x4ea5
+0x1016e73d4: movk     w11, #0xbac2, lsl #16
+0x1016e73d8: umull    x10, w10, w11
+0x1016e73dc: lsr      x10, x10, #0x3f
+0x1016e73e0: mov      w11, #0x95b8
+0x1016e73e4: movk     w11, #0xa68f, lsl #16
+0x1016e73e8: cmp      w10, w11
+0x1016e73ec: cset     w10, lo
+0x1016e73f0: str      w10, [sp, #0x24]
+0x1016e73f4: ldr      x8, [x8, w10, uxtw #3]
+0x1016e73f8: adrp     x10, #0x102077000
+0x1016e73fc: add      x10, x10, #0x5c8   ; global 0x1020775c8
+0x1016e7400: str      x10, [sp, #0x18]
+0x1016e7404: adrp     x10, #0x102051000
+0x1016e7408: add      x10, x10, #0xe30   ; global 0x102051e30
+0x1016e740c: str      x10, [sp, #8]
+0x1016e7410: mov      w10, #0x2818
+0x1016e7414: str      w10, [sp, #4]
+0x1016e7418: mov      x17, #0x9902
+0x1016e741c: braa     x8, x17
+0x1016e7420: adrp     x8, #0x102051000
+0x1016e7424: ldr      w8, [x8, #0xbd8]   ; global 0x102051bd8
+0x1016e7428: adrp     x10, #0x102051000
+0x1016e742c: ldr      w10, [x10, #0xbdc]   ; global 0x102051bdc
+0x1016e7430: bic      w11, w10, w8
+0x1016e7434: bic      w12, w8, w10
+0x1016e7438: mul      w11, w12, w11
+0x1016e743c: and      w12, w8, w10
+0x1016e7440: orr      w8, w8, w10
+0x1016e7444: madd     w8, w8, w12, w11
+0x1016e7448: mov      w10, #0xc67e
+0x1016e744c: movk     w10, #0x5f53, lsl #16
+0x1016e7450: and      w8, w8, w10
+0x1016e7454: mov      w10, #0x3f79
+0x1016e7458: movk     w10, #0x4dc0, lsl #16
+0x1016e745c: add      w8, w8, w10
+0x1016e7460: mvn      w8, w8
+0x1016e7464: bic      w8, w8, w9
+0x1016e7468: mov      w10, #0x54ae
+0x1016e746c: movk     w10, #0x26ae, lsl #16
+0x1016e7470: cmn      w8, w10
+0x1016e7474: cset     w10, hs
+0x1016e7478: adrp     x8, #0x10193e000
+0x1016e747c: ldrsw    x8, [x8, #0xc48]
+0x1016e7480: ldrb     w8, [x0, x8]
+0x1016e7484: str      w10, [sp, #0x14]
+0x1016e7488: ldr      x11, [sp, #0x18]
+0x1016e748c: ldr      x10, [x11, w10, uxtw #3]
+0x1016e7490: mov      x17, #0x9902
+0x1016e7494: braa     x10, x17
+0x1016e7498: mov      x0, x8
+0x1016e749c: add      sp, sp, #0x30
+0x1016e74a0: ret      

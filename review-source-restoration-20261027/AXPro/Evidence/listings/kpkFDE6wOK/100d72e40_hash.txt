@@ -1,0 +1,19 @@
+0x100d72e40: ldp      x8, x9, [x0, #8]
+0x100d72e44: eor      x10, x8, #0xfffffffffffffffc
+0x100d72e48: and      x8, x10, x8
+0x100d72e4c: ldur     q0, [x0, #0x18]
+0x100d72e50: adrp     x10, #0x1018ec000
+0x100d72e54: ldr      q1, [x10, #0x9c0]
+0x100d72e58: ushl     v0.2d, v0.2d, v1.2d
+0x100d72e5c: adrp     x10, #0x1018ec000
+0x100d72e60: ldr      q1, [x10, #0x9d0]
+0x100d72e64: and      v0.16b, v0.16b, v1.16b
+0x100d72e68: ubfiz    x9, x9, #2, #0xa
+0x100d72e6c: mov      x10, v0.d[1]
+0x100d72e70: orr      x8, x9, x8
+0x100d72e74: fmov     x9, d0
+0x100d72e78: orr      x8, x8, x9
+0x100d72e7c: mvn      x8, x8
+0x100d72e80: bic      x8, x8, x10
+0x100d72e84: mvn      x0, x8
+0x100d72e88: ret      

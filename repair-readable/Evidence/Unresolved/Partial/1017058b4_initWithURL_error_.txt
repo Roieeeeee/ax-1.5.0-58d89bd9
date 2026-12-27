@@ -1,0 +1,62 @@
+UNVERIFIED MECHANICAL TRANSCRIPT: not buildable source or an equivalent implementation.
+Original archive member: AXPro-src-full/AXPro/Classes/Partial.m
+Original IMP: 0x1017058b4
+
+- (id)initWithURL:(id)initWithURL error:(void *)error
+{
+    uint8_t frame[0x50];
+    uint64_t r_5900;
+    uint64_t t_58e0;
+    uint64_t t_5928;
+    uint64_t t_5930;
+    uint64_t t_5948;
+    uint64_t t_5968;
+    uint64_t t_5970;
+    uint64_t t_5980;
+    uint64_t t_5988;
+    uint64_t t_5998;
+    uint64_t t_59a0;
+    uint64_t t_59b4;
+    uint64_t t_59d0;
+L_1017058b4:;
+    uint64_t t_58e0 = (uint64_t)_objc_retain(initWithURL);  /* 0x1017058e0 */
+    *(uint64_t *)(frame + 0x0) = self;  /* 0x1017058f0 */
+    *(uint64_t *)(frame + 0x8) = [Partial class];  /* 0x1017058f0 */
+    id r_5900 = [sp init:initWithURL];  /* 0x101705900 */
+    if (r_5900 == 0) goto L_1017059cc;  /* 0x101705908 */
+L_10170590c:;
+    _objc_storeStrong(r_5900 + 0x8, initWithURL);  /* 0x101705914 */
+    uint64_t t_5928 = (uint64_t)objc_msgSend$defaultSessionConfiguration(0x4008000000000230, initWithURL, initWithURL);  /* 0x101705928 */
+    uint64_t t_5930 = (uint64_t)_objc_retainAutoreleasedReturnValue(t_5928);  /* 0x101705930 */
+    objc_msgSend$sessionWithConfiguration:(initWithURL, initWithURL, t_5930);  /* 0x101705940 */
+    uint64_t t_5948 = (uint64_t)_objc_retainAutoreleasedReturnValue(0);  /* 0x101705948 */
+    *(uint64_t *)(r_5900 + 0x10) = t_5948;  /* 0x101705950 */
+    _objc_release(*(uint64_t *)(r_5900 + 0x10));  /* 0x101705958 */
+    _objc_release(t_5930);  /* 0x101705960 */
+    uint64_t t_5968 = (uint64_t)objc_msgSend$_getMetadata(r_5900, initWithURL, t_5930);  /* 0x101705968 */
+    uint64_t t_5970 = (uint64_t)_objc_retainAutoreleasedReturnValue(t_5968);  /* 0x101705970 */
+    if (t_5970 != 0) goto L_1017059ac;  /* 0x101705978 */
+L_10170597c:;
+    uint64_t t_5980 = (uint64_t)objc_msgSend$_fetchEndOfCentralDirectory(r_5900, initWithURL, t_5930);  /* 0x101705980 */
+    uint64_t t_5988 = (uint64_t)_objc_retainAutoreleasedReturnValue(t_5980);  /* 0x101705988 */
+    if (t_5988 != 0) goto L_1017059ac;  /* 0x101705990 */
+L_101705994:;
+    uint64_t t_5998 = (uint64_t)objc_msgSend$_fetchCentralDirectory(r_5900, initWithURL, t_5930);  /* 0x101705998 */
+    uint64_t t_59a0 = (uint64_t)_objc_retainAutoreleasedReturnValue(t_5998);  /* 0x1017059a0 */
+    if (t_59a0 == 0) goto L_1017059cc;  /* 0x1017059a8 */
+L_1017059ac:;
+    if (error == 0) goto L_1017059bc;  /* 0x1017059ac */
+L_1017059b0:;
+    uint64_t t_59b4 = (uint64_t)_objc_retainAutorelease(t_59a0, initWithURL, t_5930);  /* 0x1017059b4 */
+    *(uint64_t *)(error) = t_59b4;  /* 0x1017059b8 */
+L_1017059bc:;
+    _objc_release(t_59a0);  /* 0x1017059c0 */
+    goto L_1017059d8;  /* 0x1017059c8 */
+L_1017059cc:;
+    uint64_t t_59d0 = (uint64_t)_objc_retain(r_5900);  /* 0x1017059d0 */
+L_1017059d8:;
+    _objc_release(t_58e0);  /* 0x1017059dc */
+    _objc_release(r_5900);  /* 0x1017059e4 */
+    return t_59d0;  /* 0x101705a00 */
+}
+

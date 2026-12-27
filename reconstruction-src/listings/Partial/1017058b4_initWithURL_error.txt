@@ -1,0 +1,84 @@
+0x1017058b4: pacibsp  
+0x1017058b8: sub      sp, sp, #0x50
+0x1017058bc: stp      x24, x23, [sp, #0x10]
+0x1017058c0: stp      x22, x21, [sp, #0x20]
+0x1017058c4: stp      x20, x19, [sp, #0x30]
+0x1017058c8: stp      x29, x30, [sp, #0x40]
+0x1017058cc: add      x29, sp, #0x40
+0x1017058d0: mov      x21, x3
+0x1017058d4: mov      x22, x2
+0x1017058d8: mov      x20, x0
+0x1017058dc: mov      x0, x2
+0x1017058e0: bl       #0x1018daea4  -> _objc_retain
+0x1017058e4: mov      x19, x0
+0x1017058e8: adrp     x8, #0x10193e000
+0x1017058ec: ldr      x8, [x8, #0xa30]   ; global 0x10193ea30
+0x1017058f0: stp      x20, x8, [sp]
+0x1017058f4: adrp     x8, #0x10193c000
+0x1017058f8: ldr      x1, [x8, #0xc28]   ; global 0x10193cc28
+0x1017058fc: mov      x0, sp
+0x101705900: bl       #0x1018dae54  -> _objc_msgSendSuper2
+0x101705904: mov      x20, x0
+0x101705908: cbz      x0, #0x1017059cc
+0x10170590c: add      x0, x20, #8
+0x101705910: mov      x1, x22
+0x101705914: bl       #0x1018daf14  -> _objc_storeStrong
+0x101705918: adrp     x8, #0x10193e000
+0x10170591c: ldr      x22, [x8, #0x740]   ; global 0x10193e740
+0x101705920: adrp     x8, #0x10193e000
+0x101705924: ldr      x0, [x8, #0x738]   ; global 0x10193e738
+0x101705928: bl       #0x1018db7a0  -> objc_msgSend$defaultSessionConfiguration
+0x10170592c: mov      x29, x29
+0x101705930: bl       #0x1018daed4  -> _objc_retainAutoreleasedReturnValue
+0x101705934: mov      x23, x0
+0x101705938: mov      x0, x22
+0x10170593c: mov      x2, x23
+0x101705940: bl       #0x1018dbb00  -> objc_msgSend$sessionWithConfiguration:
+0x101705944: mov      x29, x29
+0x101705948: bl       #0x1018daed4  -> _objc_retainAutoreleasedReturnValue
+0x10170594c: ldr      x8, [x20, #0x10]
+0x101705950: str      x0, [x20, #0x10]
+0x101705954: mov      x0, x8
+0x101705958: bl       #0x1018dae94  -> _objc_release
+0x10170595c: mov      x0, x23
+0x101705960: bl       #0x1018dae94  -> _objc_release
+0x101705964: mov      x0, x20
+0x101705968: bl       #0x1018db5a0  -> objc_msgSend$_getMetadata
+0x10170596c: mov      x29, x29
+0x101705970: bl       #0x1018daed4  -> _objc_retainAutoreleasedReturnValue
+0x101705974: mov      x22, x0
+0x101705978: cbnz     x0, #0x1017059ac
+0x10170597c: mov      x0, x20
+0x101705980: bl       #0x1018db540  -> objc_msgSend$_fetchEndOfCentralDirectory
+0x101705984: mov      x29, x29
+0x101705988: bl       #0x1018daed4  -> _objc_retainAutoreleasedReturnValue
+0x10170598c: mov      x22, x0
+0x101705990: cbnz     x0, #0x1017059ac
+0x101705994: mov      x0, x20
+0x101705998: bl       #0x1018db500  -> objc_msgSend$_fetchCentralDirectory
+0x10170599c: mov      x29, x29
+0x1017059a0: bl       #0x1018daed4  -> _objc_retainAutoreleasedReturnValue
+0x1017059a4: mov      x22, x0
+0x1017059a8: cbz      x0, #0x1017059cc
+0x1017059ac: cbz      x21, #0x1017059bc
+0x1017059b0: mov      x0, x22
+0x1017059b4: bl       #0x1018daeb4  -> _objc_retainAutorelease
+0x1017059b8: str      x0, [x21]
+0x1017059bc: mov      x0, x22
+0x1017059c0: bl       #0x1018dae94  -> _objc_release
+0x1017059c4: mov      x21, #0
+0x1017059c8: b        #0x1017059d8
+0x1017059cc: mov      x0, x20
+0x1017059d0: bl       #0x1018daea4  -> _objc_retain
+0x1017059d4: mov      x21, x0
+0x1017059d8: mov      x0, x19
+0x1017059dc: bl       #0x1018dae94  -> _objc_release
+0x1017059e0: mov      x0, x20
+0x1017059e4: bl       #0x1018dae94  -> _objc_release
+0x1017059e8: mov      x0, x21
+0x1017059ec: ldp      x29, x30, [sp, #0x40]
+0x1017059f0: ldp      x20, x19, [sp, #0x30]
+0x1017059f4: ldp      x22, x21, [sp, #0x20]
+0x1017059f8: ldp      x24, x23, [sp, #0x10]
+0x1017059fc: add      sp, sp, #0x50
+0x101705a00: retab    

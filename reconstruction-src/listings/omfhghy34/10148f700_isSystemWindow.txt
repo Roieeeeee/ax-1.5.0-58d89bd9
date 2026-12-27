@@ -1,0 +1,56 @@
+0x10148f700: sub      sp, sp, #0x30
+0x10148f704: mov      w13, #0xacee
+0x10148f708: movk     w13, #0x899b, lsl #16
+0x10148f70c: mov      w8, #0x1e55
+0x10148f710: movk     w8, #0x7a91, lsl #16
+0x10148f714: mov      w9, #0x64a5
+0x10148f718: movk     w9, #0x4622, lsl #16
+0x10148f71c: mov      w10, #0xfc2a
+0x10148f720: movk     w10, #0x502, lsl #16
+0x10148f724: adrp     x11, #0x101fd1000
+0x10148f728: add      x11, x11, #0x940   ; global 0x101fd1940
+0x10148f72c: str      x11, [sp, #0x28]
+0x10148f730: str      wzr, [sp, #0x24]
+0x10148f734: adrp     x11, #0x101fd1000
+0x10148f738: add      x11, x11, #0x950   ; global 0x101fd1950
+0x10148f73c: str      x11, [sp, #0x18]
+0x10148f740: adrp     x11, #0x101fd1000
+0x10148f744: add      x11, x11, #0x8b0   ; global 0x101fd18b0
+0x10148f748: str      x11, [sp, #8]
+0x10148f74c: str      wzr, [sp, #4]
+0x10148f750: adrp     x11, #0x101fd1000
+0x10148f754: adrp     x12, #0x101fd1000
+0x10148f758: add      w13, w13, w10
+0x10148f75c: mov      w14, #0xab31
+0x10148f760: movk     w14, #0xcd98, lsl #16
+0x10148f764: ldr      w15, [x11, #0x858]
+0x10148f768: ldr      w16, [x12, #0x85c]
+0x10148f76c: bic      w17, w15, w16
+0x10148f770: orn      w0, w15, w16
+0x10148f774: mvn      w0, w0
+0x10148f778: mul      w17, w0, w17
+0x10148f77c: and      w0, w15, w16
+0x10148f780: orr      w15, w15, w16
+0x10148f784: madd     w15, w15, w0, w17
+0x10148f788: and      w16, w15, w8
+0x10148f78c: add      w15, w15, w8
+0x10148f790: sub      w15, w15, w16, lsl #1
+0x10148f794: bic      w16, w15, w9
+0x10148f798: orn      w17, w15, w9
+0x10148f79c: mvn      w17, w17
+0x10148f7a0: mul      w16, w17, w16
+0x10148f7a4: and      w17, w15, w9
+0x10148f7a8: orr      w15, w15, w9
+0x10148f7ac: madd     w15, w15, w17, w16
+0x10148f7b0: sub      w15, w15, w10
+0x10148f7b4: add      w15, w15, w13
+0x10148f7b8: cmp      w15, w14
+0x10148f7bc: cset     w15, ne
+0x10148f7c0: str      w15, [sp, #0x14]
+0x10148f7c4: ldr      x16, [sp, #0x18]
+0x10148f7c8: ldr      x15, [x16, w15, uxtw #3]
+0x10148f7cc: mov      x17, #0xbfef
+0x10148f7d0: braa     x15, x17
+0x10148f7d4: mov      w0, #1
+0x10148f7d8: add      sp, sp, #0x30
+0x10148f7dc: ret      

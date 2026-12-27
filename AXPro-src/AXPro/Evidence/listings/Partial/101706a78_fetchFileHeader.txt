@@ -1,0 +1,26 @@
+0x101706a78: pacibsp  
+0x101706a7c: stp      x20, x19, [sp, #-0x20]!
+0x101706a80: stp      x29, x30, [sp, #0x10]
+0x101706a84: add      x29, sp, #0x10
+0x101706a88: ldr      x0, [x0, #0x40]
+0x101706a8c: bl       #0x1018dba40  -> objc_msgSend$objectForKeyedSubscript:
+0x101706a90: mov      x29, x29
+0x101706a94: bl       #0x1018daed4  -> _objc_retainAutoreleasedReturnValue
+0x101706a98: mov      x19, x0
+0x101706a9c: cbz      x0, #0x101706ac4
+0x101706aa0: mov      x0, x19
+0x101706aa4: bl       #0x1018dbce0  -> objc_msgSend$zipCentralDirectoryFileHeaderValue
+0x101706aa8: mov      x20, x0
+0x101706aac: mov      x0, x19
+0x101706ab0: bl       #0x1018dae94  -> _objc_release
+0x101706ab4: mov      x0, x20
+0x101706ab8: ldp      x29, x30, [sp, #0x10]
+0x101706abc: ldp      x20, x19, [sp], #0x20
+0x101706ac0: retab    
+0x101706ac4: mov      x20, #0
+0x101706ac8: mov      x0, x19
+0x101706acc: bl       #0x1018dae94  -> _objc_release
+0x101706ad0: mov      x0, x20
+0x101706ad4: ldp      x29, x30, [sp, #0x10]
+0x101706ad8: ldp      x20, x19, [sp], #0x20
+0x101706adc: retab    

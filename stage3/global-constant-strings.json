@@ -1,0 +1,3414 @@
+{
+  "summary": {
+    "functions_considered": 1720,
+    "decoded_blocks": 1577,
+    "unresolved": 191,
+    "typed_constant_strings": 338,
+    "conflicting_bytes": 17
+  },
+  "strings": [
+    {
+      "object_address": "0x101941d90",
+      "chars": "0x101941d27",
+      "encoding": "utf-8",
+      "length": 5,
+      "text": ".xpc/",
+      "transform_functions": [
+        "0x10018913c"
+      ]
+    },
+    {
+      "object_address": "0x101db8970",
+      "chars": "0x101db8520",
+      "encoding": "utf-8",
+      "length": 1044,
+      "text": "#include <metal_stdlib>\nusing namespace metal;\n\nstruct Uniforms {\n    float4x4 projectionMatrix;\n};\n\nstruct VertexIn {\n    float2 position  [[attribute(0)]];\n    float2 texCoords [[attribute(1)]];\n    uchar4 color     [[attribute(2)]];\n};\n\nstruct VertexOut {\n    float4 position [[position]];\n    float2 texCoords;\n    float4 color;\n};\n\nvertex VertexOut vertex_main(VertexIn in                 [[stage_in]],\n                             constant Uniforms &uniforms [[buffer(1)]]) {\n    VertexOut out;\n    out.position = uniforms.projectionMatrix * float4(in.position, 0, 1);\n    out.texCoords = in.texCoords;\n    out.color = float4(in.color) / float4(255.0);\n    return out;\n}\n\nfragment half4 fragment_main(VertexOut in [[stage_in]],\n                             texture2d<half, access::sample> texture [[texture(0)]]) {\n    constexpr sampler linearSampler(coord::normalized, min_filter::linear, mag_filter::linear, mip_filter::linear);\n    half4 texColor = texture.sample(linearSampler, in.texCoords);\n    return half4(in.color) * texColor;\n}\n",
+      "transform_functions": [
+        "0x100d73a4c"
+      ]
+    },
+    {
+      "object_address": "0x101db8990",
+      "chars": "0x101db8941",
+      "encoding": "utf-8",
+      "length": 11,
+      "text": "vertex_main",
+      "transform_functions": [
+        "0x100d73a4c"
+      ]
+    },
+    {
+      "object_address": "0x101db89b0",
+      "chars": "0x101db895b",
+      "encoding": "utf-8",
+      "length": 13,
+      "text": "fragment_main",
+      "transform_functions": [
+        "0x100d73a4c"
+      ]
+    },
+    {
+      "object_address": "0x101e00490",
+      "chars": "0x101e001a0",
+      "encoding": "utf-8",
+      "length": 34,
+      "text": "darksword.physical_read.layout.v11",
+      "transform_functions": [
+        "0x100e552f0"
+      ]
+    },
+    {
+      "object_address": "0x101e004b0",
+      "chars": "0x101e001f3",
+      "encoding": "utf-8",
+      "length": 9,
+      "text": "vmMapPmap",
+      "transform_functions": [
+        "0x100e552f0"
+      ]
+    },
+    {
+      "object_address": "0x101e004d0",
+      "chars": "0x101e0020c",
+      "encoding": "utf-8",
+      "length": 14,
+      "text": "physBaseSymbol",
+      "transform_functions": [
+        "0x100e552f0"
+      ]
+    },
+    {
+      "object_address": "0x101e004f0",
+      "chars": "0x101e0022a",
+      "encoding": "utf-8",
+      "length": 14,
+      "text": "physSizeSymbol",
+      "transform_functions": [
+        "0x100e552f0"
+      ]
+    },
+    {
+      "object_address": "0x101e00510",
+      "chars": "0x101e00248",
+      "encoding": "utf-8",
+      "length": 14,
+      "text": "virtBaseSymbol",
+      "transform_functions": [
+        "0x100e552f0"
+      ]
+    },
+    {
+      "object_address": "0x101e00530",
+      "chars": "0x101e00267",
+      "encoding": "utf-8",
+      "length": 15,
+      "text": "ptovTableSymbol",
+      "transform_functions": [
+        "0x100e552f0"
+      ]
+    },
+    {
+      "object_address": "0x101e00550",
+      "chars": "0x101e002a0",
+      "encoding": "utf-8",
+      "length": 16,
+      "text": "paptRangesSymbol",
+      "transform_functions": [
+        "0x100e552f0"
+      ]
+    },
+    {
+      "object_address": "0x101e00570",
+      "chars": "0x101e002c1",
+      "encoding": "utf-8",
+      "length": 15,
+      "text": "paptCountSymbol",
+      "transform_functions": [
+        "0x100e552f0"
+      ]
+    },
+    {
+      "object_address": "0x101e00590",
+      "chars": "0x101e002d6",
+      "encoding": "utf-8",
+      "length": 4,
+      "text": "sptm",
+      "transform_functions": [
+        "0x100e552f0"
+      ]
+    },
+    {
+      "object_address": "0x101e005b0",
+      "chars": "0x101e002e3",
+      "encoding": "utf-8",
+      "length": 7,
+      "text": "taskMap",
+      "transform_functions": [
+        "0x100e552f0"
+      ]
+    },
+    {
+      "object_address": "0x101e005d0",
+      "chars": "0x101e00310",
+      "encoding": "utf-8",
+      "length": 17,
+      "text": "kernelPointerMask",
+      "transform_functions": [
+        "0x100e552f0"
+      ]
+    },
+    {
+      "object_address": "0x101e005f0",
+      "chars": "0x101e0032d",
+      "encoding": "utf-8",
+      "length": 10,
+      "text": "geometries",
+      "transform_functions": [
+        "0x100e552f0"
+      ]
+    },
+    {
+      "object_address": "0x101e00610",
+      "chars": "0x101e00360",
+      "encoding": "utf-8",
+      "length": 16,
+      "text": "attributeOffsets",
+      "transform_functions": [
+        "0x100e552f0"
+      ]
+    },
+    {
+      "object_address": "0x101e00630",
+      "chars": "0x101e0037d",
+      "encoding": "utf-8",
+      "length": 11,
+      "text": "imageRanges",
+      "transform_functions": [
+        "0x100e552f0"
+      ]
+    },
+    {
+      "object_address": "0x101e00650",
+      "chars": "0x101e00390",
+      "encoding": "utf-8",
+      "length": 6,
+      "text": "offset",
+      "transform_functions": [
+        "0x100e552f0"
+      ]
+    },
+    {
+      "object_address": "0x101e00670",
+      "chars": "0x101e0039c",
+      "encoding": "utf-8",
+      "length": 4,
+      "text": "size",
+      "transform_functions": [
+        "0x100e552f0"
+      ]
+    },
+    {
+      "object_address": "0x101e00690",
+      "chars": "0x101e001db",
+      "encoding": "utf-8",
+      "length": 13,
+      "text": "kernelVersion",
+      "transform_functions": [
+        "0x100e552f0"
+      ]
+    },
+    {
+      "object_address": "0x101e00f80",
+      "chars": "0x101e00d80",
+      "encoding": "utf-8",
+      "length": 34,
+      "text": "darksword.physical_read.layout.v11",
+      "transform_functions": [
+        "0x100ea30d4"
+      ]
+    },
+    {
+      "object_address": "0x101e00fa0",
+      "chars": "0x101e00dc9",
+      "encoding": "utf-8",
+      "length": 9,
+      "text": "vmMapPmap",
+      "transform_functions": [
+        "0x100ea30d4"
+      ]
+    },
+    {
+      "object_address": "0x101e00fc0",
+      "chars": "0x101e00de2",
+      "encoding": "utf-8",
+      "length": 14,
+      "text": "physBaseSymbol",
+      "transform_functions": [
+        "0x100ea30d4"
+      ]
+    },
+    {
+      "object_address": "0x101e00fe0",
+      "chars": "0x101e00e00",
+      "encoding": "utf-8",
+      "length": 14,
+      "text": "physSizeSymbol",
+      "transform_functions": [
+        "0x100ea30d4"
+      ]
+    },
+    {
+      "object_address": "0x101e01000",
+      "chars": "0x101e00e1e",
+      "encoding": "utf-8",
+      "length": 14,
+      "text": "virtBaseSymbol",
+      "transform_functions": [
+        "0x100ea30d4"
+      ]
+    },
+    {
+      "object_address": "0x101e01020",
+      "chars": "0x101e00e3d",
+      "encoding": "utf-8",
+      "length": 15,
+      "text": "ptovTableSymbol",
+      "transform_functions": [
+        "0x100ea30d4"
+      ]
+    },
+    {
+      "object_address": "0x101e01040",
+      "chars": "0x101e00e70",
+      "encoding": "utf-8",
+      "length": 16,
+      "text": "paptRangesSymbol",
+      "transform_functions": [
+        "0x100ea30d4"
+      ]
+    },
+    {
+      "object_address": "0x101e01060",
+      "chars": "0x101e00e91",
+      "encoding": "utf-8",
+      "length": 15,
+      "text": "paptCountSymbol",
+      "transform_functions": [
+        "0x100ea30d4"
+      ]
+    },
+    {
+      "object_address": "0x101e01080",
+      "chars": "0x101e00ea6",
+      "encoding": "utf-8",
+      "length": 4,
+      "text": "sptm",
+      "transform_functions": [
+        "0x100ea30d4"
+      ]
+    },
+    {
+      "object_address": "0x101e010a0",
+      "chars": "0x101e00eb3",
+      "encoding": "utf-8",
+      "length": 7,
+      "text": "taskMap",
+      "transform_functions": [
+        "0x100ea30d4"
+      ]
+    },
+    {
+      "object_address": "0x101e010c0",
+      "chars": "0x101e00ee0",
+      "encoding": "utf-8",
+      "length": 17,
+      "text": "kernelPointerMask",
+      "transform_functions": [
+        "0x100ea30d4"
+      ]
+    },
+    {
+      "object_address": "0x101e010e0",
+      "chars": "0x101e00efd",
+      "encoding": "utf-8",
+      "length": 10,
+      "text": "geometries",
+      "transform_functions": [
+        "0x100ea30d4"
+      ]
+    },
+    {
+      "object_address": "0x101e01100",
+      "chars": "0x101e00f30",
+      "encoding": "utf-8",
+      "length": 16,
+      "text": "attributeOffsets",
+      "transform_functions": [
+        "0x100ea30d4"
+      ]
+    },
+    {
+      "object_address": "0x101e01120",
+      "chars": "0x101e00f4d",
+      "encoding": "utf-8",
+      "length": 11,
+      "text": "imageRanges",
+      "transform_functions": [
+        "0x100ea30d4"
+      ]
+    },
+    {
+      "object_address": "0x101e01140",
+      "chars": "0x101e00f60",
+      "encoding": "utf-8",
+      "length": 6,
+      "text": "offset",
+      "transform_functions": [
+        "0x100ea30d4"
+      ]
+    },
+    {
+      "object_address": "0x101e01160",
+      "chars": "0x101e00f6c",
+      "encoding": "utf-8",
+      "length": 4,
+      "text": "size",
+      "transform_functions": [
+        "0x100ea30d4"
+      ]
+    },
+    {
+      "object_address": "0x101e01180",
+      "chars": "0x101e00db1",
+      "encoding": "utf-8",
+      "length": 13,
+      "text": "kernelVersion",
+      "transform_functions": [
+        "0x100ea30d4"
+      ]
+    },
+    {
+      "object_address": "0x101e25310",
+      "chars": "0x101e25160",
+      "encoding": "utf-8",
+      "length": 47,
+      "text": "/private/var/mobile/Containers/Data/Application",
+      "transform_functions": [
+        "0x100ec9430"
+      ]
+    },
+    {
+      "object_address": "0x101e25330",
+      "chars": "0x101e2519b",
+      "encoding": "utf-8",
+      "length": 10,
+      "text": "CONNECTION",
+      "transform_functions": [
+        "0x100ec9430"
+      ]
+    },
+    {
+      "object_address": "0x101e25350",
+      "chars": "0x101e251f4",
+      "encoding": "utf-8",
+      "length": 6,
+      "text": "SYMBOL",
+      "transform_functions": [
+        "0x100ec9430"
+      ]
+    },
+    {
+      "object_address": "0x101e25370",
+      "chars": "0x101e25202",
+      "encoding": "utf-8",
+      "length": 6,
+      "text": "RESUME",
+      "transform_functions": [
+        "0x100ec9430"
+      ]
+    },
+    {
+      "object_address": "0x101e25390",
+      "chars": "0x101e252a7",
+      "encoding": "utf-8",
+      "length": 5,
+      "text": "ALLOC",
+      "transform_functions": [
+        "0x100ec9430"
+      ]
+    },
+    {
+      "object_address": "0x101e253b0",
+      "chars": "0x101e252c3",
+      "encoding": "utf-8",
+      "length": 7,
+      "text": "CONSUME",
+      "transform_functions": [
+        "0x100ec9430"
+      ]
+    },
+    {
+      "object_address": "0x101e253d0",
+      "chars": "0x101e252d0",
+      "encoding": "utf-8",
+      "length": 4,
+      "text": "READ",
+      "transform_functions": [
+        "0x100ec9430"
+      ]
+    },
+    {
+      "object_address": "0x101e253f0",
+      "chars": "0x101e252db",
+      "encoding": "utf-8",
+      "length": 5,
+      "text": "TOKEN",
+      "transform_functions": [
+        "0x100ec9430"
+      ]
+    },
+    {
+      "object_address": "0x101e25410",
+      "chars": "0x101e252ea",
+      "encoding": "utf-8",
+      "length": 8,
+      "text": "ISSUE-%d",
+      "transform_functions": [
+        "0x100ec9430"
+      ]
+    },
+    {
+      "object_address": "0x101e25430",
+      "chars": "0x101e25302",
+      "encoding": "utf-8",
+      "length": 4,
+      "text": "PARK",
+      "transform_functions": [
+        "0x100ec9430"
+      ]
+    },
+    {
+      "object_address": "0x101e25470",
+      "chars": "0x101e25455",
+      "encoding": "utf-8",
+      "length": 4,
+      "text": "PATH",
+      "transform_functions": [
+        "0x100ed0138"
+      ]
+    },
+    {
+      "object_address": "0x101e25490",
+      "chars": "0x101e2545c",
+      "encoding": "utf-8",
+      "length": 1,
+      "text": "/",
+      "transform_functions": [
+        "0x100ed0138"
+      ]
+    },
+    {
+      "object_address": "0x101e254b0",
+      "chars": "0x101e25460",
+      "encoding": "utf-8",
+      "length": 1,
+      "text": ".",
+      "transform_functions": [
+        "0x100ed0138"
+      ]
+    },
+    {
+      "object_address": "0x101e254d0",
+      "chars": "0x101e25465",
+      "encoding": "utf-8",
+      "length": 2,
+      "text": "..",
+      "transform_functions": [
+        "0x100ed0138"
+      ]
+    },
+    {
+      "object_address": "0x101e25550",
+      "chars": "0x101e25520",
+      "encoding": "utf-8",
+      "length": 47,
+      "text": "/private/var/mobile/Containers/Data/Application",
+      "transform_functions": [
+        "0x100ed3a18"
+      ]
+    },
+    {
+      "object_address": "0x101e25610",
+      "chars": "0x101e255c0",
+      "encoding": "utf-16-le",
+      "length": 35,
+      "text": "ERROR-114：SpringBoard HID 远程派发预热失败。",
+      "transform_functions": [
+        "0x100ed467c"
+      ]
+    },
+    {
+      "object_address": "0x101e25960",
+      "chars": "0x101e25860",
+      "encoding": "utf-16-le",
+      "length": 35,
+      "text": "ERROR-114：SpringBoard HID 远程线程唤醒失败。",
+      "transform_functions": [
+        "0x100ed825c"
+      ]
+    },
+    {
+      "object_address": "0x101e25980",
+      "chars": "0x101e25900",
+      "encoding": "utf-16-le",
+      "length": 39,
+      "text": "ERROR-114：SpringBoard HID 远程线程未能进入安全空闲。",
+      "transform_functions": [
+        "0x100ed825c"
+      ]
+    },
+    {
+      "object_address": "0x101e25a40",
+      "chars": "0x101e259f0",
+      "encoding": "utf-16-le",
+      "length": 39,
+      "text": "ERROR-112：SpringBoard连接尚未安全关闭，请重试关闭悬浮窗。",
+      "transform_functions": [
+        "0x100edddac"
+      ]
+    },
+    {
+      "object_address": "0x101e25a80",
+      "chars": "0x101e25a6c",
+      "encoding": "utf-8",
+      "length": 11,
+      "text": "SpringBoard",
+      "transform_functions": [
+        "0x100ee03cc"
+      ]
+    },
+    {
+      "object_address": "0x101e25ba0",
+      "chars": "0x101e25b20",
+      "encoding": "utf-8",
+      "length": 22,
+      "text": "com.axpro.hud.launched",
+      "transform_functions": [
+        "0x100ee4700"
+      ]
+    },
+    {
+      "object_address": "0x101e25c80",
+      "chars": "0x101e25bf0",
+      "encoding": "utf-8",
+      "length": 47,
+      "text": "/private/var/mobile/Containers/Data/Application",
+      "transform_functions": [
+        "0x100eed1c8"
+      ]
+    },
+    {
+      "object_address": "0x101e25ca0",
+      "chars": "0x101e25c50",
+      "encoding": "utf-8",
+      "length": 39,
+      "text": "/var/mobile/Containers/Data/Application",
+      "transform_functions": [
+        "0x100eed1c8"
+      ]
+    },
+    {
+      "object_address": "0x101e26630",
+      "chars": "0x101e263ac",
+      "encoding": "utf-8",
+      "length": 12,
+      "text": "ERROR-108 %@",
+      "transform_functions": [
+        "0x100efd770"
+      ]
+    },
+    {
+      "object_address": "0x101e26650",
+      "chars": "0x101e26430",
+      "encoding": "utf-8",
+      "length": 40,
+      "text": "ERROR-108 %@ cls[%llu %llu %llu %llu] %@",
+      "transform_functions": [
+        "0x100efd770"
+      ]
+    },
+    {
+      "object_address": "0x101e26670",
+      "chars": "0x101e264ba",
+      "encoding": "utf-8",
+      "length": 12,
+      "text": "ERROR-109 %@",
+      "transform_functions": [
+        "0x100efd770"
+      ]
+    },
+    {
+      "object_address": "0x101e26690",
+      "chars": "0x101e264d4",
+      "encoding": "utf-8",
+      "length": 12,
+      "text": "ERROR-110 %@",
+      "transform_functions": [
+        "0x100efd770"
+      ]
+    },
+    {
+      "object_address": "0x101e266b0",
+      "chars": "0x101e265f3",
+      "encoding": "utf-8",
+      "length": 12,
+      "text": "ERROR-111 %@",
+      "transform_functions": [
+        "0x100efd770"
+      ]
+    },
+    {
+      "object_address": "0x101e7e7d0",
+      "chars": "0x101e7e6f0",
+      "encoding": "utf-8",
+      "length": 28,
+      "text": "AX.HUD.PhysicalTouchSenderID",
+      "transform_functions": [
+        "0x100ff7d4c"
+      ]
+    },
+    {
+      "object_address": "0x101e7e7f0",
+      "chars": "0x101e7e740",
+      "encoding": "utf-8",
+      "length": 40,
+      "text": "AX.HUD.PhysicalTouchSenderID.BootSeconds",
+      "transform_functions": [
+        "0x100ff7d4c"
+      ]
+    },
+    {
+      "object_address": "0x101e7e810",
+      "chars": "0x101e7e7a0",
+      "encoding": "utf-8",
+      "length": 45,
+      "text": "AX.HUD.PhysicalTouchSenderID.BootMicroseconds",
+      "transform_functions": [
+        "0x100ff7d4c"
+      ]
+    },
+    {
+      "object_address": "0x101e7e930",
+      "chars": "0x101e7e850",
+      "encoding": "utf-8",
+      "length": 28,
+      "text": "AX.HUD.PhysicalTouchSenderID",
+      "transform_functions": [
+        "0x100ffe118"
+      ]
+    },
+    {
+      "object_address": "0x101e7e950",
+      "chars": "0x101e7e8a0",
+      "encoding": "utf-8",
+      "length": 40,
+      "text": "AX.HUD.PhysicalTouchSenderID.BootSeconds",
+      "transform_functions": [
+        "0x100ffe118"
+      ]
+    },
+    {
+      "object_address": "0x101e7e970",
+      "chars": "0x101e7e900",
+      "encoding": "utf-8",
+      "length": 45,
+      "text": "AX.HUD.PhysicalTouchSenderID.BootMicroseconds",
+      "transform_functions": [
+        "0x100ffe118"
+      ]
+    },
+    {
+      "object_address": "0x101e84220",
+      "chars": "0x101e841f0",
+      "encoding": "utf-8",
+      "length": 36,
+      "text": "registerWindowWithContextID:atLevel:",
+      "transform_functions": [
+        "0x101014040"
+      ]
+    },
+    {
+      "object_address": "0x101e84340",
+      "chars": "0x101e842c0",
+      "encoding": "utf-8",
+      "length": 30,
+      "text": "unregisterWindowWithContextID:",
+      "transform_functions": [
+        "0x101015f10"
+      ]
+    },
+    {
+      "object_address": "0x101e84360",
+      "chars": "0x101e84310",
+      "encoding": "utf-8",
+      "length": 38,
+      "text": "unregisterWindowWithContextID:atLevel:",
+      "transform_functions": [
+        "0x101015f10"
+      ]
+    },
+    {
+      "object_address": "0x101e843e0",
+      "chars": "0x101e843a0",
+      "encoding": "utf-8",
+      "length": 20,
+      "text": "ax-hud-keepalive.wav",
+      "transform_functions": [
+        "0x1010187f4"
+      ]
+    },
+    {
+      "object_address": "0x101e84420",
+      "chars": "0x101e8440f",
+      "encoding": "utf-8",
+      "length": 14,
+      "text": "AXHUDKeepAlive",
+      "transform_functions": [
+        "0x10101cccc"
+      ]
+    },
+    {
+      "object_address": "0x101e877c0",
+      "chars": "0x101e877b6",
+      "encoding": "utf-8",
+      "length": 5,
+      "text": "layer",
+      "transform_functions": [
+        "0x101020070"
+      ]
+    },
+    {
+      "object_address": "0x101e87820",
+      "chars": "0x101e87800",
+      "encoding": "utf-8",
+      "length": 20,
+      "text": "TextLayoutCanvasView",
+      "transform_functions": [
+        "0x1010240d4"
+      ]
+    },
+    {
+      "object_address": "0x101e89320",
+      "chars": "0x101e89309",
+      "encoding": "utf-8",
+      "length": 8,
+      "text": "settings",
+      "transform_functions": [
+        "0x101025000"
+      ]
+    },
+    {
+      "object_address": "0x101e89360",
+      "chars": "0x101e89349",
+      "encoding": "utf-8",
+      "length": 8,
+      "text": "settings",
+      "transform_functions": [
+        "0x101025b58"
+      ]
+    },
+    {
+      "object_address": "0x101e893c0",
+      "chars": "0x101e8938f",
+      "encoding": "utf-8",
+      "length": 14,
+      "text": "%@.ax-settings",
+      "transform_functions": [
+        "0x1010273f0"
+      ]
+    },
+    {
+      "object_address": "0x101e893e0",
+      "chars": "0x101e893a8",
+      "encoding": "utf-8",
+      "length": 9,
+      "text": "com.ax.ax",
+      "transform_functions": [
+        "0x1010273f0"
+      ]
+    },
+    {
+      "object_address": "0x101e8a760",
+      "chars": "0x101e8a758",
+      "encoding": "utf-8",
+      "length": 1,
+      "text": "/",
+      "transform_functions": [
+        "0x10102c850"
+      ]
+    },
+    {
+      "object_address": "0x101e8a780",
+      "chars": "0x101e8a744",
+      "encoding": "utf-8",
+      "length": 3,
+      "text": "DUP",
+      "transform_functions": [
+        "0x10102c850"
+      ]
+    },
+    {
+      "object_address": "0x101e8a7a0",
+      "chars": "0x101e8a74f",
+      "encoding": "utf-8",
+      "length": 6,
+      "text": "SUBDIR",
+      "transform_functions": [
+        "0x10102c850"
+      ]
+    },
+    {
+      "object_address": "0x101e8a840",
+      "chars": "0x101e8a7d0",
+      "encoding": "utf-8",
+      "length": 15,
+      "text": "ERROR-308-%@-%d",
+      "transform_functions": [
+        "0x10102cce0"
+      ]
+    },
+    {
+      "object_address": "0x101e8a860",
+      "chars": "0x101e8a810",
+      "encoding": "utf-8",
+      "length": 34,
+      "text": "com.ax.ax.target-container-cleanup",
+      "transform_functions": [
+        "0x10102cce0"
+      ]
+    },
+    {
+      "object_address": "0x101e8a940",
+      "chars": "0x101e8a8b0",
+      "encoding": "utf-8",
+      "length": 47,
+      "text": "/private/var/mobile/Containers/Data/Application",
+      "transform_functions": [
+        "0x10102d2a4"
+      ]
+    },
+    {
+      "object_address": "0x101e8a960",
+      "chars": "0x101e8a910",
+      "encoding": "utf-8",
+      "length": 39,
+      "text": "/var/mobile/Containers/Data/Application",
+      "transform_functions": [
+        "0x10102d2a4"
+      ]
+    },
+    {
+      "object_address": "0x101e8aaa0",
+      "chars": "0x101e8aa80",
+      "encoding": "utf-8",
+      "length": 23,
+      "text": ".ax-cleanup-probe-%d-%@",
+      "transform_functions": [
+        "0x10102e50c"
+      ]
+    },
+    {
+      "object_address": "0x101e8d6b0",
+      "chars": "0x101e8d657",
+      "encoding": "utf-8",
+      "length": 14,
+      "text": "ERROR-303 (%d)",
+      "transform_functions": [
+        "0x101036d40"
+      ]
+    },
+    {
+      "object_address": "0x101e8d6d0",
+      "chars": "0x101e8d674",
+      "encoding": "utf-8",
+      "length": 13,
+      "text": "ERROR-301: %@",
+      "transform_functions": [
+        "0x101036d40"
+      ]
+    },
+    {
+      "object_address": "0x101e8d6f0",
+      "chars": "0x101e8d68a",
+      "encoding": "utf-8",
+      "length": 7,
+      "text": "unknown",
+      "transform_functions": [
+        "0x101036d40"
+      ]
+    },
+    {
+      "object_address": "0x101e8d710",
+      "chars": "0x101e8d6a0",
+      "encoding": "utf-8",
+      "length": 13,
+      "text": "ERROR-302: %@",
+      "transform_functions": [
+        "0x101036d40"
+      ]
+    },
+    {
+      "object_address": "0x101e8e030",
+      "chars": "0x101e8e010",
+      "encoding": "utf-8",
+      "length": 21,
+      "text": "Default Configuration",
+      "transform_functions": [
+        "0x10103b160"
+      ]
+    },
+    {
+      "object_address": "0x101e8e4d0",
+      "chars": "0x101e8e2d0",
+      "encoding": "utf-8",
+      "length": 26,
+      "text": "kCTCellularDataUsagePolicy",
+      "transform_functions": [
+        "0x10104012c"
+      ]
+    },
+    {
+      "object_address": "0x101e8e4f0",
+      "chars": "0x101e8e320",
+      "encoding": "utf-8",
+      "length": 37,
+      "text": "kCTCellularDataUsagePolicyAlwaysAllow",
+      "transform_functions": [
+        "0x10104012c"
+      ]
+    },
+    {
+      "object_address": "0x101e8e510",
+      "chars": "0x101e8e370",
+      "encoding": "utf-8",
+      "length": 22,
+      "text": "kCTWiFiDataUsagePolicy",
+      "transform_functions": [
+        "0x10104012c"
+      ]
+    },
+    {
+      "object_address": "0x101e90a00",
+      "chars": "0x101e909f7",
+      "encoding": "utf-8",
+      "length": 6,
+      "text": "iPhone",
+      "transform_functions": [
+        "0x1010bfcf4"
+      ]
+    },
+    {
+      "object_address": "0x101e90a70",
+      "chars": "0x101e90a2c",
+      "encoding": "utf-8",
+      "length": 11,
+      "text": "ProductType",
+      "transform_functions": [
+        "0x1010c193c"
+      ]
+    },
+    {
+      "object_address": "0x101e90a90",
+      "chars": "0x101e90a43",
+      "encoding": "utf-8",
+      "length": 10,
+      "text": "HWModelStr",
+      "transform_functions": [
+        "0x1010c193c"
+      ]
+    },
+    {
+      "object_address": "0x101e90b30",
+      "chars": "0x101e90ad0",
+      "encoding": "utf-8",
+      "length": 20,
+      "text": "MarketingProductName",
+      "transform_functions": [
+        "0x1010c4440"
+      ]
+    },
+    {
+      "object_address": "0x101e90b50",
+      "chars": "0x101e90b10",
+      "encoding": "utf-8",
+      "length": 31,
+      "text": "ArtworkDeviceProductDescription",
+      "transform_functions": [
+        "0x1010c4440"
+      ]
+    },
+    {
+      "object_address": "0x101e90cb0",
+      "chars": "0x101e90c67",
+      "encoding": "utf-8",
+      "length": 4,
+      "text": "iPod",
+      "transform_functions": [
+        "0x1010c7b84"
+      ]
+    },
+    {
+      "object_address": "0x101e90cd0",
+      "chars": "0x101e90c77",
+      "encoding": "utf-8",
+      "length": 10,
+      "text": "iPod touch",
+      "transform_functions": [
+        "0x1010c7b84"
+      ]
+    },
+    {
+      "object_address": "0x101e90cf0",
+      "chars": "0x101e90c8c",
+      "encoding": "utf-8",
+      "length": 9,
+      "text": "iPhone OS",
+      "transform_functions": [
+        "0x1010c7b84"
+      ]
+    },
+    {
+      "object_address": "0x101e90d10",
+      "chars": "0x101e90c9d",
+      "encoding": "utf-8",
+      "length": 6,
+      "text": "iPhone",
+      "transform_functions": [
+        "0x1010c7b84"
+      ]
+    },
+    {
+      "object_address": "0x101e90d30",
+      "chars": "0x101e90ca9",
+      "encoding": "utf-8",
+      "length": 4,
+      "text": "iPad",
+      "transform_functions": [
+        "0x1010c7b84"
+      ]
+    },
+    {
+      "object_address": "0x101fa0360",
+      "chars": "0x101fa0200",
+      "encoding": "utf-8",
+      "length": 57,
+      "text": "RemoteCall safe idle exception storage allocation failed.",
+      "transform_functions": [
+        "0x1013c17f4"
+      ]
+    },
+    {
+      "object_address": "0x101fa0380",
+      "chars": "0x101fa0280",
+      "encoding": "utf-8",
+      "length": 60,
+      "text": "RemoteCall safe idle timed out waiting for parked exception.",
+      "transform_functions": [
+        "0x1013c17f4"
+      ]
+    },
+    {
+      "object_address": "0x101fa03a0",
+      "chars": "0x101fa0310",
+      "encoding": "utf-8",
+      "length": 78,
+      "text": "RemoteCall safe idle unexpected exception pc=0x%llx lr=0x%llx expected=0x%llx.",
+      "transform_functions": [
+        "0x1013c17f4"
+      ]
+    },
+    {
+      "object_address": "0x101fa0440",
+      "chars": "0x101fa0400",
+      "encoding": "utf-8",
+      "length": 49,
+      "text": "RemoteCall safe idle saved exception unavailable.",
+      "transform_functions": [
+        "0x1013c2b90"
+      ]
+    },
+    {
+      "object_address": "0x101fa06f0",
+      "chars": "0x101fa04d0",
+      "encoding": "utf-8",
+      "length": 66,
+      "text": "RemoteCall cleanup pending: safe idle saved exception unavailable.",
+      "transform_functions": [
+        "0x1013c36e4"
+      ]
+    },
+    {
+      "object_address": "0x101fa0710",
+      "chars": "0x101fa0570",
+      "encoding": "utf-8",
+      "length": 68,
+      "text": "RemoteCall cleanup pending: safe idle thread exit was not confirmed.",
+      "transform_functions": [
+        "0x1013c36e4"
+      ]
+    },
+    {
+      "object_address": "0x101fa0730",
+      "chars": "0x101fa0620",
+      "encoding": "utf-8",
+      "length": 65,
+      "text": "RemoteCall cleanup pending: remote thread exit was not confirmed.",
+      "transform_functions": [
+        "0x1013c36e4"
+      ]
+    },
+    {
+      "object_address": "0x101fa0750",
+      "chars": "0x101fa06b0",
+      "encoding": "utf-8",
+      "length": 61,
+      "text": "RemoteCall cleanup pending: original thread was not restored.",
+      "transform_functions": [
+        "0x1013c36e4"
+      ]
+    },
+    {
+      "object_address": "0x101fa0990",
+      "chars": "0x101fa07c0",
+      "encoding": "utf-8",
+      "length": 54,
+      "text": "RemoteCall needs an arm64e/PAC-capable launch context.",
+      "transform_functions": [
+        "0x1013c5e4c"
+      ]
+    },
+    {
+      "object_address": "0x101fa09b0",
+      "chars": "0x101fa0870",
+      "encoding": "utf-8",
+      "length": 101,
+      "text": "LiveContainer can run the exploit, but this launch context cannot generate arm64e PAC for RemoteCall.",
+      "transform_functions": [
+        "0x1013c5e4c"
+      ]
+    },
+    {
+      "object_address": "0x101fa0a10",
+      "chars": "0x101fa09f0",
+      "encoding": "utf-8",
+      "length": 22,
+      "text": "RemoteCall init failed",
+      "transform_functions": [
+        "0x1013c8cfc"
+      ]
+    },
+    {
+      "object_address": "0x101fa0c60",
+      "chars": "0x101fa0c02",
+      "encoding": "utf-8",
+      "length": 15,
+      "text": "CAMetalDrawable",
+      "transform_functions": [
+        "0x1013cb974"
+      ]
+    },
+    {
+      "object_address": "0x101fa0d00",
+      "chars": "0x101fa0caa",
+      "encoding": "utf-8",
+      "length": 15,
+      "text": "CAMetalDrawable",
+      "transform_functions": [
+        "0x1013cbf74"
+      ]
+    },
+    {
+      "object_address": "0x101fa6670",
+      "chars": "0x101fa6665",
+      "encoding": "utf-8",
+      "length": 4,
+      "text": "18.4",
+      "transform_functions": [
+        "0x1013e0ce4"
+      ]
+    },
+    {
+      "object_address": "0x101fa66a0",
+      "chars": "0x101fa6695",
+      "encoding": "utf-8",
+      "length": 4,
+      "text": "18.4",
+      "transform_functions": [
+        "0x1013e0f30"
+      ]
+    },
+    {
+      "object_address": "0x101fa7080",
+      "chars": "0x101fa706d",
+      "encoding": "utf-8",
+      "length": 8,
+      "text": "stashKRW",
+      "transform_functions": [
+        "0x1013e2fcc"
+      ]
+    },
+    {
+      "object_address": "0x101fa7300",
+      "chars": "0x101fa72a0",
+      "encoding": "utf-8",
+      "length": 18,
+      "text": "IOSurfaceAllocSize",
+      "transform_functions": [
+        "0x1013e8c54"
+      ]
+    },
+    {
+      "object_address": "0x101fa7320",
+      "chars": "0x101fa72e0",
+      "encoding": "utf-8",
+      "length": 16,
+      "text": "IOSurfaceAddress",
+      "transform_functions": [
+        "0x1013e8c54"
+      ]
+    },
+    {
+      "object_address": "0x101fa7420",
+      "chars": "0x101fa734c",
+      "encoding": "utf-8",
+      "length": 11,
+      "text": "dsexception",
+      "transform_functions": [
+        "0x1013ea234"
+      ]
+    },
+    {
+      "object_address": "0x101fa7440",
+      "chars": "0x101fa7390",
+      "encoding": "utf-8",
+      "length": 41,
+      "text": "set_target_kaddr got invalid kaddr 0x%llx",
+      "transform_functions": [
+        "0x1013ea234"
+      ]
+    },
+    {
+      "object_address": "0x101fa7460",
+      "chars": "0x101fa73f0",
+      "encoding": "utf-8",
+      "length": 36,
+      "text": "setsockopt failed (set_target_kaddr)",
+      "transform_functions": [
+        "0x1013ea234"
+      ]
+    },
+    {
+      "object_address": "0x101fa91a0",
+      "chars": "0x101fa9020",
+      "encoding": "utf-8",
+      "length": 21,
+      "text": "darksword.kernprocoff",
+      "transform_functions": [
+        "0x1013eb488"
+      ]
+    },
+    {
+      "object_address": "0x101fa91c0",
+      "chars": "0x101fa9060",
+      "encoding": "utf-8",
+      "length": 20,
+      "text": "darksword.allprocoff",
+      "transform_functions": [
+        "0x1013eb488"
+      ]
+    },
+    {
+      "object_address": "0x101fa91e0",
+      "chars": "0x101fa90a0",
+      "encoding": "utf-8",
+      "length": 22,
+      "text": "darksword.rootvnodeoff",
+      "transform_functions": [
+        "0x1013eb488"
+      ]
+    },
+    {
+      "object_address": "0x101fa9200",
+      "chars": "0x101fa90e0",
+      "encoding": "utf-8",
+      "length": 30,
+      "text": "darksword.symbol_offsets_build",
+      "transform_functions": [
+        "0x1013eb488"
+      ]
+    },
+    {
+      "object_address": "0x101fa9220",
+      "chars": "0x101fa9120",
+      "encoding": "utf-8",
+      "length": 30,
+      "text": "darksword.symbol_offsets_model",
+      "transform_functions": [
+        "0x1013eb488"
+      ]
+    },
+    {
+      "object_address": "0x101fa9240",
+      "chars": "0x101fa9179",
+      "encoding": "utf-8",
+      "length": 5,
+      "text": "22H20",
+      "transform_functions": [
+        "0x1013eb488"
+      ]
+    },
+    {
+      "object_address": "0x101fa9260",
+      "chars": "0x101fa918a",
+      "encoding": "utf-8",
+      "length": 10,
+      "text": "iPhone17,2",
+      "transform_functions": [
+        "0x1013eb488"
+      ]
+    },
+    {
+      "object_address": "0x101fa9e30",
+      "chars": "0x101fa9e28",
+      "encoding": "utf-8",
+      "length": 7,
+      "text": "unknown",
+      "transform_functions": [
+        "0x1013f1288"
+      ]
+    },
+    {
+      "object_address": "0x101fab4f0",
+      "chars": "0x101fab31c",
+      "encoding": "utf-8",
+      "length": 11,
+      "text": "kernelcache",
+      "transform_functions": [
+        "0x1013f9a1c"
+      ]
+    },
+    {
+      "object_address": "0x101fab510",
+      "chars": "0x101fab360",
+      "encoding": "utf-8",
+      "length": 33,
+      "text": "/var/mobile/Documents/kernelcache",
+      "transform_functions": [
+        "0x1013f9a1c"
+      ]
+    },
+    {
+      "object_address": "0x101fab530",
+      "chars": "0x101fab3b0",
+      "encoding": "utf-8",
+      "length": 21,
+      "text": "/var/mobile/Documents",
+      "transform_functions": [
+        "0x1013f9a1c"
+      ]
+    },
+    {
+      "object_address": "0x101fab550",
+      "chars": "0x101fab3f0",
+      "encoding": "utf-8",
+      "length": 16,
+      "text": "/private/preboot",
+      "transform_functions": [
+        "0x1013f9a1c"
+      ]
+    },
+    {
+      "object_address": "0x101fab570",
+      "chars": "0x101fab440",
+      "encoding": "utf-8",
+      "length": 44,
+      "text": "System/Library/Caches/com.apple.kernelcaches",
+      "transform_functions": [
+        "0x1013f9a1c"
+      ]
+    },
+    {
+      "object_address": "0x101fab590",
+      "chars": "0x101fab4b0",
+      "encoding": "utf-8",
+      "length": 57,
+      "text": "/System/Library/Caches/com.apple.kernelcaches/kernelcache",
+      "transform_functions": [
+        "0x1013f9a1c"
+      ]
+    },
+    {
+      "object_address": "0x101fab980",
+      "chars": "0x101fab6d0",
+      "encoding": "utf-8",
+      "length": 21,
+      "text": "darksword.kernprocoff",
+      "transform_functions": [
+        "0x1013fb974"
+      ]
+    },
+    {
+      "object_address": "0x101fab9a0",
+      "chars": "0x101fab710",
+      "encoding": "utf-8",
+      "length": 20,
+      "text": "darksword.allprocoff",
+      "transform_functions": [
+        "0x1013fb974"
+      ]
+    },
+    {
+      "object_address": "0x101fab9c0",
+      "chars": "0x101fab750",
+      "encoding": "utf-8",
+      "length": 22,
+      "text": "darksword.rootvnodeoff",
+      "transform_functions": [
+        "0x1013fb974"
+      ]
+    },
+    {
+      "object_address": "0x101fab9e0",
+      "chars": "0x101fab790",
+      "encoding": "utf-8",
+      "length": 26,
+      "text": "darksword.kernelcache_path",
+      "transform_functions": [
+        "0x1013fb974"
+      ]
+    },
+    {
+      "object_address": "0x101faba00",
+      "chars": "0x101fab7d0",
+      "encoding": "utf-8",
+      "length": 23,
+      "text": "darksword.kernproc_size",
+      "transform_functions": [
+        "0x1013fb974"
+      ]
+    },
+    {
+      "object_address": "0x101faba20",
+      "chars": "0x101fab810",
+      "encoding": "utf-8",
+      "length": 30,
+      "text": "darksword.symbol_offsets_build",
+      "transform_functions": [
+        "0x1013fb974"
+      ]
+    },
+    {
+      "object_address": "0x101faba40",
+      "chars": "0x101fab850",
+      "encoding": "utf-8",
+      "length": 30,
+      "text": "darksword.symbol_offsets_model",
+      "transform_functions": [
+        "0x1013fb974"
+      ]
+    },
+    {
+      "object_address": "0x101faba60",
+      "chars": "0x101fab8a0",
+      "encoding": "utf-8",
+      "length": 38,
+      "text": "darksword.symbol_offsets_cache_version",
+      "transform_functions": [
+        "0x1013fb974"
+      ]
+    },
+    {
+      "object_address": "0x101faba80",
+      "chars": "0x101fab8f0",
+      "encoding": "utf-8",
+      "length": 19,
+      "text": "darksword.offset.%s",
+      "transform_functions": [
+        "0x1013fb974"
+      ]
+    },
+    {
+      "object_address": "0x101fabaa0",
+      "chars": "0x101fab960",
+      "encoding": "utf-8",
+      "length": 19,
+      "text": "darksword.t1sz_boot",
+      "transform_functions": [
+        "0x1013fb974"
+      ]
+    },
+    {
+      "object_address": "0x101fabae0",
+      "chars": "0x101fabacc",
+      "encoding": "utf-8",
+      "length": 11,
+      "text": "kernelcache",
+      "transform_functions": [
+        "0x1013fd06c"
+      ]
+    },
+    {
+      "object_address": "0x101fabec0",
+      "chars": "0x101fabb30",
+      "encoding": "utf-16-le",
+      "length": 21,
+      "text": "网络kernelcache输出路径生成失败",
+      "transform_functions": [
+        "0x1013fd258"
+      ]
+    },
+    {
+      "object_address": "0x101fabee0",
+      "chars": "0x101fabbb0",
+      "encoding": "utf-16-le",
+      "length": 38,
+      "text": "网络kernelcache输出目录创建失败 path=%@ error=%@",
+      "transform_functions": [
+        "0x1013fd258"
+      ]
+    },
+    {
+      "object_address": "0x101fabf00",
+      "chars": "0x101fabc40",
+      "encoding": "utf-16-le",
+      "length": 30,
+      "text": "本地kernelcache失败，开始网络下载 path=%@",
+      "transform_functions": [
+        "0x1013fd258"
+      ]
+    },
+    {
+      "object_address": "0x101fabf20",
+      "chars": "0x101fabcc0",
+      "encoding": "utf-16-le",
+      "length": 25,
+      "text": "网络kernelcache下载失败 path=%@",
+      "transform_functions": [
+        "0x1013fd258"
+      ]
+    },
+    {
+      "object_address": "0x101fabf40",
+      "chars": "0x101fabd50",
+      "encoding": "utf-16-le",
+      "length": 33,
+      "text": "网络kernelcache无效 path=%@ header=%@",
+      "transform_functions": [
+        "0x1013fd258"
+      ]
+    },
+    {
+      "object_address": "0x101fabf60",
+      "chars": "0x101fabdf0",
+      "encoding": "utf-16-le",
+      "length": 33,
+      "text": "网络kernelcache解析失败 path=%@ last=%@",
+      "transform_functions": [
+        "0x1013fd258"
+      ]
+    },
+    {
+      "object_address": "0x101fabf80",
+      "chars": "0x101fabe80",
+      "encoding": "utf-16-le",
+      "length": 26,
+      "text": "网络kernelcache初始化完成 path=%@",
+      "transform_functions": [
+        "0x1013fd258"
+      ]
+    },
+    {
+      "object_address": "0x101fabfb0",
+      "chars": "0x101fabfa5",
+      "encoding": "utf-8",
+      "length": 4,
+      "text": "%02x",
+      "transform_functions": [
+        "0x1013fe930"
+      ]
+    },
+    {
+      "object_address": "0x101fad910",
+      "chars": "0x101fad8b0",
+      "encoding": "utf-8",
+      "length": 30,
+      "text": "darksword.mac_proc_enforce_off",
+      "transform_functions": [
+        "0x10140e2a8"
+      ]
+    },
+    {
+      "object_address": "0x101fad970",
+      "chars": "0x101fad950",
+      "encoding": "utf-8",
+      "length": 26,
+      "text": "darksword.kernelcache_path",
+      "transform_functions": [
+        "0x10140ee90"
+      ]
+    },
+    {
+      "object_address": "0x101fada30",
+      "chars": "0x101fad9b0",
+      "encoding": "utf-8",
+      "length": 26,
+      "text": "darksword.kernelcache_path",
+      "transform_functions": [
+        "0x10140f47c"
+      ]
+    },
+    {
+      "object_address": "0x101fada50",
+      "chars": "0x101fada00",
+      "encoding": "utf-8",
+      "length": 33,
+      "text": "/var/mobile/Documents/kernelcache",
+      "transform_functions": [
+        "0x10140f47c"
+      ]
+    },
+    {
+      "object_address": "0x101fada90",
+      "chars": "0x101fada7c",
+      "encoding": "utf-8",
+      "length": 11,
+      "text": "kernelcache",
+      "transform_functions": [
+        "0x10140fca0"
+      ]
+    },
+    {
+      "object_address": "0x101fadb30",
+      "chars": "0x101fadaea",
+      "encoding": "utf-8",
+      "length": 4,
+      "text": "%02X",
+      "transform_functions": [
+        "0x1014101cc"
+      ]
+    },
+    {
+      "object_address": "0x101fadb50",
+      "chars": "0x101fadb10",
+      "encoding": "utf-8",
+      "length": 18,
+      "text": "boot-manifest-hash",
+      "transform_functions": [
+        "0x1014101cc"
+      ]
+    },
+    {
+      "object_address": "0x101fb04b0",
+      "chars": "0x101fb034b",
+      "encoding": "utf-8",
+      "length": 10,
+      "text": "KernelBase",
+      "transform_functions": [
+        "0x101413668"
+      ]
+    },
+    {
+      "object_address": "0x101fb04d0",
+      "chars": "0x101fb0362",
+      "encoding": "utf-8",
+      "length": 11,
+      "text": "KernelSlide",
+      "transform_functions": [
+        "0x101413668"
+      ]
+    },
+    {
+      "object_address": "0x101fb04f0",
+      "chars": "0x101fb037e",
+      "encoding": "utf-8",
+      "length": 15,
+      "text": "LaunchdProcAddr",
+      "transform_functions": [
+        "0x101413668"
+      ]
+    },
+    {
+      "object_address": "0x101fb0510",
+      "chars": "0x101fb0412",
+      "encoding": "utf-8",
+      "length": 11,
+      "text": "ControlPort",
+      "transform_functions": [
+        "0x101413668"
+      ]
+    },
+    {
+      "object_address": "0x101fb0530",
+      "chars": "0x101fb0425",
+      "encoding": "utf-8",
+      "length": 6,
+      "text": "RWPort",
+      "transform_functions": [
+        "0x101413668"
+      ]
+    },
+    {
+      "object_address": "0x101fb0550",
+      "chars": "0x101fb0439",
+      "encoding": "utf-8",
+      "length": 12,
+      "text": "KRWPrimitive",
+      "transform_functions": [
+        "0x101413668"
+      ]
+    },
+    {
+      "object_address": "0x101fb0570",
+      "chars": "0x101fb0490",
+      "encoding": "utf-8",
+      "length": 19,
+      "text": "krw-primitive.plist",
+      "transform_functions": [
+        "0x101413668"
+      ]
+    },
+    {
+      "object_address": "0x101fb0730",
+      "chars": "0x101fb06f0",
+      "encoding": "utf-8",
+      "length": 52,
+      "text": "com.apple.security.exception.mach-lookup.global-name",
+      "transform_functions": [
+        "0x1014152f8"
+      ]
+    },
+    {
+      "object_address": "0x101fb0da0",
+      "chars": "0x101fb0d82",
+      "encoding": "utf-8",
+      "length": 9,
+      "text": "LCAppInfo",
+      "transform_functions": [
+        "0x101415d48"
+      ]
+    },
+    {
+      "object_address": "0x101fb0dc0",
+      "chars": "0x101fb0d92",
+      "encoding": "utf-8",
+      "length": 5,
+      "text": "plist",
+      "transform_functions": [
+        "0x101415d48"
+      ]
+    },
+    {
+      "object_address": "0x101fb0e40",
+      "chars": "0x101fb0e20",
+      "encoding": "utf-8",
+      "length": 21,
+      "text": "darksword.kernprocoff",
+      "transform_functions": [
+        "0x101416650"
+      ]
+    },
+    {
+      "object_address": "0x101fb0ea0",
+      "chars": "0x101fb0e80",
+      "encoding": "utf-8",
+      "length": 20,
+      "text": "darksword.allprocoff",
+      "transform_functions": [
+        "0x1014169e0"
+      ]
+    },
+    {
+      "object_address": "0x101fb1ca0",
+      "chars": "0x101fb1c80",
+      "encoding": "utf-8",
+      "length": 21,
+      "text": "setDisableUpdateMask:",
+      "transform_functions": [
+        "0x10141b770"
+      ]
+    },
+    {
+      "object_address": "0x101fb1d00",
+      "chars": "0x101fb1ce0",
+      "encoding": "utf-8",
+      "length": 22,
+      "text": "AXHUDBackgroundContent",
+      "transform_functions": [
+        "0x10141ddf8"
+      ]
+    },
+    {
+      "object_address": "0x101fb1ea0",
+      "chars": "0x101fb1e80",
+      "encoding": "utf-8",
+      "length": 17,
+      "text": "Rajdhani Bold.otf",
+      "transform_functions": [
+        "0x10142c5bc"
+      ]
+    },
+    {
+      "object_address": "0x101fb2210",
+      "chars": "0x101fb202a",
+      "encoding": "utf-8",
+      "length": 13,
+      "text": "click_coord_x",
+      "transform_functions": [
+        "0x10144a414"
+      ]
+    },
+    {
+      "object_address": "0x101fb2230",
+      "chars": "0x101fb2046",
+      "encoding": "utf-8",
+      "length": 13,
+      "text": "click_coord_y",
+      "transform_functions": [
+        "0x10144a414"
+      ]
+    },
+    {
+      "object_address": "0x101fb2250",
+      "chars": "0x101fb2080",
+      "encoding": "utf-8",
+      "length": 17,
+      "text": "click_coord_space",
+      "transform_functions": [
+        "0x10144a414"
+      ]
+    },
+    {
+      "object_address": "0x101fb2270",
+      "chars": "0x101fb2098",
+      "encoding": "utf-8",
+      "length": 5,
+      "text": "fixed",
+      "transform_functions": [
+        "0x10144a414"
+      ]
+    },
+    {
+      "object_address": "0x101fb2470",
+      "chars": "0x101fb22e0",
+      "encoding": "utf-8",
+      "length": 59,
+      "text": "https://game.gtimg.cn/images/yxzj/img201606/summoner/%d.jpg",
+      "transform_functions": [
+        "0x10147469c"
+      ]
+    },
+    {
+      "object_address": "0x101fb2490",
+      "chars": "0x101fb2360",
+      "encoding": "utf-8",
+      "length": 61,
+      "text": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/%d/%d.jpg",
+      "transform_functions": [
+        "0x10147469c"
+      ]
+    },
+    {
+      "object_address": "0x101fb24b0",
+      "chars": "0x101fb23e0",
+      "encoding": "utf-8",
+      "length": 63,
+      "text": "https://game.gtimg.cn/images/yxzj/img201606/summonero/80119.png",
+      "transform_functions": [
+        "0x10147469c"
+      ]
+    },
+    {
+      "object_address": "0x101fb24d0",
+      "chars": "0x101fb242e",
+      "encoding": "utf-8",
+      "length": 13,
+      "text": "AXHUDTextures",
+      "transform_functions": [
+        "0x10147469c"
+      ]
+    },
+    {
+      "object_address": "0x101fb24f0",
+      "chars": "0x101fb2442",
+      "encoding": "utf-8",
+      "length": 5,
+      "text": "skill",
+      "transform_functions": [
+        "0x10147469c"
+      ]
+    },
+    {
+      "object_address": "0x101fb2510",
+      "chars": "0x101fb244d",
+      "encoding": "utf-8",
+      "length": 4,
+      "text": "hero",
+      "transform_functions": [
+        "0x10147469c"
+      ]
+    },
+    {
+      "object_address": "0x101fb2530",
+      "chars": "0x101fb245c",
+      "encoding": "utf-8",
+      "length": 9,
+      "text": "%@-%d.jpg",
+      "transform_functions": [
+        "0x10147469c"
+      ]
+    },
+    {
+      "object_address": "0x101fb25a0",
+      "chars": "0x101fb2593",
+      "encoding": "utf-8",
+      "length": 11,
+      "text": "setHandler:",
+      "transform_functions": [
+        "0x10147f424"
+      ]
+    },
+    {
+      "object_address": "0x101fb25f0",
+      "chars": "0x101fb25cc",
+      "encoding": "utf-8",
+      "length": 11,
+      "text": "orientation",
+      "transform_functions": [
+        "0x101480b4c"
+      ]
+    },
+    {
+      "object_address": "0x101fb2610",
+      "chars": "0x101fb25e1",
+      "encoding": "utf-8",
+      "length": 8,
+      "text": "duration",
+      "transform_functions": [
+        "0x101480b4c"
+      ]
+    },
+    {
+      "object_address": "0x101fd3460",
+      "chars": "0x101fd3430",
+      "encoding": "utf-8",
+      "length": 16,
+      "text": "MTE3LjcyLjE4OC42",
+      "transform_functions": [
+        "0x101553594"
+      ]
+    },
+    {
+      "object_address": "0x101fd3480",
+      "chars": "0x101fd344a",
+      "encoding": "utf-8",
+      "length": 8,
+      "text": "Mzg5Mg==",
+      "transform_functions": [
+        "0x101553594"
+      ]
+    },
+    {
+      "object_address": "0x102047a60",
+      "chars": "0x102047a4e",
+      "encoding": "utf-16-le",
+      "length": 6,
+      "text": "退出 HUD",
+      "transform_functions": [
+        "0x101648e34"
+      ]
+    },
+    {
+      "object_address": "0x102047b00",
+      "chars": "0x102047a8a",
+      "encoding": "utf-16-le",
+      "length": 4,
+      "text": "绘制功能",
+      "transform_functions": [
+        "0x10164bcfc"
+      ]
+    },
+    {
+      "object_address": "0x102047b20",
+      "chars": "0x102047a9e",
+      "encoding": "utf-16-le",
+      "length": 4,
+      "text": "进阶功能",
+      "transform_functions": [
+        "0x10164bcfc"
+      ]
+    },
+    {
+      "object_address": "0x102047b40",
+      "chars": "0x102047ab2",
+      "encoding": "utf-16-le",
+      "length": 4,
+      "text": "设置功能",
+      "transform_functions": [
+        "0x10164bcfc"
+      ]
+    },
+    {
+      "object_address": "0x102047b60",
+      "chars": "0x102047abf",
+      "encoding": "utf-8",
+      "length": 2,
+      "text": "AX",
+      "transform_functions": [
+        "0x10164bcfc"
+      ]
+    },
+    {
+      "object_address": "0x102047b80",
+      "chars": "0x102047ac9",
+      "encoding": "utf-8",
+      "length": 6,
+      "text": "AX Pro",
+      "transform_functions": [
+        "0x10164bcfc"
+      ]
+    },
+    {
+      "object_address": "0x102047ba0",
+      "chars": "0x102047ad8",
+      "encoding": "utf-8",
+      "length": 7,
+      "text": "CONTROL",
+      "transform_functions": [
+        "0x10164bcfc"
+      ]
+    },
+    {
+      "object_address": "0x102047bc0",
+      "chars": "0x102047aee",
+      "encoding": "utf-8",
+      "length": 13,
+      "text": "VERSION 1.5.0",
+      "transform_functions": [
+        "0x10164bcfc"
+      ]
+    },
+    {
+      "object_address": "0x102047c50",
+      "chars": "0x102047be9",
+      "encoding": "utf-8",
+      "length": 8,
+      "text": "map.fill",
+      "transform_functions": [
+        "0x101653484"
+      ]
+    },
+    {
+      "object_address": "0x102047c70",
+      "chars": "0x102047bfc",
+      "encoding": "utf-8",
+      "length": 9,
+      "text": "bolt.fill",
+      "transform_functions": [
+        "0x101653484"
+      ]
+    },
+    {
+      "object_address": "0x102047c90",
+      "chars": "0x102047c30",
+      "encoding": "utf-8",
+      "length": 19,
+      "text": "slider.horizontal.3",
+      "transform_functions": [
+        "0x101653484"
+      ]
+    },
+    {
+      "object_address": "0x102047de0",
+      "chars": "0x102047cbc",
+      "encoding": "utf-16-le",
+      "length": 5,
+      "text": "小地图绘制",
+      "transform_functions": [
+        "0x10165f710"
+      ]
+    },
+    {
+      "object_address": "0x102047e00",
+      "chars": "0x102047cd4",
+      "encoding": "utf-16-le",
+      "length": 5,
+      "text": "小地图血量",
+      "transform_functions": [
+        "0x10165f710"
+      ]
+    },
+    {
+      "object_address": "0x102047e20",
+      "chars": "0x102047cec",
+      "encoding": "utf-16-le",
+      "length": 5,
+      "text": "小地图回城",
+      "transform_functions": [
+        "0x10165f710"
+      ]
+    },
+    {
+      "object_address": "0x102047e40",
+      "chars": "0x102047d04",
+      "encoding": "utf-16-le",
+      "length": 5,
+      "text": "小地图野怪",
+      "transform_functions": [
+        "0x10165f710"
+      ]
+    },
+    {
+      "object_address": "0x102047e60",
+      "chars": "0x102047d1c",
+      "encoding": "utf-16-le",
+      "length": 5,
+      "text": "小地图兵线",
+      "transform_functions": [
+        "0x10165f710"
+      ]
+    },
+    {
+      "object_address": "0x102047e80",
+      "chars": "0x102047d30",
+      "encoding": "utf-16-le",
+      "length": 3,
+      "text": "小地图",
+      "transform_functions": [
+        "0x10165f710"
+      ]
+    },
+    {
+      "object_address": "0x102047ea0",
+      "chars": "0x102047d44",
+      "encoding": "utf-16-le",
+      "length": 5,
+      "text": "召唤师技能",
+      "transform_functions": [
+        "0x10165f710"
+      ]
+    },
+    {
+      "object_address": "0x102047ec0",
+      "chars": "0x102047d5c",
+      "encoding": "utf-16-le",
+      "length": 5,
+      "text": "大地图射线",
+      "transform_functions": [
+        "0x10165f710"
+      ]
+    },
+    {
+      "object_address": "0x102047ee0",
+      "chars": "0x102047d74",
+      "encoding": "utf-16-le",
+      "length": 5,
+      "text": "大地图方框",
+      "transform_functions": [
+        "0x10165f710"
+      ]
+    },
+    {
+      "object_address": "0x102047f00",
+      "chars": "0x102047d8c",
+      "encoding": "utf-16-le",
+      "length": 5,
+      "text": "大地图头像",
+      "transform_functions": [
+        "0x10165f710"
+      ]
+    },
+    {
+      "object_address": "0x102047f20",
+      "chars": "0x102047dc0",
+      "encoding": "utf-16-le",
+      "length": 8,
+      "text": "大地图 / 其它",
+      "transform_functions": [
+        "0x10165f710"
+      ]
+    },
+    {
+      "object_address": "0x1020482e0",
+      "chars": "0x102047f74",
+      "encoding": "utf-16-le",
+      "length": 1,
+      "text": "✓",
+      "transform_functions": [
+        "0x101669ff8"
+      ]
+    },
+    {
+      "object_address": "0x102048300",
+      "chars": "0x102047f82",
+      "encoding": "utf-16-le",
+      "length": 4,
+      "text": "自动功能",
+      "transform_functions": [
+        "0x101669ff8"
+      ]
+    },
+    {
+      "object_address": "0x102048320",
+      "chars": "0x102047f96",
+      "encoding": "utf-16-le",
+      "length": 4,
+      "text": "人物视野",
+      "transform_functions": [
+        "0x101669ff8"
+      ]
+    },
+    {
+      "object_address": "0x102048340",
+      "chars": "0x102047faa",
+      "encoding": "utf-16-le",
+      "length": 4,
+      "text": "斩杀敌人",
+      "transform_functions": [
+        "0x101669ff8"
+      ]
+    },
+    {
+      "object_address": "0x102048360",
+      "chars": "0x102047ff0",
+      "encoding": "utf-16-le",
+      "length": 16,
+      "text": "精准自动计算血量并给敌人最终一击",
+      "transform_functions": [
+        "0x101669ff8"
+      ]
+    },
+    {
+      "object_address": "0x102048380",
+      "chars": "0x10204801c",
+      "encoding": "utf-8",
+      "length": 9,
+      "text": "auto.kill",
+      "transform_functions": [
+        "0x101669ff8"
+      ]
+    },
+    {
+      "object_address": "0x1020483a0",
+      "chars": "0x10204802c",
+      "encoding": "utf-8",
+      "length": 5,
+      "text": "scope",
+      "transform_functions": [
+        "0x101669ff8"
+      ]
+    },
+    {
+      "object_address": "0x1020483c0",
+      "chars": "0x102048040",
+      "encoding": "utf-16-le",
+      "length": 6,
+      "text": "斩杀坐标设置",
+      "transform_functions": [
+        "0x101669ff8"
+      ]
+    },
+    {
+      "object_address": "0x1020483e0",
+      "chars": "0x102048070",
+      "encoding": "utf-16-le",
+      "length": 10,
+      "text": "点击屏幕记录终结位置",
+      "transform_functions": [
+        "0x101669ff8"
+      ]
+    },
+    {
+      "object_address": "0x102048400",
+      "chars": "0x102048090",
+      "encoding": "utf-16-le",
+      "length": 4,
+      "text": "设置坐标",
+      "transform_functions": [
+        "0x101669ff8"
+      ]
+    },
+    {
+      "object_address": "0x102048420",
+      "chars": "0x1020480a2",
+      "encoding": "utf-16-le",
+      "length": 3,
+      "text": "未设置",
+      "transform_functions": [
+        "0x101669ff8"
+      ]
+    },
+    {
+      "object_address": "0x102048440",
+      "chars": "0x1020480d0",
+      "encoding": "utf-16-le",
+      "length": 11,
+      "text": "自身视野暴露点(兵线)",
+      "transform_functions": [
+        "0x101669ff8"
+      ]
+    },
+    {
+      "object_address": "0x102048460",
+      "chars": "0x1020480f6",
+      "encoding": "utf-8",
+      "length": 13,
+      "text": "shiye.soldier",
+      "transform_functions": [
+        "0x101669ff8"
+      ]
+    },
+    {
+      "object_address": "0x102048480",
+      "chars": "0x102048130",
+      "encoding": "utf-16-le",
+      "length": 11,
+      "text": "自身视野暴露点(敌人)",
+      "transform_functions": [
+        "0x101669ff8"
+      ]
+    },
+    {
+      "object_address": "0x1020484a0",
+      "chars": "0x102048153",
+      "encoding": "utf-8",
+      "length": 10,
+      "text": "shiye.hero",
+      "transform_functions": [
+        "0x101669ff8"
+      ]
+    },
+    {
+      "object_address": "0x1020484c0",
+      "chars": "0x102048180",
+      "encoding": "utf-16-le",
+      "length": 9,
+      "text": "自身暴露给敌方兵线",
+      "transform_functions": [
+        "0x101669ff8"
+      ]
+    },
+    {
+      "object_address": "0x1020484e0",
+      "chars": "0x1020481c0",
+      "encoding": "utf-16-le",
+      "length": 9,
+      "text": "自身暴露给敌人英雄",
+      "transform_functions": [
+        "0x101669ff8"
+      ]
+    },
+    {
+      "object_address": "0x102048500",
+      "chars": "0x1020481e4",
+      "encoding": "utf-16-le",
+      "length": 7,
+      "text": "小地图敌人视野",
+      "transform_functions": [
+        "0x101669ff8"
+      ]
+    },
+    {
+      "object_address": "0x102048520",
+      "chars": "0x102048220",
+      "encoding": "utf-8",
+      "length": 19,
+      "text": "minimap.enemyvision",
+      "transform_functions": [
+        "0x101669ff8"
+      ]
+    },
+    {
+      "object_address": "0x102048540",
+      "chars": "0x102048260",
+      "encoding": "utf-8",
+      "length": 16,
+      "text": "info.circle.fill",
+      "transform_functions": [
+        "0x101669ff8"
+      ]
+    },
+    {
+      "object_address": "0x102048560",
+      "chars": "0x1020482b0",
+      "encoding": "utf-16-le",
+      "length": 21,
+      "text": "头像亮表示暴露视野，头像暗表示处于视野盲区",
+      "transform_functions": [
+        "0x101669ff8"
+      ]
+    },
+    {
+      "object_address": "0x1020485d0",
+      "chars": "0x1020485ba",
+      "encoding": "utf-8",
+      "length": 9,
+      "text": "auto.kill",
+      "transform_functions": [
+        "0x10168bf64"
+      ]
+    },
+    {
+      "object_address": "0x102048720",
+      "chars": "0x10204862a",
+      "encoding": "utf-8",
+      "length": 9,
+      "text": "auto.kill",
+      "transform_functions": [
+        "0x101694710"
+      ]
+    },
+    {
+      "object_address": "0x102048740",
+      "chars": "0x102048642",
+      "encoding": "utf-8",
+      "length": 13,
+      "text": "shiye.soldier",
+      "transform_functions": [
+        "0x101694710"
+      ]
+    },
+    {
+      "object_address": "0x102048760",
+      "chars": "0x10204865b",
+      "encoding": "utf-8",
+      "length": 10,
+      "text": "shiye.hero",
+      "transform_functions": [
+        "0x101694710"
+      ]
+    },
+    {
+      "object_address": "0x102048780",
+      "chars": "0x102048690",
+      "encoding": "utf-8",
+      "length": 19,
+      "text": "minimap.enemyvision",
+      "transform_functions": [
+        "0x101694710"
+      ]
+    },
+    {
+      "object_address": "0x1020487a0",
+      "chars": "0x1020486a9",
+      "encoding": "utf-8",
+      "length": 4,
+      "text": "draw",
+      "transform_functions": [
+        "0x101694710"
+      ]
+    },
+    {
+      "object_address": "0x1020487c0",
+      "chars": "0x1020486b1",
+      "encoding": "utf-8",
+      "length": 2,
+      "text": "hp",
+      "transform_functions": [
+        "0x101694710"
+      ]
+    },
+    {
+      "object_address": "0x1020487e0",
+      "chars": "0x1020486b9",
+      "encoding": "utf-8",
+      "length": 4,
+      "text": "back",
+      "transform_functions": [
+        "0x101694710"
+      ]
+    },
+    {
+      "object_address": "0x102048800",
+      "chars": "0x1020486c6",
+      "encoding": "utf-8",
+      "length": 7,
+      "text": "monster",
+      "transform_functions": [
+        "0x101694710"
+      ]
+    },
+    {
+      "object_address": "0x102048820",
+      "chars": "0x1020486d6",
+      "encoding": "utf-8",
+      "length": 7,
+      "text": "soldier",
+      "transform_functions": [
+        "0x101694710"
+      ]
+    },
+    {
+      "object_address": "0x102048840",
+      "chars": "0x1020486e4",
+      "encoding": "utf-8",
+      "length": 5,
+      "text": "skill",
+      "transform_functions": [
+        "0x101694710"
+      ]
+    },
+    {
+      "object_address": "0x102048860",
+      "chars": "0x1020486ef",
+      "encoding": "utf-8",
+      "length": 4,
+      "text": "line",
+      "transform_functions": [
+        "0x101694710"
+      ]
+    },
+    {
+      "object_address": "0x102048880",
+      "chars": "0x1020486f8",
+      "encoding": "utf-8",
+      "length": 3,
+      "text": "box",
+      "transform_functions": [
+        "0x101694710"
+      ]
+    },
+    {
+      "object_address": "0x1020488a0",
+      "chars": "0x102048708",
+      "encoding": "utf-8",
+      "length": 11,
+      "text": "bigmapimage",
+      "transform_functions": [
+        "0x101694710"
+      ]
+    },
+    {
+      "object_address": "0x102048910",
+      "chars": "0x1020488cb",
+      "encoding": "utf-8",
+      "length": 10,
+      "text": "skill.size",
+      "transform_functions": [
+        "0x101696ff8"
+      ]
+    },
+    {
+      "object_address": "0x102048930",
+      "chars": "0x1020488de",
+      "encoding": "utf-8",
+      "length": 7,
+      "text": "skill.x",
+      "transform_functions": [
+        "0x101696ff8"
+      ]
+    },
+    {
+      "object_address": "0x102048950",
+      "chars": "0x1020488ee",
+      "encoding": "utf-8",
+      "length": 7,
+      "text": "skill.y",
+      "transform_functions": [
+        "0x101696ff8"
+      ]
+    },
+    {
+      "object_address": "0x102048970",
+      "chars": "0x1020488fe",
+      "encoding": "utf-8",
+      "length": 7,
+      "text": "mapsize",
+      "transform_functions": [
+        "0x101696ff8"
+      ]
+    },
+    {
+      "object_address": "0x102048990",
+      "chars": "0x10204890b",
+      "encoding": "utf-8",
+      "length": 4,
+      "text": "mapx",
+      "transform_functions": [
+        "0x101696ff8"
+      ]
+    },
+    {
+      "object_address": "0x102048a80",
+      "chars": "0x1020489b5",
+      "encoding": "utf-8",
+      "length": 4,
+      "text": "%.0f",
+      "transform_functions": [
+        "0x101697ff0"
+      ]
+    },
+    {
+      "object_address": "0x102048aa0",
+      "chars": "0x1020489bd",
+      "encoding": "utf-8",
+      "length": 2,
+      "text": "%f",
+      "transform_functions": [
+        "0x101697ff0"
+      ]
+    },
+    {
+      "object_address": "0x102048ac0",
+      "chars": "0x1020489cb",
+      "encoding": "utf-8",
+      "length": 10,
+      "text": "skill.size",
+      "transform_functions": [
+        "0x101697ff0"
+      ]
+    },
+    {
+      "object_address": "0x102048ae0",
+      "chars": "0x1020489de",
+      "encoding": "utf-8",
+      "length": 7,
+      "text": "skill.x",
+      "transform_functions": [
+        "0x101697ff0"
+      ]
+    },
+    {
+      "object_address": "0x102048b00",
+      "chars": "0x1020489ee",
+      "encoding": "utf-8",
+      "length": 7,
+      "text": "skill.y",
+      "transform_functions": [
+        "0x101697ff0"
+      ]
+    },
+    {
+      "object_address": "0x102048b20",
+      "chars": "0x1020489fe",
+      "encoding": "utf-8",
+      "length": 7,
+      "text": "mapsize",
+      "transform_functions": [
+        "0x101697ff0"
+      ]
+    },
+    {
+      "object_address": "0x102048b40",
+      "chars": "0x102048a0b",
+      "encoding": "utf-8",
+      "length": 4,
+      "text": "mapx",
+      "transform_functions": [
+        "0x101697ff0"
+      ]
+    },
+    {
+      "object_address": "0x102048b60",
+      "chars": "0x102048a1a",
+      "encoding": "utf-16-le",
+      "length": 4,
+      "text": "技能大小",
+      "transform_functions": [
+        "0x101697ff0"
+      ]
+    },
+    {
+      "object_address": "0x102048b80",
+      "chars": "0x102048a30",
+      "encoding": "utf-16-le",
+      "length": 5,
+      "text": "技能位置X",
+      "transform_functions": [
+        "0x101697ff0"
+      ]
+    },
+    {
+      "object_address": "0x102048ba0",
+      "chars": "0x102048a48",
+      "encoding": "utf-16-le",
+      "length": 5,
+      "text": "技能位置Y",
+      "transform_functions": [
+        "0x101697ff0"
+      ]
+    },
+    {
+      "object_address": "0x102048bc0",
+      "chars": "0x102048a5e",
+      "encoding": "utf-16-le",
+      "length": 4,
+      "text": "地图大小",
+      "transform_functions": [
+        "0x101697ff0"
+      ]
+    },
+    {
+      "object_address": "0x102048be0",
+      "chars": "0x102048a72",
+      "encoding": "utf-16-le",
+      "length": 4,
+      "text": "地图位置",
+      "transform_functions": [
+        "0x101697ff0"
+      ]
+    },
+    {
+      "object_address": "0x102048c60",
+      "chars": "0x102048c05",
+      "encoding": "utf-8",
+      "length": 4,
+      "text": "%.0f",
+      "transform_functions": [
+        "0x1016a5190"
+      ]
+    },
+    {
+      "object_address": "0x102048c80",
+      "chars": "0x102048c15",
+      "encoding": "utf-8",
+      "length": 10,
+      "text": "skill.size",
+      "transform_functions": [
+        "0x1016a5190"
+      ]
+    },
+    {
+      "object_address": "0x102048ca0",
+      "chars": "0x102048c28",
+      "encoding": "utf-8",
+      "length": 7,
+      "text": "skill.x",
+      "transform_functions": [
+        "0x1016a5190"
+      ]
+    },
+    {
+      "object_address": "0x102048cc0",
+      "chars": "0x102048c38",
+      "encoding": "utf-8",
+      "length": 7,
+      "text": "skill.y",
+      "transform_functions": [
+        "0x1016a5190"
+      ]
+    },
+    {
+      "object_address": "0x102048ce0",
+      "chars": "0x102048c48",
+      "encoding": "utf-8",
+      "length": 7,
+      "text": "mapsize",
+      "transform_functions": [
+        "0x1016a5190"
+      ]
+    },
+    {
+      "object_address": "0x102048d00",
+      "chars": "0x102048c55",
+      "encoding": "utf-8",
+      "length": 4,
+      "text": "mapx",
+      "transform_functions": [
+        "0x1016a5190"
+      ]
+    },
+    {
+      "object_address": "0x102048d70",
+      "chars": "0x102048d5b",
+      "encoding": "utf-8",
+      "length": 10,
+      "text": "data:image",
+      "transform_functions": [
+        "0x1016a9960"
+      ]
+    },
+    {
+      "object_address": "0x102048d90",
+      "chars": "0x102048d68",
+      "encoding": "utf-8",
+      "length": 1,
+      "text": ",",
+      "transform_functions": [
+        "0x1016a9960"
+      ]
+    },
+    {
+      "object_address": "0x102048e10",
+      "chars": "0x102048dbc",
+      "encoding": "utf-8",
+      "length": 11,
+      "text": "setHandler:",
+      "transform_functions": [
+        "0x1016b231c"
+      ]
+    },
+    {
+      "object_address": "0x102048e60",
+      "chars": "0x102048e39",
+      "encoding": "utf-8",
+      "length": 8,
+      "text": "duration",
+      "transform_functions": [
+        "0x1016b3ae4"
+      ]
+    },
+    {
+      "object_address": "0x102048e80",
+      "chars": "0x102048e4e",
+      "encoding": "utf-8",
+      "length": 11,
+      "text": "orientation",
+      "transform_functions": [
+        "0x1016b3ae4"
+      ]
+    },
+    {
+      "object_address": "0x102048ee0",
+      "chars": "0x102048ec0",
+      "encoding": "utf-8",
+      "length": 26,
+      "text": "activeInterfaceOrientation",
+      "transform_functions": [
+        "0x1016b4f18"
+      ]
+    },
+    {
+      "object_address": "0x102048ff0",
+      "chars": "0x102048f0e",
+      "encoding": "utf-8",
+      "length": 13,
+      "text": "shiye.soldier",
+      "transform_functions": [
+        "0x1016bad20"
+      ]
+    },
+    {
+      "object_address": "0x102049010",
+      "chars": "0x102048f27",
+      "encoding": "utf-8",
+      "length": 10,
+      "text": "shiye.hero",
+      "transform_functions": [
+        "0x1016bad20"
+      ]
+    },
+    {
+      "object_address": "0x102049030",
+      "chars": "0x102048f60",
+      "encoding": "utf-8",
+      "length": 19,
+      "text": "minimap.enemyvision",
+      "transform_functions": [
+        "0x1016bad20"
+      ]
+    },
+    {
+      "object_address": "0x102049050",
+      "chars": "0x102048f79",
+      "encoding": "utf-8",
+      "length": 4,
+      "text": "draw",
+      "transform_functions": [
+        "0x1016bad20"
+      ]
+    },
+    {
+      "object_address": "0x102049070",
+      "chars": "0x102048f81",
+      "encoding": "utf-8",
+      "length": 2,
+      "text": "hp",
+      "transform_functions": [
+        "0x1016bad20"
+      ]
+    },
+    {
+      "object_address": "0x102049090",
+      "chars": "0x102048f89",
+      "encoding": "utf-8",
+      "length": 4,
+      "text": "back",
+      "transform_functions": [
+        "0x1016bad20"
+      ]
+    },
+    {
+      "object_address": "0x1020490b0",
+      "chars": "0x102048f96",
+      "encoding": "utf-8",
+      "length": 7,
+      "text": "monster",
+      "transform_functions": [
+        "0x1016bad20"
+      ]
+    },
+    {
+      "object_address": "0x1020490d0",
+      "chars": "0x102048fa6",
+      "encoding": "utf-8",
+      "length": 7,
+      "text": "soldier",
+      "transform_functions": [
+        "0x1016bad20"
+      ]
+    },
+    {
+      "object_address": "0x1020490f0",
+      "chars": "0x102048fb4",
+      "encoding": "utf-8",
+      "length": 5,
+      "text": "skill",
+      "transform_functions": [
+        "0x1016bad20"
+      ]
+    },
+    {
+      "object_address": "0x102049110",
+      "chars": "0x102048fbf",
+      "encoding": "utf-8",
+      "length": 4,
+      "text": "line",
+      "transform_functions": [
+        "0x1016bad20"
+      ]
+    },
+    {
+      "object_address": "0x102049130",
+      "chars": "0x102048fc8",
+      "encoding": "utf-8",
+      "length": 3,
+      "text": "box",
+      "transform_functions": [
+        "0x1016bad20"
+      ]
+    },
+    {
+      "object_address": "0x102049150",
+      "chars": "0x102048fd8",
+      "encoding": "utf-8",
+      "length": 11,
+      "text": "bigmapimage",
+      "transform_functions": [
+        "0x1016bad20"
+      ]
+    },
+    {
+      "object_address": "0x102049180",
+      "chars": "0x102049178",
+      "encoding": "utf-8",
+      "length": 7,
+      "text": "skill.y",
+      "transform_functions": [
+        "0x1016bcf58"
+      ]
+    },
+    {
+      "object_address": "0x1020492f0",
+      "chars": "0x1020491aa",
+      "encoding": "utf-8",
+      "length": 9,
+      "text": "auto.kill",
+      "transform_functions": [
+        "0x1016bdb4c"
+      ]
+    },
+    {
+      "object_address": "0x102049310",
+      "chars": "0x1020491c2",
+      "encoding": "utf-8",
+      "length": 13,
+      "text": "shiye.soldier",
+      "transform_functions": [
+        "0x1016bdb4c"
+      ]
+    },
+    {
+      "object_address": "0x102049330",
+      "chars": "0x1020491db",
+      "encoding": "utf-8",
+      "length": 10,
+      "text": "shiye.hero",
+      "transform_functions": [
+        "0x1016bdb4c"
+      ]
+    },
+    {
+      "object_address": "0x102049350",
+      "chars": "0x102049210",
+      "encoding": "utf-8",
+      "length": 19,
+      "text": "minimap.enemyvision",
+      "transform_functions": [
+        "0x1016bdb4c"
+      ]
+    },
+    {
+      "object_address": "0x102049370",
+      "chars": "0x102049229",
+      "encoding": "utf-8",
+      "length": 4,
+      "text": "draw",
+      "transform_functions": [
+        "0x1016bdb4c"
+      ]
+    },
+    {
+      "object_address": "0x102049390",
+      "chars": "0x102049231",
+      "encoding": "utf-8",
+      "length": 2,
+      "text": "hp",
+      "transform_functions": [
+        "0x1016bdb4c"
+      ]
+    },
+    {
+      "object_address": "0x1020493b0",
+      "chars": "0x102049239",
+      "encoding": "utf-8",
+      "length": 4,
+      "text": "back",
+      "transform_functions": [
+        "0x1016bdb4c"
+      ]
+    },
+    {
+      "object_address": "0x1020493d0",
+      "chars": "0x102049246",
+      "encoding": "utf-8",
+      "length": 7,
+      "text": "monster",
+      "transform_functions": [
+        "0x1016bdb4c"
+      ]
+    },
+    {
+      "object_address": "0x1020493f0",
+      "chars": "0x102049256",
+      "encoding": "utf-8",
+      "length": 7,
+      "text": "soldier",
+      "transform_functions": [
+        "0x1016bdb4c"
+      ]
+    },
+    {
+      "object_address": "0x102049410",
+      "chars": "0x102049264",
+      "encoding": "utf-8",
+      "length": 5,
+      "text": "skill",
+      "transform_functions": [
+        "0x1016bdb4c"
+      ]
+    },
+    {
+      "object_address": "0x102049430",
+      "chars": "0x10204926f",
+      "encoding": "utf-8",
+      "length": 4,
+      "text": "line",
+      "transform_functions": [
+        "0x1016bdb4c"
+      ]
+    },
+    {
+      "object_address": "0x102049450",
+      "chars": "0x102049278",
+      "encoding": "utf-8",
+      "length": 3,
+      "text": "box",
+      "transform_functions": [
+        "0x1016bdb4c"
+      ]
+    },
+    {
+      "object_address": "0x102049470",
+      "chars": "0x102049288",
+      "encoding": "utf-8",
+      "length": 11,
+      "text": "bigmapimage",
+      "transform_functions": [
+        "0x1016bdb4c"
+      ]
+    },
+    {
+      "object_address": "0x102049490",
+      "chars": "0x10204929f",
+      "encoding": "utf-8",
+      "length": 10,
+      "text": "skill.size",
+      "transform_functions": [
+        "0x1016bdb4c"
+      ]
+    },
+    {
+      "object_address": "0x1020494b0",
+      "chars": "0x1020492b2",
+      "encoding": "utf-8",
+      "length": 7,
+      "text": "skill.x",
+      "transform_functions": [
+        "0x1016bdb4c"
+      ]
+    },
+    {
+      "object_address": "0x1020494d0",
+      "chars": "0x1020492c2",
+      "encoding": "utf-8",
+      "length": 7,
+      "text": "skill.y",
+      "transform_functions": [
+        "0x1016bdb4c"
+      ]
+    },
+    {
+      "object_address": "0x1020494f0",
+      "chars": "0x1020492d2",
+      "encoding": "utf-8",
+      "length": 7,
+      "text": "mapsize",
+      "transform_functions": [
+        "0x1016bdb4c"
+      ]
+    },
+    {
+      "object_address": "0x102049510",
+      "chars": "0x1020492df",
+      "encoding": "utf-8",
+      "length": 4,
+      "text": "mapx",
+      "transform_functions": [
+        "0x1016bdb4c"
+      ]
+    },
+    {
+      "object_address": "0x1020495e0",
+      "chars": "0x102049536",
+      "encoding": "utf-8",
+      "length": 5,
+      "text": "scope",
+      "transform_functions": [
+        "0x1016cc840"
+      ]
+    },
+    {
+      "object_address": "0x102049600",
+      "chars": "0x1020495b0",
+      "encoding": "utf-16-le",
+      "length": 20,
+      "text": "点击屏幕选择斩杀位置\n确认后保存当前坐标",
+      "transform_functions": [
+        "0x1016cc840"
+      ]
+    },
+    {
+      "object_address": "0x102049620",
+      "chars": "0x102049542",
+      "encoding": "utf-8",
+      "length": 5,
+      "text": "xmark",
+      "transform_functions": [
+        "0x1016cc840"
+      ]
+    },
+    {
+      "object_address": "0x102049640",
+      "chars": "0x10204954e",
+      "encoding": "utf-16-le",
+      "length": 2,
+      "text": "取消",
+      "transform_functions": [
+        "0x1016cc840"
+      ]
+    },
+    {
+      "object_address": "0x102049660",
+      "chars": "0x10204955e",
+      "encoding": "utf-8",
+      "length": 9,
+      "text": "checkmark",
+      "transform_functions": [
+        "0x1016cc840"
+      ]
+    },
+    {
+      "object_address": "0x102049680",
+      "chars": "0x102049572",
+      "encoding": "utf-16-le",
+      "length": 4,
+      "text": "确认保存",
+      "transform_functions": [
+        "0x1016cc840"
+      ]
+    },
+    {
+      "object_address": "0x1020497a0",
+      "chars": "0x1020496d0",
+      "encoding": "utf-16-le",
+      "length": 21,
+      "text": "坐标转换异常\n请等待画面旋转完成后重新点击",
+      "transform_functions": [
+        "0x1016d8e44"
+      ]
+    },
+    {
+      "object_address": "0x1020497c0",
+      "chars": "0x102049740",
+      "encoding": "utf-16-le",
+      "length": 29,
+      "text": "已锁定坐标  (%.0f, %.0f)\n确认后保存当前位置",
+      "transform_functions": [
+        "0x1016d8e44"
+      ]
+    },
+    {
+      "object_address": "0x1020497e0",
+      "chars": "0x102049787",
+      "encoding": "utf-8",
+      "length": 10,
+      "text": "%.0f, %.0f",
+      "transform_functions": [
+        "0x1016d8e44"
+      ]
+    },
+    {
+      "object_address": "0x102049860",
+      "chars": "0x102049830",
+      "encoding": "utf-16-le",
+      "length": 19,
+      "text": "请先点击屏幕选择位置\n当前尚未记录坐标",
+      "transform_functions": [
+        "0x1016dfdcc"
+      ]
+    },
+    {
+      "object_address": "0x102049910",
+      "chars": "0x10204988e",
+      "encoding": "utf-8",
+      "length": 13,
+      "text": "click_coord_x",
+      "transform_functions": [
+        "0x1016e0894"
+      ]
+    },
+    {
+      "object_address": "0x102049930",
+      "chars": "0x1020498aa",
+      "encoding": "utf-8",
+      "length": 13,
+      "text": "click_coord_y",
+      "transform_functions": [
+        "0x1016e0894"
+      ]
+    },
+    {
+      "object_address": "0x102049950",
+      "chars": "0x1020498be",
+      "encoding": "utf-8",
+      "length": 5,
+      "text": "fixed",
+      "transform_functions": [
+        "0x1016e0894"
+      ]
+    },
+    {
+      "object_address": "0x102049970",
+      "chars": "0x1020498f0",
+      "encoding": "utf-8",
+      "length": 17,
+      "text": "click_coord_space",
+      "transform_functions": [
+        "0x1016e0894"
+      ]
+    },
+    {
+      "object_address": "0x102049a20",
+      "chars": "0x10204999e",
+      "encoding": "utf-8",
+      "length": 13,
+      "text": "click_coord_x",
+      "transform_functions": [
+        "0x1016e1abc"
+      ]
+    },
+    {
+      "object_address": "0x102049a40",
+      "chars": "0x1020499ba",
+      "encoding": "utf-8",
+      "length": 13,
+      "text": "click_coord_y",
+      "transform_functions": [
+        "0x1016e1abc"
+      ]
+    },
+    {
+      "object_address": "0x102049a60",
+      "chars": "0x1020499ce",
+      "encoding": "utf-8",
+      "length": 5,
+      "text": "fixed",
+      "transform_functions": [
+        "0x1016e1abc"
+      ]
+    },
+    {
+      "object_address": "0x102049a80",
+      "chars": "0x102049a00",
+      "encoding": "utf-8",
+      "length": 17,
+      "text": "click_coord_space",
+      "transform_functions": [
+        "0x1016e1abc"
+      ]
+    },
+    {
+      "object_address": "0x102049ad0",
+      "chars": "0x102049aa8",
+      "encoding": "utf-16-le",
+      "length": 3,
+      "text": "未设置",
+      "transform_functions": [
+        "0x1016e416c"
+      ]
+    },
+    {
+      "object_address": "0x102049af0",
+      "chars": "0x102049abd",
+      "encoding": "utf-8",
+      "length": 12,
+      "text": "(%.0f, %.0f)",
+      "transform_functions": [
+        "0x1016e416c"
+      ]
+    }
+  ],
+  "conflicting_addresses": [
+    "0x101941d19",
+    "0x101941d1a",
+    "0x101941d1b",
+    "0x101941d1c",
+    "0x101941d1d",
+    "0x101941e2a",
+    "0x101941e2b",
+    "0x101941e2c",
+    "0x101941e2d",
+    "0x101941e2e",
+    "0x101941e2f",
+    "0x101941e30",
+    "0x101941e31",
+    "0x101941e32",
+    "0x101941e33",
+    "0x101941e34",
+    "0x101941e35"
+  ],
+  "limitations": [
+    "Pure closed-block evaluation with unique constant seeds; static reachability not established.",
+    "Only complete known NSConstantString character spans and unambiguous bytes exported."
+  ]
+}

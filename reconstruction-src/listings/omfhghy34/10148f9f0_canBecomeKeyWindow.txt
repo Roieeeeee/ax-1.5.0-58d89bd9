@@ -1,0 +1,59 @@
+0x10148f9f0: sub      sp, sp, #0x30
+0x10148f9f4: adrp     x8, #0x101fd1000
+0x10148f9f8: add      x8, x8, #0x9a0   ; global 0x101fd19a0
+0x10148f9fc: str      x8, [sp, #0x28]
+0x10148fa00: adrp     x8, #0x101fd1000
+0x10148fa04: ldr      w8, [x8, #0x880]   ; global 0x101fd1880
+0x10148fa08: adrp     x9, #0x101fd1000
+0x10148fa0c: ldr      w9, [x9, #0x884]   ; global 0x101fd1884
+0x10148fa10: and      w8, w8, w9
+0x10148fa14: mov      w9, #0xb23e
+0x10148fa18: movk     w9, #0xb0e8, lsl #16
+0x10148fa1c: bic      w10, w8, w9
+0x10148fa20: eor      w9, w8, w9
+0x10148fa24: add      w8, w8, w9
+0x10148fa28: sub      w8, w8, w10
+0x10148fa2c: mov      w9, #0xd265
+0x10148fa30: movk     w9, #0x3ca7, lsl #16
+0x10148fa34: umull    x8, w8, w9
+0x10148fa38: lsr      x8, x8, #0x3c
+0x10148fa3c: mov      w9, #0xb8d3
+0x10148fa40: movk     w9, #0xc312, lsl #16
+0x10148fa44: cmp      w8, w9
+0x10148fa48: cset     w8, ne
+0x10148fa4c: str      w8, [sp, #0x24]
+0x10148fa50: adrp     x8, #0x101fd1000
+0x10148fa54: add      x8, x8, #0x9b0   ; global 0x101fd19b0
+0x10148fa58: str      x8, [sp, #0x18]
+0x10148fa5c: adrp     x8, #0x101fd1000
+0x10148fa60: add      x8, x8, #0x8b0   ; global 0x101fd18b0
+0x10148fa64: str      x8, [sp, #8]
+0x10148fa68: mov      w8, #9
+0x10148fa6c: str      w8, [sp, #4]
+0x10148fa70: adrp     x8, #0x101fd1000
+0x10148fa74: adrp     x9, #0x101fd1000
+0x10148fa78: mov      w10, #0x8aa6
+0x10148fa7c: movk     w10, #0x323e, lsl #16
+0x10148fa80: mov      w11, #0x15a9
+0x10148fa84: movk     w11, #0xa6b4, lsl #16
+0x10148fa88: mov      w12, #0x139
+0x10148fa8c: movk     w12, #0x77af, lsl #16
+0x10148fa90: mov      w13, #0x8ca2
+0x10148fa94: movk     w13, #0xaa40, lsl #16
+0x10148fa98: ldr      w14, [x8, #0x888]
+0x10148fa9c: ldr      w15, [x9, #0x88c]
+0x10148faa0: udiv     w14, w14, w15
+0x10148faa4: add      w14, w14, w10
+0x10148faa8: and      w14, w14, w11
+0x10148faac: umull    x14, w14, w12
+0x10148fab0: lsr      x14, x14, #0x3b
+0x10148fab4: cmp      w14, w13
+0x10148fab8: cset     w14, hi
+0x10148fabc: str      w14, [sp, #0x14]
+0x10148fac0: ldr      x15, [sp, #0x18]
+0x10148fac4: ldr      x14, [x15, w14, uxtw #3]
+0x10148fac8: mov      x17, #0xd681
+0x10148facc: braa     x14, x17
+0x10148fad0: mov      w0, #1
+0x10148fad4: add      sp, sp, #0x30
+0x10148fad8: ret      

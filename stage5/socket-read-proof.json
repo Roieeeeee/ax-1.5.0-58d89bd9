@@ -1,0 +1,117 @@
+{
+  "sha256": "60160c70cd62e52ebcbd04f5c17c0eec2b75405a58c21ce120a1c88e4a85f4af",
+  "cases": [
+    {
+      "synthetic_target": "0xfffffff012345678",
+      "steps": 659,
+      "events": [
+        {
+          "api": "_pthread_mutex_lock",
+          "callsite": "0x1013e5d2c",
+          "args": [
+            "0x101fa7020",
+            "0x7000001000",
+            "0x8",
+            "0x0",
+            "0x0"
+          ]
+        },
+        {
+          "api": "_setsockopt",
+          "callsite": "0x1013ea358",
+          "args": [
+            "0x3d",
+            "0x3a",
+            "0x12",
+            "0x1020f4f88",
+            "0x20"
+          ],
+          "payload": "78563412f0ffffff000000000000000000000000000000000000000000000000"
+        },
+        {
+          "api": "_getsockopt",
+          "callsite": "0x1013e5df0",
+          "args": [
+            "0x3e",
+            "0x3a",
+            "0x12",
+            "0x7000001000",
+            "0x70000effc0"
+          ],
+          "requested_length": 8
+        },
+        {
+          "api": "_pthread_mutex_unlock",
+          "callsite": "0x1013e5e24",
+          "args": [
+            "0x101fa7020",
+            "0x3a",
+            "0x12",
+            "0x7000001000",
+            "0x70000effc0"
+          ]
+        }
+      ],
+      "output": "4158544553543031"
+    },
+    {
+      "synthetic_target": "0xfffffff012349678",
+      "steps": 659,
+      "events": [
+        {
+          "api": "_pthread_mutex_lock",
+          "callsite": "0x1013e5d2c",
+          "args": [
+            "0x101fa7020",
+            "0x7000001000",
+            "0x8",
+            "0x0",
+            "0x0"
+          ]
+        },
+        {
+          "api": "_setsockopt",
+          "callsite": "0x1013ea358",
+          "args": [
+            "0x3d",
+            "0x3a",
+            "0x12",
+            "0x1020f4f88",
+            "0x20"
+          ],
+          "payload": "78963412f0ffffff000000000000000000000000000000000000000000000000"
+        },
+        {
+          "api": "_getsockopt",
+          "callsite": "0x1013e5df0",
+          "args": [
+            "0x3e",
+            "0x3a",
+            "0x12",
+            "0x7000001000",
+            "0x70000effc0"
+          ],
+          "requested_length": 8
+        },
+        {
+          "api": "_pthread_mutex_unlock",
+          "callsite": "0x1013e5e24",
+          "args": [
+            "0x101fa7020",
+            "0x3a",
+            "0x12",
+            "0x7000001000",
+            "0x70000effc0"
+          ]
+        }
+      ],
+      "output": "4158544553543031"
+    }
+  ],
+  "limitations": [
+    "Only native helper 0x1013e5cf4 and its target-setting callee executed under emulation.",
+    "External APIs are mocks; output bytes are synthetic, not kernel data.",
+    "PAC is ignored; no iOS permission, exploit or live target behavior is verified.",
+    "Each case starts from a fresh original image; only the target address changes."
+  ]
+}

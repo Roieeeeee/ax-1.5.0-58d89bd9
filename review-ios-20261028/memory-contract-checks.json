@@ -1,0 +1,31 @@
+{
+  "scope": "Synthetic arithmetic using documented address semantics, not device execution",
+  "symbol_map_loader_calls_in_app_implementations": [],
+  "mask_example": {
+    "pte": "0x801234003",
+    "symbol_address_used_as_mask": "0xfffffff027a51018",
+    "observed_source_formula_result": "0x1210000",
+    "physical_page_with_mask_value": "0x801234000"
+  },
+  "fallback_example": {
+    "physical_address": "0x800004000",
+    "symbol_address_for_phys_base": "0xfffffff027a51000",
+    "source_physical_ge_symbol_address": false,
+    "source_result": "0x0",
+    "result_if_symbol_contents_were_used": "0xfffffff100004000"
+  },
+  "ready_predicate_counterexample": {
+    "sockets_open": true,
+    "task_nonzero": true,
+    "vm_map_nonzero": true,
+    "kernel_magic_valid": true,
+    "layout_issues": [
+      "invalid p_comm",
+      "unusable pmap"
+    ],
+    "translation_usable": false,
+    "source_isReady": true,
+    "source_canReadUserAddresses": false,
+    "meaning": "isReady does not require issues.count == 0 or translation usable"
+  }
+}

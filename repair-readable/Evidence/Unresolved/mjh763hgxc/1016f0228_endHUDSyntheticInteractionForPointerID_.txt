@@ -1,0 +1,65 @@
+UNVERIFIED MECHANICAL TRANSCRIPT: not buildable source or an equivalent implementation.
+Original archive member: AXPro-src-full/AXPro/Classes/mjh763hgxc.m
+Original IMP: 0x1016f0228
+
+- (void)endHUDSyntheticInteractionForPointerID:(long long)endHUDSyntheticInteractionForPointerID
+{
+    uint8_t frame[0x120];
+    uint64_t r_468;
+    uint64_t r_480;
+    uint64_t r_4e0;
+    uint64_t r_4f8;
+    uint64_t t_470;
+    uint64_t t_4e8;
+    uint64_t v12_388;
+    uint64_t v14_5e0;
+    uint64_t v8_448;
+L_1016f0228:;
+    *(uint64_t *)(frame + 0xa4) = 0x102079d10;  /* 0x1016f0260 */
+    /* 0x1016f0298: umull x10, w10, w11 */
+    *(uint64_t *)(frame + 0xa0) = 0x0;  /* 0x1016f02b4 */
+    *(uint64_t *)(frame + 0x94) = 0x102079d20;  /* 0x1016f02c0 */
+    *(uint64_t *)(frame + 0x84) = 0x102079d30;  /* 0x1016f02cc */
+    *(uint64_t *)(frame + 0x74) = 0x102079d40;  /* 0x1016f02d8 */
+    *(uint64_t *)(frame + 0x64) = 0x102079d50;  /* 0x1016f02e4 */
+    *(uint64_t *)(frame + 0x54) = 0x102078d30;  /* 0x1016f02f0 */
+    *(uint64_t *)(frame + 0x50) = 0x5d;  /* 0x1016f02f8 */
+    *(uint64_t *)(frame + 0x44) = 0x102079d60;  /* 0x1016f0304 */
+    *(uint64_t *)(frame + 0x34) = 0x102079d70;  /* 0x1016f0310 */
+    *(uint64_t *)(frame + 0x24) = 0x102078d30;  /* 0x1016f0314 */
+    *(uint64_t *)(frame + 0x20) = 0x58;  /* 0x1016f031c */
+    *(uint64_t *)(frame + 0x14) = 0x102078d30;  /* 0x1016f0338 */
+    *(uint64_t *)(frame + 0x10) = 0x5b;  /* 0x1016f0340 */
+    *(uint64_t *)(frame + 0x4) = 0x102078d30;  /* 0x1016f0344 */
+    *(uint64_t *)(frame + 0x0) = 0x5e;  /* 0x1016f034c */
+    goto L_1016f0358;  /* dispatch[0] */  /* 0x1016f0354 */
+    uint64_t v12_388 = (0x9ff1b0ef & ~ 0xad7eedb9) | (0xad7eedb9 & ~ 0x9ff1b0ef) ^ (0x9ff1b0ef & ~ 0x9fb09abd) | (0x9fb09abd & ~ 0x9ff1b0ef) + 0x2ce5caba;  /* 0x1016f0388 */
+    *(uint64_t *)(frame + 0x90) = ((v12_388 & 0x81a51b25) < 0x15bb84db ? 1 : 0);  /* 0x1016f03a8 */
+    if (((v12_388 & 0x81a51b25) < 0x15bb84db ) goto L_1016f03bc;  /* 0x1016f03b8 */
+    goto L_1016f0358;  /* 0x1016f03b8 */
+    *(uint64_t *)(frame + 0x80) = (endHUDSyntheticInteractionForPointerID < 0x1 ? 1 : 0);  /* 0x1016f03c4 */
+    if ((endHUDSyntheticInteractionForPointerID < 0x1 ) goto L_1016f0524;  /* 0x1016f03d4 */
+    goto L_1016f03d8;  /* 0x1016f03d4 */
+    *(uint64_t *)(frame + 0x70) = ((0x7a4dd106 & ~ 0x1c482004) | (0x1c482004 & ~ 0x7a4dd106) ^ 0xf003420e & 0xf40bd2ce > 0xf635fbb9 ? 1 : 0);  /* 0x1016f0440 */
+    uint64_t v8_448 = dispatch_table_102079d40[((0x7a4dd106 & ~ 0x1c482004) | (0x1c482004 & ~ 0x7a4dd106) ^ 0xf003420e & 0xf40bd2ce > 0xf635fbb9 ? 1 : 0)];  /* 0x1016f0448 */
+    goto *(v8_448);  /* unresolved indirect jump */  /* 0x1016f045c */
+    id r_468 = [self hudActivePointerIDs:endHUDSyntheticInteractionForPointerID];  /* 0x1016f0468 */
+    uint64_t t_470 = (uint64_t)_objc_retainAutoreleasedReturnValue(r_468);  /* 0x1016f0470 */
+    id r_480 = [t_470 removeIndex:endHUDSyntheticInteractionForPointerID];  /* 0x1016f0480 */
+    _objc_release(t_470);  /* 0x1016f0488 */
+    [self hudReconcileInteractionGeometry:endHUDSyntheticInteractionForPointerID];  /* 0x1016f0494 */
+    id r_4e0 = [self hudActivePointerIDs:endHUDSyntheticInteractionForPointerID];  /* 0x1016f04e0 */
+    uint64_t t_4e8 = (uint64_t)_objc_retainAutoreleasedReturnValue(r_4e0);  /* 0x1016f04e8 */
+    id r_4f8 = [t_4e8 removeIndex:endHUDSyntheticInteractionForPointerID];  /* 0x1016f04f8 */
+    _objc_release(t_4e8);  /* 0x1016f0500 */
+    [self hudReconcileInteractionGeometry:endHUDSyntheticInteractionForPointerID];  /* 0x1016f050c */
+    *(uint64_t *)(frame + 0x60) = 0x1;  /* 0x1016f0510 */
+    goto L_1016f0524;  /* dispatch[1] */  /* 0x1016f0520 */
+    /* 0x1016f0540: umull x8, w8, w9 */
+    *(uint64_t *)(frame + 0x40) = ((0x0 | ~ 0x1c35decb) | 0x82305a0a & 0x61fa7b3f >= 0xaff8d0a3 ? 1 : 0);  /* 0x1016f057c */
+    *(uint64_t *)(frame + 0x30) = ((0x7734d336 & ~ 0x572f200d) | ~ 0x773ff33f + 0xd4ecb637 | 0xbe339fc3 ^ 0x40a45b4a > 0x7c247359 ? 1 : 0);  /* 0x1016f05d8 */
+    uint64_t v14_5e0 = dispatch_table_102079d70[((0x7734d336 & ~ 0x572f200d) | ~ 0x773ff33f + 0xd4ecb637 | 0xbe339fc3 ^ 0x40a45b4a > 0x7c247359 ? 1 : 0)];  /* 0x1016f05e0 */
+    goto *(v14_5e0);  /* unresolved indirect jump */  /* 0x1016f05e8 */
+    return 0;  /* 0x1016f0608 */
+}
+

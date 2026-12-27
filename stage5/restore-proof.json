@@ -1,0 +1,333 @@
+{
+  "sha256": "60160c70cd62e52ebcbd04f5c17c0eec2b75405a58c21ce120a1c88e4a85f4af",
+  "cases": [
+    {
+      "bad_magic": false,
+      "stop": "Stopped before unresolved launchd-context helper 0x101418ff0",
+      "steps": 2031,
+      "events": [
+        {
+          "api": "_objc_msgSend",
+          "callsite": "0x10141444c",
+          "selector": "standardUserDefaults"
+        },
+        {
+          "api": "_objc_msgSend",
+          "callsite": "0x10141446c",
+          "selector": "dictionaryForKey:",
+          "key": "KRWPrimitive"
+        },
+        {
+          "api": "_objc_msgSend",
+          "callsite": "0x1014144b8",
+          "selector": "objectForKeyedSubscript:",
+          "key": "ControlPort"
+        },
+        {
+          "api": "_objc_msgSend",
+          "callsite": "0x1014144d8",
+          "selector": "UTF8String"
+        },
+        {
+          "api": "_sandbox_extension_consume",
+          "callsite": "0x1014144ec",
+          "synthetic_token": "synthetic-control-extension"
+        },
+        {
+          "api": "_objc_msgSend",
+          "callsite": "0x10141451c",
+          "selector": "objectForKeyedSubscript:",
+          "key": "RWPort"
+        },
+        {
+          "api": "_objc_msgSend",
+          "callsite": "0x101414534",
+          "selector": "UTF8String"
+        },
+        {
+          "api": "_sandbox_extension_consume",
+          "callsite": "0x101414540",
+          "synthetic_token": "synthetic-rw-extension"
+        },
+        {
+          "api": "_bootstrap_look_up",
+          "callsite": "0x10141456c",
+          "service": "krw.darksword.control_port"
+        },
+        {
+          "api": "_bootstrap_look_up",
+          "callsite": "0x101414580",
+          "service": "krw.darksword.rw_port"
+        },
+        {
+          "api": "_fileport_makefd",
+          "callsite": "0x1014145a8",
+          "port": "0x901",
+          "synthetic_fd": 61
+        },
+        {
+          "api": "_fileport_makefd",
+          "callsite": "0x1014145bc",
+          "port": "0x902",
+          "synthetic_fd": 62
+        },
+        {
+          "api": "_objc_msgSend",
+          "callsite": "0x1014145dc",
+          "selector": "objectForKeyedSubscript:",
+          "key": "KernelBase"
+        },
+        {
+          "api": "_objc_msgSend",
+          "callsite": "0x1014145f8",
+          "selector": "unsignedLongLongValue"
+        },
+        {
+          "api": "_objc_msgSend",
+          "callsite": "0x101414620",
+          "selector": "objectForKeyedSubscript:",
+          "key": "KernelSlide"
+        },
+        {
+          "api": "_objc_msgSend",
+          "callsite": "0x101414634",
+          "selector": "unsignedLongLongValue"
+        },
+        {
+          "api": "_pthread_mutex_lock",
+          "callsite": "0x1013e5d2c",
+          "args": [
+            "0x101fa7020",
+            "0x70000efe5c",
+            "0x4",
+            "0xb",
+            "0x101fb036e"
+          ]
+        },
+        {
+          "api": "_setsockopt",
+          "callsite": "0x1013ea358",
+          "fd": 61,
+          "synthetic_target": "0xfffffff007004000"
+        },
+        {
+          "api": "_getsockopt",
+          "callsite": "0x1013e5df0",
+          "fd": 62,
+          "synthetic_bytes": "cffaedfe"
+        },
+        {
+          "api": "_pthread_mutex_unlock",
+          "callsite": "0x1013e5e24",
+          "args": [
+            "0x101fa7020",
+            "0x3a",
+            "0x12",
+            "0x70000efe5c",
+            "0x70000efe10"
+          ]
+        },
+        {
+          "api": "_pthread_mutex_lock",
+          "callsite": "0x1013e5d2c",
+          "args": [
+            "0x101fa7020",
+            "0x70000efe5c",
+            "0x4",
+            "0x70000efe5c",
+            "0x70000efe10"
+          ]
+        },
+        {
+          "api": "_setsockopt",
+          "callsite": "0x1013ea358",
+          "fd": 61,
+          "synthetic_target": "0xfffffff007004004"
+        },
+        {
+          "api": "_getsockopt",
+          "callsite": "0x1013e5df0",
+          "fd": 62,
+          "synthetic_bytes": "0c000001"
+        },
+        {
+          "api": "_pthread_mutex_unlock",
+          "callsite": "0x1013e5e24",
+          "args": [
+            "0x101fa7020",
+            "0x3a",
+            "0x12",
+            "0x70000efe5c",
+            "0x70000efe10"
+          ]
+        },
+        {
+          "api": "_objc_msgSend",
+          "callsite": "0x1014146c4",
+          "selector": "objectForKeyedSubscript:",
+          "key": "LaunchdProcAddr"
+        },
+        {
+          "api": "_objc_msgSend",
+          "callsite": "0x1014146d8",
+          "selector": "unsignedLongLongValue"
+        },
+        {
+          "boundary": "0x1014146dc",
+          "callee": "0x101418ff0",
+          "argument": "0xfffffff001234000"
+        }
+      ],
+      "restored_fds": [
+        61,
+        62
+      ],
+      "restored_kernel_base": "0xfffffff007004000",
+      "restored_kernel_slide": "0x21000000",
+      "limitations": [
+        "Cold replay of packaged initializer with synthetic Foundation and Mach service results.",
+        "No real socket, Mach service, sandbox extension or kernel read is used.",
+        "Stopped before launchd-context restoration; full initializer success is not claimed."
+      ]
+    },
+    {
+      "bad_magic": true,
+      "stop": "Native recovery function returned false after synthetic invalid Mach-O magic",
+      "steps": 1830,
+      "events": [
+        {
+          "api": "_objc_msgSend",
+          "callsite": "0x10141444c",
+          "selector": "standardUserDefaults"
+        },
+        {
+          "api": "_objc_msgSend",
+          "callsite": "0x10141446c",
+          "selector": "dictionaryForKey:",
+          "key": "KRWPrimitive"
+        },
+        {
+          "api": "_objc_msgSend",
+          "callsite": "0x1014144b8",
+          "selector": "objectForKeyedSubscript:",
+          "key": "ControlPort"
+        },
+        {
+          "api": "_objc_msgSend",
+          "callsite": "0x1014144d8",
+          "selector": "UTF8String"
+        },
+        {
+          "api": "_sandbox_extension_consume",
+          "callsite": "0x1014144ec",
+          "synthetic_token": "synthetic-control-extension"
+        },
+        {
+          "api": "_objc_msgSend",
+          "callsite": "0x10141451c",
+          "selector": "objectForKeyedSubscript:",
+          "key": "RWPort"
+        },
+        {
+          "api": "_objc_msgSend",
+          "callsite": "0x101414534",
+          "selector": "UTF8String"
+        },
+        {
+          "api": "_sandbox_extension_consume",
+          "callsite": "0x101414540",
+          "synthetic_token": "synthetic-rw-extension"
+        },
+        {
+          "api": "_bootstrap_look_up",
+          "callsite": "0x10141456c",
+          "service": "krw.darksword.control_port"
+        },
+        {
+          "api": "_bootstrap_look_up",
+          "callsite": "0x101414580",
+          "service": "krw.darksword.rw_port"
+        },
+        {
+          "api": "_fileport_makefd",
+          "callsite": "0x1014145a8",
+          "port": "0x901",
+          "synthetic_fd": 61
+        },
+        {
+          "api": "_fileport_makefd",
+          "callsite": "0x1014145bc",
+          "port": "0x902",
+          "synthetic_fd": 62
+        },
+        {
+          "api": "_objc_msgSend",
+          "callsite": "0x1014145dc",
+          "selector": "objectForKeyedSubscript:",
+          "key": "KernelBase"
+        },
+        {
+          "api": "_objc_msgSend",
+          "callsite": "0x1014145f8",
+          "selector": "unsignedLongLongValue"
+        },
+        {
+          "api": "_objc_msgSend",
+          "callsite": "0x101414620",
+          "selector": "objectForKeyedSubscript:",
+          "key": "KernelSlide"
+        },
+        {
+          "api": "_objc_msgSend",
+          "callsite": "0x101414634",
+          "selector": "unsignedLongLongValue"
+        },
+        {
+          "api": "_pthread_mutex_lock",
+          "callsite": "0x1013e5d2c",
+          "args": [
+            "0x101fa7020",
+            "0x70000efe5c",
+            "0x4",
+            "0xb",
+            "0x101fb036e"
+          ]
+        },
+        {
+          "api": "_setsockopt",
+          "callsite": "0x1013ea358",
+          "fd": 61,
+          "synthetic_target": "0xfffffff007004000"
+        },
+        {
+          "api": "_getsockopt",
+          "callsite": "0x1013e5df0",
+          "fd": 62,
+          "synthetic_bytes": "00000000"
+        },
+        {
+          "api": "_pthread_mutex_unlock",
+          "callsite": "0x1013e5e24",
+          "args": [
+            "0x101fa7020",
+            "0x3a",
+            "0x12",
+            "0x70000efe5c",
+            "0x70000efe10"
+          ]
+        }
+      ],
+      "restored_fds": [
+        61,
+        62
+      ],
+      "restored_kernel_base": "0xfffffff007004000",
+      "restored_kernel_slide": "0x21000000",
+      "limitations": [
+        "Cold replay of packaged initializer with synthetic Foundation and Mach service results.",
+        "No real socket, Mach service, sandbox extension or kernel read is used.",
+        "Stopped before launchd-context restoration; full initializer success is not claimed."
+      ]
+    }
+  ]
+}

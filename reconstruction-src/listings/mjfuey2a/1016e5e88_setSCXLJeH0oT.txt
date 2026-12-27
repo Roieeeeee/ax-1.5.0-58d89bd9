@@ -1,0 +1,103 @@
+0x1016e5e88: pacibsp  
+0x1016e5e8c: sub      sp, sp, #0x80
+0x1016e5e90: stp      x26, x25, [sp, #0x30]
+0x1016e5e94: stp      x24, x23, [sp, #0x40]
+0x1016e5e98: stp      x22, x21, [sp, #0x50]
+0x1016e5e9c: stp      x20, x19, [sp, #0x60]
+0x1016e5ea0: stp      x29, x30, [sp, #0x70]
+0x1016e5ea4: add      x29, sp, #0x70
+0x1016e5ea8: mov      x19, x2
+0x1016e5eac: mov      x20, x0
+0x1016e5eb0: mov      w21, #0xa933
+0x1016e5eb4: movk     w21, #0xf7f6, lsl #16
+0x1016e5eb8: mov      w22, #0xfec4
+0x1016e5ebc: movk     w22, #0xf0f2, lsl #16
+0x1016e5ec0: mov      w23, #0xd250
+0x1016e5ec4: movk     w23, #0xb746, lsl #16
+0x1016e5ec8: mov      w24, #0xd6e8
+0x1016e5ecc: movk     w24, #0x4168, lsl #16
+0x1016e5ed0: adrp     x8, #0x102077000
+0x1016e5ed4: add      x8, x8, #0x398   ; global 0x102077398
+0x1016e5ed8: str      x8, [sp, #0x28]
+0x1016e5edc: adrp     x9, #0x102051000
+0x1016e5ee0: ldr      w9, [x9, #0xac0]   ; global 0x102051ac0
+0x1016e5ee4: adrp     x10, #0x102051000
+0x1016e5ee8: ldr      w10, [x10, #0xac4]   ; global 0x102051ac4
+0x1016e5eec: udiv     w9, w9, w10
+0x1016e5ef0: mov      w10, #0x6c9
+0x1016e5ef4: movk     w10, #0xbc32, lsl #16
+0x1016e5ef8: and      w11, w9, w10
+0x1016e5efc: sub      w10, w10, w11, lsl #1
+0x1016e5f00: add      w9, w9, w10
+0x1016e5f04: mvn      w9, w9
+0x1016e5f08: mov      w10, #0x4e3
+0x1016e5f0c: movk     w10, #0x7a1a, lsl #16
+0x1016e5f10: orn      w9, w9, w10
+0x1016e5f14: mvn      w10, w9
+0x1016e5f18: mov      w11, #0xef66
+0x1016e5f1c: movk     w11, #0x94a8, lsl #16
+0x1016e5f20: and      w12, w9, w11
+0x1016e5f24: bic      w10, w10, w11
+0x1016e5f28: orr      w10, w12, w10
+0x1016e5f2c: mov      w11, #0x93a4
+0x1016e5f30: movk     w11, #0xc405, lsl #16
+0x1016e5f34: eor      w10, w10, w11
+0x1016e5f38: mov      w11, #0x7cc2
+0x1016e5f3c: movk     w11, #0x50ad, lsl #16
+0x1016e5f40: orn      w9, w9, w11
+0x1016e5f44: orn      w9, w10, w9
+0x1016e5f48: mov      w10, #0xe97b
+0x1016e5f4c: movk     w10, #0x71f9, lsl #16
+0x1016e5f50: cmp      w9, w10
+0x1016e5f54: cset     w9, lo
+0x1016e5f58: str      w9, [sp, #0x24]
+0x1016e5f5c: ldr      x8, [x8, w9, uxtw #3]
+0x1016e5f60: adrp     x9, #0x102077000
+0x1016e5f64: add      x9, x9, #0x3a8   ; global 0x1020773a8
+0x1016e5f68: str      x9, [sp, #0x18]
+0x1016e5f6c: adrp     x9, #0x102051000
+0x1016e5f70: add      x9, x9, #0xe30   ; global 0x102051e30
+0x1016e5f74: str      x9, [sp, #8]
+0x1016e5f78: mov      w9, #0x27e5
+0x1016e5f7c: str      w9, [sp, #4]
+0x1016e5f80: adrp     x25, #0x10193e000
+0x1016e5f84: mov      x17, #0xe072
+0x1016e5f88: braa     x8, x17
+0x1016e5f8c: ldp      x29, x30, [sp, #0x70]
+0x1016e5f90: ldp      x20, x19, [sp, #0x60]
+0x1016e5f94: ldp      x22, x21, [sp, #0x50]
+0x1016e5f98: ldp      x24, x23, [sp, #0x40]
+0x1016e5f9c: ldp      x26, x25, [sp, #0x30]
+0x1016e5fa0: add      sp, sp, #0x80
+0x1016e5fa4: retab    
+0x1016e5fa8: ldrsw    x8, [x25, #0xc1c]
+0x1016e5fac: add      x0, x20, x8
+0x1016e5fb0: mov      x1, x19
+0x1016e5fb4: bl       #0x1018daf14  -> _objc_storeStrong
+0x1016e5fb8: adrp     x8, #0x102051000
+0x1016e5fbc: ldr      w8, [x8, #0xac8]   ; global 0x102051ac8
+0x1016e5fc0: adrp     x9, #0x102051000
+0x1016e5fc4: ldr      w9, [x9, #0xacc]   ; global 0x102051acc
+0x1016e5fc8: sub      w8, w8, w9
+0x1016e5fcc: add      w8, w22, w8
+0x1016e5fd0: bic      w9, w23, w8
+0x1016e5fd4: bic      w8, w8, w23
+0x1016e5fd8: bic      w10, w23, w24
+0x1016e5fdc: bic      w11, w24, w23
+0x1016e5fe0: orr      w8, w9, w8
+0x1016e5fe4: orr      w9, w10, w11
+0x1016e5fe8: eor      w8, w8, w9
+0x1016e5fec: and      w8, w8, w21
+0x1016e5ff0: mov      w9, #0x31ac
+0x1016e5ff4: movk     w9, #0x5b13, lsl #16
+0x1016e5ff8: cmp      w8, w9
+0x1016e5ffc: cset     w26, eq
+0x1016e6000: ldrsw    x8, [x25, #0xc1c]
+0x1016e6004: add      x0, x20, x8
+0x1016e6008: mov      x1, x19
+0x1016e600c: bl       #0x1018daf14  -> _objc_storeStrong
+0x1016e6010: str      w26, [sp, #0x14]
+0x1016e6014: ldr      x8, [sp, #0x18]
+0x1016e6018: ldr      x8, [x8, w26, uxtw #3]
+0x1016e601c: mov      x17, #0xe072
+0x1016e6020: braa     x8, x17

@@ -1,0 +1,22 @@
+analysis\ax-1.5.0-58d89bd9\review-ios-parity-20261027\.zig-cache-recheck\tmp\5660941784194dab-recheck-hid-arity.obj: \
+  analysis/ax-1.5.0-58d89bd9/review-ios-parity-20261027/recheck-hid-arity.c \
+  analysis/ax-1.5.0-58d89bd9/python-deps/ziglang/lib/include/stdint.h \
+  analysis/ax-1.5.0-58d89bd9/python-deps/ziglang/lib/libc/include/any-windows-any/stdint.h \
+  analysis/ax-1.5.0-58d89bd9/python-deps/ziglang/lib/libc/include/any-windows-any/crtdefs.h \
+  analysis/ax-1.5.0-58d89bd9/python-deps/ziglang/lib/libc/include/any-windows-any/corecrt.h \
+  analysis/ax-1.5.0-58d89bd9/python-deps/ziglang/lib/libc/include/any-windows-any/_mingw.h \
+  analysis/ax-1.5.0-58d89bd9/python-deps/ziglang/lib/libc/include/any-windows-any/_mingw_mac.h \
+  analysis/ax-1.5.0-58d89bd9/python-deps/ziglang/lib/libc/include/any-windows-any/_mingw_secapi.h \
+  analysis/ax-1.5.0-58d89bd9/python-deps/ziglang/lib/include/vadefs.h \
+  analysis/ax-1.5.0-58d89bd9/python-deps/ziglang/lib/libc/include/any-windows-any/vadefs.h \
+  analysis/ax-1.5.0-58d89bd9/python-deps/ziglang/lib/libc/include/any-windows-any/sdks/_mingw_ddk.h \
+  analysis/ax-1.5.0-58d89bd9/python-deps/ziglang/lib/include/stddef.h \
+  analysis/ax-1.5.0-58d89bd9/python-deps/ziglang/lib/libc/include/any-windows-any/stddef.h \
+  analysis/ax-1.5.0-58d89bd9/python-deps/ziglang/lib/include/__stddef_wchar_t.h \
+  analysis/ax-1.5.0-58d89bd9/python-deps/ziglang/lib/include/__stddef_wint_t.h \
+  analysis/ax-1.5.0-58d89bd9/python-deps/ziglang/lib/include/__stddef_header_macro.h \
+  analysis/ax-1.5.0-58d89bd9/python-deps/ziglang/lib/include/__stddef_ptrdiff_t.h \
+  analysis/ax-1.5.0-58d89bd9/python-deps/ziglang/lib/include/__stddef_size_t.h \
+  analysis/ax-1.5.0-58d89bd9/python-deps/ziglang/lib/include/__stddef_null.h \
+  analysis/ax-1.5.0-58d89bd9/python-deps/ziglang/lib/include/__stddef_max_align_t.h \
+  analysis/ax-1.5.0-58d89bd9/python-deps/ziglang/lib/include/__stddef_offsetof.h

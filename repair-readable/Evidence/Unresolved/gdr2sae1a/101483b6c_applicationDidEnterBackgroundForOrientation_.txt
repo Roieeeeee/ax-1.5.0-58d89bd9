@@ -1,0 +1,38 @@
+UNVERIFIED MECHANICAL TRANSCRIPT: not buildable source or an equivalent implementation.
+Original archive member: AXPro-src-full/AXPro/Classes/gdr2sae1a.m
+Original IMP: 0x101483b6c
+
+- (void)applicationDidEnterBackgroundForOrientation:(id)applicationDidEnterBackgroundForOrientation
+{
+    uint8_t frame[0x80];
+    uint64_t r_3cdc;
+    uint64_t r_3cf4;
+    uint64_t v8_3c90;
+L_101483b6c:;
+    *(uint64_t *)(frame + 0x24) = 0x101fd0458;  /* 0x101483bb8 */
+    *(uint64_t *)(frame + 0x20) = 0x0;  /* 0x101483c04 */
+    *(uint64_t *)(frame + 0x14) = 0x101fd0468;  /* 0x101483c14 */
+    *(uint64_t *)(frame + 0x4) = 0x101fb7d20;  /* 0x101483c20 */
+    *(uint64_t *)(frame + 0x0) = 0x16c5;  /* 0x101483c28 */
+    goto L_101483c4c;  /* dispatch[0] */  /* 0x101483c34 */
+    [self mtkView:applicationDidEnterBackgroundForOrientation];  /* 0x101483c40 */
+    _objc_retainAutoreleasedReturnValue(0);  /* 0x101483c48 */
+    uint64_t v8_3c90 = (0x40897837 & ~ 0x9fe0cc6d7c46f117) | (0x9fe0cc6d7c46f117 & ~ 0x40897837) ^ (0x40897837 & ~ 0x598e01d8) | (0x598e01d8 & ~ 0x40897837);  /* 0x101483c90 */
+    [self mtkView:applicationDidEnterBackgroundForOrientation];  /* 0x101483cac */
+    _objc_retainAutoreleasedReturnValue(0);  /* 0x101483cb4 */
+    *(uint64_t *)(frame + 0x10) = (v8_3c90 < 0x9f770d19 ? 1 : 0);  /* 0x101483cb8 */
+    if ((v8_3c90 < 0x9f770d19 ) goto L_101483ccc;  /* 0x101483cc8 */
+    goto L_101483c38;  /* 0x101483cc8 */
+    id r_3cdc = [0 setPaused:0x1];  /* 0x101483cdc */
+    _objc_release(0);  /* 0x101483ce4 */
+    id r_3cf4 = [self configureHostedBackgroundLayerHierarchy:0x1];  /* 0x101483cf4 */
+    if (((x30 ^ x30 >> 62) & 1) == 0) goto L_101483d2c;  /* 0x101483d24 */
+L_101483d28:;
+    __builtin_trap();  /* brk ##0xc471 */  /* 0x101483d28 */
+L_101483d2c:;
+    goto L_1018dae44;  /* 0x101483d2c */
+L_101483d30:;
+    _objc_release(0);  /* 0x101483d38 */
+    __Unwind_Resume(self, @selector(scheduleOrientationSynchronizationAfterAppSwitch), 0x1);  /* 0x101483d40 */
+}
+

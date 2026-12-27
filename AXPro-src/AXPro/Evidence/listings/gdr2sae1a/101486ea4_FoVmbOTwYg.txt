@@ -1,0 +1,53 @@
+0x101486ea4: sub      sp, sp, #0x30
+0x101486ea8: adrp     x8, #0x101fd0000
+0x101486eac: add      x8, x8, #0x9c8   ; global 0x101fd09c8
+0x101486eb0: str      x8, [sp, #0x28]
+0x101486eb4: adrp     x9, #0x101fb7000
+0x101486eb8: ldr      w9, [x9, #0x724]   ; global 0x101fb7724
+0x101486ebc: adrp     x10, #0x101fb7000
+0x101486ec0: ldr      w10, [x10, #0x728]   ; global 0x101fb7728
+0x101486ec4: mul      w9, w9, w10
+0x101486ec8: mov      w10, #0xcc9b
+0x101486ecc: movk     w10, #0xc708, lsl #16
+0x101486ed0: and      w11, w9, w10
+0x101486ed4: add      w9, w9, w10
+0x101486ed8: sub      w9, w9, w11
+0x101486edc: add      w9, w9, #0x939, lsl #12
+0x101486ee0: add      w9, w9, #0x6f0
+0x101486ee4: mov      w10, #0x9d91
+0x101486ee8: movk     w10, #0xa8d7, lsl #16
+0x101486eec: and      w9, w9, w10
+0x101486ef0: mov      w10, #0xdb1b
+0x101486ef4: movk     w10, #0x287, lsl #16
+0x101486ef8: cmp      w9, w10
+0x101486efc: cset     w9, hi
+0x101486f00: str      w9, [sp, #0x24]
+0x101486f04: ldr      x8, [x8, w9, uxtw #3]
+0x101486f08: adrp     x9, #0x101fd0000
+0x101486f0c: add      x9, x9, #0x9d8   ; global 0x101fd09d8
+0x101486f10: str      x9, [sp, #0x18]
+0x101486f14: adrp     x9, #0x101fb7000
+0x101486f18: add      x9, x9, #0xd20   ; global 0x101fb7d20
+0x101486f1c: str      x9, [sp, #8]
+0x101486f20: mov      w9, #0x176c
+0x101486f24: str      w9, [sp, #4]
+0x101486f28: adrp     x9, #0x10193e000
+0x101486f2c: mov      x17, #0xac4a
+0x101486f30: braa     x8, x17
+0x101486f34: ldrsw    x8, [x9, #0xbe0]
+0x101486f38: ldr      x8, [x0, x8]
+0x101486f3c: str      wzr, [sp, #0x14]
+0x101486f40: ldr      x10, [sp, #0x18]
+0x101486f44: ldr      x10, [x10]
+0x101486f48: mov      x17, #0xac4a
+0x101486f4c: braa     x10, x17
+0x101486f50: ldrsw    x8, [x9, #0xbe0]
+0x101486f54: ldr      x8, [x0, x8]
+0x101486f58: str      wzr, [sp, #0x14]
+0x101486f5c: ldr      x10, [sp, #0x18]
+0x101486f60: ldr      x10, [x10]
+0x101486f64: mov      x17, #0xac4a
+0x101486f68: braa     x10, x17
+0x101486f6c: mov      x0, x8
+0x101486f70: add      sp, sp, #0x30
+0x101486f74: ret      

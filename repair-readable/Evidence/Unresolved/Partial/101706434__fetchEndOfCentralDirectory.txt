@@ -1,0 +1,132 @@
+UNVERIFIED MECHANICAL TRANSCRIPT: not buildable source or an equivalent implementation.
+Original archive member: AXPro-src-full/AXPro/Classes/Partial.m
+Original IMP: 0x101706434
+
+- (id)_fetchEndOfCentralDirectory
+{
+    uint8_t frame[0xb0];
+    uint64_t t_647c;
+    uint64_t t_6484;
+    uint64_t t_6490;
+    uint64_t t_64a8;
+    uint64_t t_64b8;
+    uint64_t t_64ec;
+    uint64_t t_64f4;
+    uint64_t t_6510;
+    uint64_t t_6514;
+    uint64_t t_6538;
+    uint64_t t_6540;
+    uint64_t t_654c;
+    uint64_t t_6564;
+    uint64_t t_65a4;
+    uint64_t t_65e4;
+    uint64_t t_65ec;
+    uint64_t t_660c;
+    uint64_t t_6614;
+    uint64_t t_6630;
+    uint64_t t_6638;
+    uint64_t t_6698;
+    uint64_t t_66a0;
+    uint64_t t_66c4;
+    uint64_t t_6700;
+    uint64_t t_6708;
+    uint64_t t_6728;
+    uint64_t t_6730;
+    uint64_t t_674c;
+    uint64_t t_6754;
+L_101706434:;
+    *(uint64_t *)(frame + 0x58) = *(uint64_t *)(*(uint64_t *)(0x101930000 + 0xeb8));  /* 0x101706464 */
+    *(uint64_t *)(frame + 0x20) = 0;  /* 0x101706470 */
+    uint64_t t_647c = (uint64_t)objc_msgSend$_getBytesInRange:error:(self, a1, (self->_size) - 0x2a);  /* 0x10170647c */
+    uint64_t t_6484 = (uint64_t)_objc_retainAutoreleasedReturnValue(t_647c);  /* 0x101706484 */
+    uint64_t t_6490 = (uint64_t)_objc_retain(*(uint64_t *)(frame + 0x20));  /* 0x101706490 */
+    if (t_6484 == 0) goto L_1017065a0;  /* 0x101706498 */
+L_10170649c:;
+    uint64_t t_64a8 = (uint64_t)_malloc(0x16);  /* 0x1017064a8 */
+    self->_endOfCentralDirectory = t_64a8;  /* 0x1017064b0 */
+    uint64_t t_64b8 = (uint64_t)objc_msgSend$length(t_6484, a1, (self->_size) - 0x2a);  /* 0x1017064b8 */
+    objc_msgSend$getBytes:range:(t_6484, a1, t_64a8);  /* 0x1017064cc */
+    if ((*(uint32_t *)(self->_endOfCentralDirectory)) != 0x6054b50) goto L_1017065b4;  /* 0x1017064dc */
+L_1017064e0:;
+    uint64_t t_64ec = (uint64_t)_objc_retainAutorelease(t_6484, a1, t_64a8);  /* 0x1017064ec */
+    uint64_t t_64f4 = (uint64_t)objc_msgSend$bytes(t_64ec, a1, t_64a8);  /* 0x1017064f4 */
+    if ((*(uint32_t *)(t_64f4)) != 0x7064b50) goto L_101706658;  /* 0x101706500 */
+L_101706504:;
+    self->_isZip64 = 0x1;  /* 0x101706508 */
+    uint64_t t_6510 = (uint64_t)_objc_retainAutorelease(t_64ec, a1, t_64a8);  /* 0x101706510 */
+    uint64_t t_6514 = (uint64_t)objc_msgSend$bytes(t_6510, a1, t_64a8);  /* 0x101706514 */
+    if ((*(uint32_t *)(t_6514)) != 0x7064b50) goto L_101706664;  /* 0x101706520 */
+L_101706524:;
+    uint64_t t_6538 = (uint64_t)objc_msgSend$_getBytesInRange:error:(self, a1, *(uint64_t *)(t_6514 + 0x8));  /* 0x101706538 */
+    uint64_t t_6540 = (uint64_t)_objc_retainAutoreleasedReturnValue(t_6538);  /* 0x101706540 */
+    uint64_t t_654c = (uint64_t)_objc_retain(*(uint64_t *)(frame + 0x18));  /* 0x10170654c */
+    _objc_release(t_6490);  /* 0x101706558 */
+    if (t_6540 == 0) goto L_1017066c0;  /* 0x10170655c */
+L_101706560:;
+    uint64_t t_6564 = (uint64_t)_malloc(0x38);  /* 0x101706564 */
+    self->_endOfCentralDirectory64 = t_6564;  /* 0x10170656c */
+    objc_msgSend$getBytes:length:(t_6540, a1, t_6564);  /* 0x101706578 */
+    if ((*(uint32_t *)(self->_endOfCentralDirectory64)) != 0x6054b60) goto L_1017066d0;  /* 0x10170658c */
+L_101706590:;
+    _objc_release(t_6540);  /* 0x101706594 */
+    goto L_101706774;  /* 0x10170659c */
+L_1017065a0:;
+    uint64_t t_65a4 = (uint64_t)_objc_retain(t_6490);  /* 0x1017065a4 */
+    goto L_101706774;  /* 0x1017065b0 */
+L_1017065b4:;
+    *(uint64_t *)(frame + 0x48) = *(uint64_t *)(*(uint64_t *)(0x101930000 + 0xd78));  /* 0x1017065c8 */
+    *(uint64_t *)(frame + 0x0) = 0x6054b50;  /* 0x1017065d8 */
+    *(uint64_t *)(frame + 0x8) = *(uint32_t *)(0x6054b60);  /* 0x1017065d8 */
+    uint64_t t_65e4 = (uint64_t)objc_msgSend$stringWithFormat:(0x4008000000000214, a1, 0x101936d28);  /* 0x1017065e4 */
+    uint64_t t_65ec = (uint64_t)_objc_retainAutoreleasedReturnValue(t_65e4);  /* 0x1017065ec */
+    *(uint64_t *)(frame + 0x50) = t_65ec;  /* 0x1017065f4 */
+L_101706608:;
+    uint64_t t_660c = (uint64_t)objc_msgSend$dictionaryWithObjects:forKeys:count:(0x4008000000000212, a1, frame + 0x50);  /* 0x10170660c */
+    uint64_t t_6614 = (uint64_t)_objc_retainAutoreleasedReturnValue(t_660c);  /* 0x101706614 */
+    uint64_t t_6630 = (uint64_t)objc_msgSend$errorWithDomain:code:userInfo:(t_65a4, a1, 0x101936be8);  /* 0x101706630 */
+    uint64_t t_6638 = (uint64_t)_objc_retainAutoreleasedReturnValue(t_6630);  /* 0x101706638 */
+    _objc_release(t_6614);  /* 0x101706644 */
+    _objc_release(t_65ec);  /* 0x10170664c */
+    goto L_101706774;  /* 0x101706654 */
+L_101706658:;
+    goto L_101706774;  /* 0x101706660 */
+L_101706664:;
+    *(uint64_t *)(frame + 0x38) = *(uint64_t *)(*(uint64_t *)(0x101930000 + 0xd78));  /* 0x101706678 */
+    *(uint64_t *)(frame + 0x0) = t_65ec;  /* 0x101706688 */
+    *(uint64_t *)(frame + 0x8) = *(uint32_t *)(0);  /* 0x101706688 */
+    uint64_t t_6698 = (uint64_t)objc_msgSend$stringWithFormat:(0x4008000000000214, a1, 0x101936d48);  /* 0x101706698 */
+    uint64_t t_66a0 = (uint64_t)_objc_retainAutoreleasedReturnValue(t_6698);  /* 0x1017066a0 */
+    *(uint64_t *)(frame + 0x40) = t_66a0;  /* 0x1017066a8 */
+    goto L_101706608;  /* 0x1017066bc */
+L_1017066c0:;
+    uint64_t t_66c4 = (uint64_t)_objc_retain(t_6490);  /* 0x1017066c4 */
+    goto L_10170676c;  /* 0x1017066cc */
+L_1017066d0:;
+    *(uint64_t *)(frame + 0x28) = *(uint64_t *)(*(uint64_t *)(0x101930000 + 0xd78));  /* 0x1017066e4 */
+    *(uint64_t *)(frame + 0x0) = 0x10193e000;  /* 0x1017066f4 */
+    *(uint64_t *)(frame + 0x8) = *(uint32_t *)(*(uint32_t *)(0));  /* 0x1017066f4 */
+    uint64_t t_6700 = (uint64_t)objc_msgSend$stringWithFormat:(0x4008000000000214, a1, 0x101936d68);  /* 0x101706700 */
+    uint64_t t_6708 = (uint64_t)_objc_retainAutoreleasedReturnValue(t_6700);  /* 0x101706708 */
+    *(uint64_t *)(frame + 0x30) = t_6708;  /* 0x101706710 */
+    uint64_t t_6728 = (uint64_t)objc_msgSend$dictionaryWithObjects:forKeys:count:(0x4008000000000212, a1, frame + 0x30);  /* 0x101706728 */
+    uint64_t t_6730 = (uint64_t)_objc_retainAutoreleasedReturnValue(t_6728);  /* 0x101706730 */
+    uint64_t t_674c = (uint64_t)objc_msgSend$errorWithDomain:code:userInfo:(t_6490, a1, 0x101936be8);  /* 0x10170674c */
+    uint64_t t_6754 = (uint64_t)_objc_retainAutoreleasedReturnValue(t_674c);  /* 0x101706754 */
+    _objc_release(t_6730);  /* 0x101706760 */
+    _objc_release(t_6708);  /* 0x101706768 */
+L_10170676c:;
+    _objc_release(t_66a0);  /* 0x101706770 */
+L_101706774:;
+    _objc_release(t_6484);  /* 0x101706778 */
+    _objc_release(t_6490);  /* 0x101706780 */
+    if ((*(uint64_t *)(*(uint64_t *)(0x101930000 + 0xeb8))) != (*(uint64_t *)(*(uint64_t *)(0x101930000 + 0xeb8)))) goto L_1017067cc;  /* 0x101706798 */
+L_10170679c:;
+    if (((x30 ^ x30 >> 62) & 1) == 0) goto L_1017067c8;  /* 0x1017067c0 */
+L_1017067c4:;
+    __builtin_trap();  /* brk ##0xc471 */  /* 0x1017067c4 */
+L_1017067c8:;
+    goto L_1018dad84;  /* 0x1017067c8 */
+L_1017067cc:;
+    ___stack_chk_fail(t_6754, a1, 0x101936be8);  /* 0x1017067cc */
+}
+

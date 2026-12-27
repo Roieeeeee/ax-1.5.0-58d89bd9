@@ -1,0 +1,159 @@
+UNVERIFIED MECHANICAL TRANSCRIPT: not buildable source or an equivalent implementation.
+Original archive member: AXPro-src-full/AXPro/Classes/Partial.m
+Original IMP: 0x101707164
+
+- (id)_decompressFile:(id)_decompressFile fileHeader:(void *)fileHeader error:(unsigned long long)error
+{
+    uint8_t frame[0x140];
+    uint64_t t_71a4;
+    uint64_t t_71b8;
+    uint64_t t_71c0;
+    uint64_t t_71d4;
+    uint64_t t_71f0;
+    uint64_t t_71f8;
+    uint64_t t_7220;
+    uint64_t t_7238;
+    uint64_t t_7270;
+    uint64_t t_7288;
+    uint64_t t_7290;
+    uint64_t t_72e0;
+    uint64_t t_72e8;
+    uint64_t t_72f0;
+    uint64_t t_72fc;
+    uint64_t t_7308;
+    uint64_t t_7310;
+    uint64_t t_731c;
+    uint64_t t_732c;
+    uint64_t t_733c;
+    uint64_t t_7344;
+    uint64_t t_7358;
+    uint64_t t_7398;
+    uint64_t t_73a0;
+    uint64_t t_73f0;
+    uint64_t t_73f8;
+    uint64_t t_744c;
+    uint64_t t_7454;
+    uint64_t t_7474;
+    uint64_t t_747c;
+    uint64_t t_74a0;
+    uint64_t t_74a4;
+L_101707164:;
+    *(uint64_t *)(frame + 0xe8) = *(uint64_t *)(*(uint64_t *)(0x101930000 + 0xeb8));  /* 0x10170719c */
+    uint64_t t_71a4 = (uint64_t)_objc_retain(_decompressFile);  /* 0x1017071a4 */
+    uint64_t t_71b8 = (uint64_t)objc_msgSend$_processZip64:adjustedFields:(self, a1, fileHeader);  /* 0x1017071b8 */
+    uint64_t t_71c0 = (uint64_t)_objc_retainAutoreleasedReturnValue(t_71b8);  /* 0x1017071c0 */
+    if (t_71c0 == 0) goto L_1017071e4;  /* 0x1017071c8 */
+L_1017071cc:;
+    if (error == 0) goto L_1017072b0;  /* 0x1017071cc */
+L_1017071d0:;
+    uint64_t t_71d4 = (uint64_t)_objc_retainAutorelease(t_71c0, a1, fileHeader);  /* 0x1017071d4 */
+    *(uint64_t *)(error) = t_71d4;  /* 0x1017071dc */
+    goto L_1017074c8;  /* 0x1017071e0 */
+L_1017071e4:;
+    uint64_t t_71f0 = (uint64_t)objc_msgSend$dataWithLength:(0x4008000000000219, a1, *(uint64_t *)(frame + 0x88));  /* 0x1017071f0 */
+    uint64_t t_71f8 = (uint64_t)_objc_retainAutoreleasedReturnValue(t_71f0);  /* 0x1017071f8 */
+    if ((*(uint16_t *)(0x0 + 0xa)) == 0x8) goto L_1017072b8;  /* 0x101707208 */
+L_10170720c:;
+    if (*(uint16_t *)(0x0 + 0xa) != 0) goto L_101707368;  /* 0x10170720c */
+L_101707210:;
+    if ((*(uint16_t *)(0x0 + 0xa)) != (*(uint64_t *)(frame + 0x88))) goto L_1017073c0;  /* 0x101707218 */
+L_10170721c:;
+    uint64_t t_7220 = (uint64_t)objc_msgSend$mutableCopy(t_71a4, a1, *(uint64_t *)(frame + 0x88));  /* 0x101707220 */
+    _objc_release(t_71f8);  /* 0x10170722c */
+    uint64_t t_7238 = (uint64_t)objc_msgSend$length(t_7220, a1, *(uint64_t *)(frame + 0x88));  /* 0x101707238 */
+    if (t_7238 == (*(uint64_t *)(frame + 0x88))) goto L_101707354;  /* 0x101707244 */
+L_101707248:;
+    if (error == 0) goto L_1017074bc;  /* 0x101707248 */
+L_10170724c:;
+    *(uint64_t *)(frame + 0xa8) = *(uint64_t *)(*(uint64_t *)(0x101930000 + 0xd78));  /* 0x101707260 */
+    uint64_t t_7270 = (uint64_t)objc_msgSend$length(t_7220, a1, *(uint64_t *)(frame + 0x88));  /* 0x101707270 */
+    *(uint64_t *)(frame + 0x0) = t_7270;  /* 0x101707278 */
+    *(uint64_t *)(frame + 0x8) = *(uint64_t *)(frame + 0x88);  /* 0x101707278 */
+    uint64_t t_7288 = (uint64_t)objc_msgSend$stringWithFormat:(x24, a1, 0x101936ee8);  /* 0x101707288 */
+    uint64_t t_7290 = (uint64_t)_objc_retainAutoreleasedReturnValue(t_7288);  /* 0x101707290 */
+    *(uint64_t *)(frame + 0xb0) = t_7290;  /* 0x101707298 */
+    goto L_101707470;  /* 0x1017072ac */
+L_1017072b0:;
+    goto L_1017074c8;  /* 0x1017072b4 */
+L_1017072b8:;
+    /* 0x1017072b8: movi v0.2d, #0000000000000000 */
+    *(uint64_t *)(frame + 0x60) = q0;  /* 0x1017072bc */
+    *(uint64_t *)(frame + 0x68) = q0;  /* 0x1017072bc */
+    *(uint64_t *)(frame + 0x40) = q0;  /* 0x1017072c0 */
+    *(uint64_t *)(frame + 0x48) = q0;  /* 0x1017072c0 */
+    *(uint64_t *)(frame + 0x20) = q0;  /* 0x1017072c4 */
+    *(uint64_t *)(frame + 0x28) = q0;  /* 0x1017072c4 */
+    *(uint64_t *)(frame + 0x10) = q0;  /* 0x1017072c8 */
+    uint64_t t_72e0 = (uint64_t)_inflateInit2_(frame + 0x10, -15, 0x10191f655);  /* 0x1017072e0 */
+    uint64_t t_72e8 = (uint64_t)_objc_retainAutorelease(t_71a4, -15, 0x10191f655);  /* 0x1017072e8 */
+    uint64_t t_72f0 = (uint64_t)objc_msgSend$bytes(t_72e8, -15, 0x10191f655);  /* 0x1017072f0 */
+    *(uint64_t *)(frame + 0x10) = t_72f0;  /* 0x1017072f4 */
+    uint64_t t_72fc = (uint64_t)objc_msgSend$length(t_72e8, -15, 0x10191f655);  /* 0x1017072fc */
+    *(uint64_t *)(frame + 0x18) = t_72fc;  /* 0x101707300 */
+    uint64_t t_7308 = (uint64_t)_objc_retainAutorelease(t_7220, -15, 0x10191f655);  /* 0x101707308 */
+    uint64_t t_7310 = (uint64_t)objc_msgSend$mutableBytes(t_7308, -15, 0x10191f655);  /* 0x101707310 */
+    *(uint64_t *)(frame + 0x28) = t_7310;  /* 0x101707314 */
+    uint64_t t_731c = (uint64_t)objc_msgSend$length(t_7308, -15, 0x10191f655);  /* 0x10170731c */
+    *(uint64_t *)(frame + 0x30) = t_731c;  /* 0x101707320 */
+    uint64_t t_732c = (uint64_t)_inflate(frame + 0x10, 0x4, 0x10191f655);  /* 0x10170732c */
+    if (t_732c != 0x1) goto L_101707418;  /* 0x101707334 */
+L_101707338:;
+    uint64_t t_733c = (uint64_t)_inflateEnd(frame + 0x10, 0x4, 0x10191f655);  /* 0x10170733c */
+    uint64_t t_7344 = (uint64_t)objc_msgSend$length(t_7308, 0x4, 0x10191f655);  /* 0x101707344 */
+    if (t_7344 != (*(uint64_t *)(frame + 0x88))) goto L_101707248;  /* 0x101707350 */
+L_101707354:;
+    uint64_t t_7358 = (uint64_t)_objc_retain(t_7308);  /* 0x101707358 */
+    goto L_1017074c0;  /* 0x101707364 */
+L_101707368:;
+    if (error == 0) goto L_1017074bc;  /* 0x101707368 */
+L_10170736c:;
+    *(uint64_t *)(frame + 0xb8) = *(uint64_t *)(*(uint64_t *)(0x101930000 + 0xd78));  /* 0x101707380 */
+    *(uint64_t *)(frame + 0x0) = *(uint64_t *)(frame + 0x88);  /* 0x10170738c */
+    uint64_t t_7398 = (uint64_t)objc_msgSend$stringWithFormat:(0x4008000000000214, 0x4, 0x101936ec8);  /* 0x101707398 */
+    uint64_t t_73a0 = (uint64_t)_objc_retainAutoreleasedReturnValue(t_7398);  /* 0x1017073a0 */
+    *(uint64_t *)(frame + 0xc0) = t_73a0;  /* 0x1017073a8 */
+    goto L_101707470;  /* 0x1017073bc */
+L_1017073c0:;
+    if (error == 0) goto L_1017074bc;  /* 0x1017073c0 */
+L_1017073c4:;
+    *(uint64_t *)(frame + 0xd8) = *(uint64_t *)(*(uint64_t *)(0x101930000 + 0xd78));  /* 0x1017073d8 */
+    *(uint64_t *)(frame + 0x0) = 0x10193e000;  /* 0x1017073e4 */
+    *(uint64_t *)(frame + 0x8) = 0x10193e000;  /* 0x1017073e4 */
+    uint64_t t_73f0 = (uint64_t)objc_msgSend$stringWithFormat:(0x4008000000000214, 0x4, 0x101936e88);  /* 0x1017073f0 */
+    uint64_t t_73f8 = (uint64_t)_objc_retainAutoreleasedReturnValue(t_73f0);  /* 0x1017073f8 */
+    *(uint64_t *)(frame + 0xe0) = t_73f8;  /* 0x101707400 */
+    goto L_101707470;  /* 0x101707414 */
+L_101707418:;
+    if (error == 0) goto L_1017074bc;  /* 0x101707418 */
+L_10170741c:;
+    *(uint64_t *)(frame + 0xc8) = *(uint64_t *)(*(uint64_t *)(0x101930000 + 0xd78));  /* 0x101707430 */
+    *(uint64_t *)(frame + 0x0) = 0x4008000000000212;  /* 0x10170743c */
+    uint64_t t_744c = (uint64_t)objc_msgSend$stringWithFormat:(0x4008000000000214, 0x4, 0x101936ea8);  /* 0x10170744c */
+    uint64_t t_7454 = (uint64_t)_objc_retainAutoreleasedReturnValue(t_744c);  /* 0x101707454 */
+    *(uint64_t *)(frame + 0xd0) = t_7454;  /* 0x10170745c */
+L_101707470:;
+    uint64_t t_7474 = (uint64_t)objc_msgSend$dictionaryWithObjects:forKeys:count:(0x4008000000000212, 0x4, frame + 0xd0);  /* 0x101707474 */
+    uint64_t t_747c = (uint64_t)_objc_retainAutoreleasedReturnValue(t_7474);  /* 0x10170747c */
+    objc_msgSend$errorWithDomain:code:userInfo:(t_7358, 0x4, 0x101936be8);  /* 0x101707498 */
+    uint64_t t_74a0 = (uint64_t)_objc_retainAutoreleasedReturnValue(0);  /* 0x1017074a0 */
+    uint64_t t_74a4 = (uint64_t)_objc_autorelease(t_74a0, 0x4, 0x101936be8);  /* 0x1017074a4 */
+    *(uint64_t *)(error) = t_74a4;  /* 0x1017074a8 */
+    _objc_release(t_747c);  /* 0x1017074b0 */
+    _objc_release(t_7454);  /* 0x1017074b8 */
+L_1017074bc:;
+L_1017074c0:;
+    _objc_release(t_7358);  /* 0x1017074c4 */
+L_1017074c8:;
+    _objc_release(t_71c0);  /* 0x1017074cc */
+    _objc_release(t_71a4);  /* 0x1017074d4 */
+    if ((*(uint64_t *)(*(uint64_t *)(0x101930000 + 0xeb8))) != (*(uint64_t *)(*(uint64_t *)(0x101930000 + 0xeb8)))) goto L_101707520;  /* 0x1017074ec */
+L_1017074f0:;
+    if (((x30 ^ x30 >> 62) & 1) == 0) goto L_10170751c;  /* 0x101707514 */
+L_101707518:;
+    __builtin_trap();  /* brk ##0xc471 */  /* 0x101707518 */
+L_10170751c:;
+    goto L_1018dad84;  /* 0x10170751c */
+L_101707520:;
+    ___stack_chk_fail(0x0, 0x4, 0x101936be8);  /* 0x101707520 */
+}
+

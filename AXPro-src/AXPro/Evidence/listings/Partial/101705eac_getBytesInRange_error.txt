@@ -1,0 +1,130 @@
+0x101705eac: pacibsp  
+0x101705eb0: sub      sp, sp, #0x80
+0x101705eb4: stp      x26, x25, [sp, #0x30]
+0x101705eb8: stp      x24, x23, [sp, #0x40]
+0x101705ebc: stp      x22, x21, [sp, #0x50]
+0x101705ec0: stp      x20, x19, [sp, #0x60]
+0x101705ec4: stp      x29, x30, [sp, #0x70]
+0x101705ec8: add      x29, sp, #0x70
+0x101705ecc: mov      x20, x4
+0x101705ed0: mov      x21, x3
+0x101705ed4: mov      x22, x2
+0x101705ed8: mov      x23, x0
+0x101705edc: adrp     x8, #0x101930000
+0x101705ee0: ldr      x8, [x8, #0xeb8]   ; global 0x101930eb8
+0x101705ee4: ldr      x8, [x8]
+0x101705ee8: str      x8, [sp, #0x28]
+0x101705eec: adrp     x8, #0x10193e000
+0x101705ef0: ldr      x0, [x8, #0x6f0]   ; global 0x10193e6f0
+0x101705ef4: ldr      x2, [x23, #8]
+0x101705ef8: bl       #0x1018dbac0  -> objc_msgSend$requestWithURL:
+0x101705efc: mov      x29, x29
+0x101705f00: bl       #0x1018daed4  -> _objc_retainAutoreleasedReturnValue
+0x101705f04: mov      x19, x0
+0x101705f08: adrp     x24, #0x10193e000
+0x101705f0c: ldr      x0, [x24, #0x650]   ; global 0x10193e650
+0x101705f10: add      x8, x21, x22
+0x101705f14: sub      x8, x8, #1
+0x101705f18: stp      x22, x8, [sp]
+0x101705f1c: adrp     x2, #0x101936000
+0x101705f20: add      x2, x2, #0xba8   ; global 0x101936ba8
+0x101705f24: bl       #0x1018dbc20  -> objc_msgSend$stringWithFormat:
+0x101705f28: mov      x29, x29
+0x101705f2c: bl       #0x1018daed4  -> _objc_retainAutoreleasedReturnValue
+0x101705f30: mov      x21, x0
+0x101705f34: adrp     x3, #0x101936000
+0x101705f38: add      x3, x3, #0xbc8   ; global 0x101936bc8
+0x101705f3c: mov      x0, x19
+0x101705f40: mov      x2, x21
+0x101705f44: bl       #0x1018dbb60  -> objc_msgSend$setValue:forHTTPHeaderField:
+0x101705f48: mov      x0, x21
+0x101705f4c: bl       #0x1018dae94  -> _objc_release
+0x101705f50: str      xzr, [sp, #0x10]
+0x101705f54: add      x3, sp, #0x10
+0x101705f58: mov      x0, x23
+0x101705f5c: mov      x2, x19
+0x101705f60: mov      x4, x20
+0x101705f64: bl       #0x1018db5c0  -> objc_msgSend$_makeSynchronousRequest:returningResponse:error:
+0x101705f68: mov      x29, x29
+0x101705f6c: bl       #0x1018daed4  -> _objc_retainAutoreleasedReturnValue
+0x101705f70: mov      x21, x0
+0x101705f74: ldr      x0, [sp, #0x10]
+0x101705f78: bl       #0x1018daea4  -> _objc_retain
+0x101705f7c: mov      x22, x0
+0x101705f80: cbz      x21, #0x10170604c
+0x101705f84: mov      x0, x22
+0x101705f88: bl       #0x1018dbba0  -> objc_msgSend$statusCode
+0x101705f8c: cmp      x0, #0xce
+0x101705f90: b.ne     #0x101705fa4
+0x101705f94: mov      x0, x21
+0x101705f98: bl       #0x1018daea4  -> _objc_retain
+0x101705f9c: mov      x20, x0
+0x101705fa0: b        #0x101706050
+0x101705fa4: cbz      x20, #0x101706050
+0x101705fa8: adrp     x8, #0x10193e000
+0x101705fac: ldr      x23, [x8, #0x870]   ; global 0x10193e870
+0x101705fb0: adrp     x8, #0x101930000
+0x101705fb4: ldr      x8, [x8, #0xd78]   ; global 0x101930d78
+0x101705fb8: ldr      x8, [x8]
+0x101705fbc: str      x8, [sp, #0x18]
+0x101705fc0: ldr      x24, [x24, #0x650]
+0x101705fc4: mov      x0, x22
+0x101705fc8: bl       #0x1018dbba0  -> objc_msgSend$statusCode
+0x101705fcc: str      x0, [sp]
+0x101705fd0: adrp     x2, #0x101936000
+0x101705fd4: add      x2, x2, #0xc08   ; global 0x101936c08
+0x101705fd8: mov      x0, x24
+0x101705fdc: bl       #0x1018dbc20  -> objc_msgSend$stringWithFormat:
+0x101705fe0: mov      x29, x29
+0x101705fe4: bl       #0x1018daed4  -> _objc_retainAutoreleasedReturnValue
+0x101705fe8: mov      x24, x0
+0x101705fec: str      x0, [sp, #0x20]
+0x101705ff0: adrp     x8, #0x10193e000
+0x101705ff4: ldr      x0, [x8, #0x640]   ; global 0x10193e640
+0x101705ff8: add      x2, sp, #0x20
+0x101705ffc: add      x3, sp, #0x18
+0x101706000: mov      w4, #1
+0x101706004: bl       #0x1018db7c0  -> objc_msgSend$dictionaryWithObjects:forKeys:count:
+0x101706008: mov      x29, x29
+0x10170600c: bl       #0x1018daed4  -> _objc_retainAutoreleasedReturnValue
+0x101706010: mov      x25, x0
+0x101706014: adrp     x2, #0x101936000
+0x101706018: add      x2, x2, #0xbe8   ; global 0x101936be8
+0x10170601c: mov      x0, x23
+0x101706020: mov      x3, #0
+0x101706024: mov      x4, x25
+0x101706028: bl       #0x1018db7e0  -> objc_msgSend$errorWithDomain:code:userInfo:
+0x10170602c: mov      x29, x29
+0x101706030: bl       #0x1018daed4  -> _objc_retainAutoreleasedReturnValue
+0x101706034: bl       #0x1018dad54  -> _objc_autorelease
+0x101706038: str      x0, [x20]
+0x10170603c: mov      x0, x25
+0x101706040: bl       #0x1018dae94  -> _objc_release
+0x101706044: mov      x0, x24
+0x101706048: bl       #0x1018dae94  -> _objc_release
+0x10170604c: mov      x20, #0
+0x101706050: mov      x0, x21
+0x101706054: bl       #0x1018dae94  -> _objc_release
+0x101706058: mov      x0, x22
+0x10170605c: bl       #0x1018dae94  -> _objc_release
+0x101706060: mov      x0, x19
+0x101706064: bl       #0x1018dae94  -> _objc_release
+0x101706068: ldr      x8, [sp, #0x28]
+0x10170606c: adrp     x9, #0x101930000
+0x101706070: ldr      x9, [x9, #0xeb8]   ; global 0x101930eb8
+0x101706074: ldr      x9, [x9]
+0x101706078: cmp      x9, x8
+0x10170607c: b.ne     #0x1017060b0
+0x101706080: mov      x0, x20
+0x101706084: ldp      x29, x30, [sp, #0x70]
+0x101706088: ldp      x20, x19, [sp, #0x60]
+0x10170608c: ldp      x22, x21, [sp, #0x50]
+0x101706090: ldp      x24, x23, [sp, #0x40]
+0x101706094: ldp      x26, x25, [sp, #0x30]
+0x101706098: add      sp, sp, #0x80
+0x10170609c: autibsp  
+0x1017060a0: eor      x16, x30, x30, lsl #1
+0x1017060a4: tbz      x16, #0x3e, #0x1017060ac
+0x1017060a8: brk      #0xc471
+0x1017060ac: b        #0x1018dad84
+0x1017060b0: bl       #0x1018da534  -> ___stack_chk_fail

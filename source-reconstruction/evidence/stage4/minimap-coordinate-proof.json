@@ -1,0 +1,74 @@
+{
+  "function": "0x1014b3d68",
+  "arithmetic_range": "0x1014b4308..0x1014b434c",
+  "formula": "h=s1/2; dir=frame.float[0x50]>0?+1:-1; out.x=s0+h+dir*s2*h/55.4000015; out.y=h+dir*s3*h/(-55.1500015)",
+  "cases": [
+    {
+      "inputs_s0_s1_s2_s3_and_frame50": [
+        20.0,
+        200.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "output_s0_s1": [
+        120.0,
+        100.0
+      ],
+      "formula_expected": [
+        120.0,
+        100.0
+      ],
+      "instructions": 364,
+      "external_api_calls": 0
+    },
+    {
+      "inputs_s0_s1_s2_s3_and_frame50": [
+        20.0,
+        200.0,
+        55.4,
+        55.15,
+        1.0
+      ],
+      "output_s0_s1": [
+        220.0,
+        -9.369168765260838e-07
+      ],
+      "formula_expected": [
+        219.99999724570603,
+        2.7667794455510375e-06
+      ],
+      "instructions": 364,
+      "external_api_calls": 0
+    },
+    {
+      "inputs_s0_s1_s2_s3_and_frame50": [
+        20.0,
+        200.0,
+        55.4,
+        55.15,
+        -1.0
+      ],
+      "output_s0_s1": [
+        20.000001907348633,
+        200.0
+      ],
+      "formula_expected": [
+        20.000002754293973,
+        199.99999723322054
+      ],
+      "instructions": 364,
+      "external_api_calls": 0
+    }
+  ],
+  "limits": [
+    "Synthetic helper-only emulation, not live game data.",
+    "Mapping helper role inferred from caller/context; exact world coordinate field and state meaning unverified.",
+    "No claim that the same formula is the main-screen 3D projection."
+  ],
+  "synthetic_consistency_fields": {
+    "view_qword_at_8": 1,
+    "frame_qword_at_0x30": 1,
+    "meaning": "only equality requirement observed; field semantics unknown"
+  }
+}

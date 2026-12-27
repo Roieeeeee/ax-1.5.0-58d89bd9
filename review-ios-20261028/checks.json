@@ -1,0 +1,101 @@
+{
+  "scope": "Static source, saved binary evidence, isolated checker mutation tests; no iOS execution",
+  "source_file_count": 66,
+  "implementation_count": 22,
+  "header_count": 21,
+  "binary_sha256": "60160c70cd62e52ebcbd04f5c17c0eec2b75405a58c21ce120a1c88e4a85f4af",
+  "checker": {
+    "exit_code": 0,
+    "stdout": "file refs: 45, groups: 12, typedefs: 0, files: 44\nno problems found\n",
+    "stderr": ""
+  },
+  "checker_selftest_in_isolated_copy": {
+    "exit_code": 0,
+    "stdout": "[data-source] caught — leaves the renderer without a data source\n     - AXPro/App/AXAppDelegate.m: AppDelegate must hand the frame provider to the renderer\n[stack-offset] caught — reads the original consumer stack slot as a context field\n     - AXFrameProvider.m:152: stack-local offset 0x1f8 used against the context address\n[own-header] caught — implements a class whose interface it never imported\n     - AXTaskPortBackend.m: does not import its own header AXTaskPortBackend.h (implementation without interface)\n[private-symbol] caught — uses a CFString constant the target does not link\n     - AXDarkSwordExploit.m: uses kIOSurfaceAllocSize — that CFString is not linked into the target; use the @\"IOSurfaceAllocSize\" key\n[makefile-comment] caught — uses a C++ comment in a GNU makefile\n     - Tweak/Makefile:1: \"//\" is not a make comment (GNU make uses \"#\")\n[symbol-xref] caught — accepts an ADRP/ADD pair without checking it points at the string\n     - AXPro/Kernel/AXKernelSymbols.m: symbol resolution must decode ADRP/ADD immediates, verify them against the string address and relocate with the adopted slide (missing containsObject:@(target))\n[slide-relocation] caught — relocates kernel symbols with a zero slide\n     - AXPro/Memory/AXKernelRWBackend.m: the kernel backend must use the measured slide, translate target virtual addresses through the pmap and expose the dyld image list address (missing slide:_adoptedSlide)\n[translation-unused] caught — leaves the page-table walk without callers\n     - AXPro/Memory/AXKernelRWBackend.m: the kernel backend must use the measured slide, translate target virtual addresses through the pmap and expose the dyld image list address (missing [self physicalAddressForVirtual:virtualAddress)\n[exploit-lifecycle] caught — never joins the race thread\n     - AXPro/Exploit/AXDarkSwordExploit.m: the exploit must be bounded and cancellable and release its race thread, file descriptors, pinned surfaces and physical mapping (missing pthread_join)\n[main-thread-exploit] caught — runs the exploit synchronously during launch\n     - AXPro/App/AXAppDelegate.m: launch must not run the exploit synchronously on the main thread (missing dispatch_async(dispatch_get_global_queue)\n[tweak-pointer-check] caught — memcpy through an unvalidated pointer\n     - Tweak/Tweak.xm: the in-process backend must validate a pointer before copying through it (missing AXRangeIsMapped(address, size, VM_PROT_READ))\n[kill-remnant] caught — lets the removed kill switch back into the launch path\n     - AXAppDelegate.m: 'auto.kill' is back — the kill switch was removed from the menu\n[projection-dropped] caught — draws record floats as if they were screen points\n     - AXPro/HUD/AXHUDRenderer.m: the renderer must project records instead of using raw record floats as points (missing [self screenPointForRecord:record)\n[minimap-constants] caught — loses the verified minimap scale constant\n     - AXPro/Game/AXCoordinateTransform.m: the minimap mapping must keep the stage4 constants and its self-check (missing 55.400001525878906)\nrestored tree clean: True\n",
+    "stderr": ""
+  },
+  "isolated_copy_after_selftest_matches_source": true,
+  "generator_in_isolated_copy": {
+    "exit_code": 0,
+    "stdout": "wrote D:\\tools\\rea\\analysis\\ax-1.5.0-58d89bd9\\review-ios-20261028\\isolated-project\\AXPro.xcodeproj\\project.pbxproj\n  sources: 22  headers: 21  groups: 9\n",
+    "stderr": ""
+  },
+  "generator_project_text_reproducible": true,
+  "generated_project_checker": {
+    "exit_code": 0,
+    "stdout": "file refs: 45, groups: 12, typedefs: 0, files: 44\nno problems found\n",
+    "stderr": ""
+  },
+  "delta_from_recheck_20261027": {
+    "changed": [
+      "AXPro/App/AXAppDelegate.m",
+      "AXPro/Exploit/AXDarkSwordExploit.h",
+      "AXPro/Exploit/AXDarkSwordExploit.m",
+      "AXPro/Game/AXCoordinateTransform.h",
+      "AXPro/Game/AXCoordinateTransform.m",
+      "AXPro/Game/AXFrameProvider.h",
+      "AXPro/Game/AXFrameProvider.m",
+      "AXPro/HUD/AXHUDMenuViewController.h",
+      "AXPro/HUD/AXHUDMenuViewController.m",
+      "AXPro/HUD/AXHUDRenderer.m",
+      "AXPro/HUD/AXHUDWindow.h",
+      "AXPro/HUD/AXHUDWindow.m",
+      "AXPro/Kernel/AXKernelSymbols.h",
+      "AXPro/Kernel/AXKernelSymbols.m",
+      "AXPro/Memory/AXDarkswordKRW.m",
+      "AXPro/Memory/AXKernelRWBackend.h",
+      "AXPro/Memory/AXKernelRWBackend.m",
+      "AXPro/Memory/AXMemoryBackend.h",
+      "AXPro/Memory/AXMemoryReader.m",
+      "AXPro/Memory/AXProcessResolver.h",
+      "AXPro/Memory/AXProcessResolver.m",
+      "AXPro/Memory/AXTaskPortBackend.m",
+      "AXPro/Support/AXTargetProfile.h",
+      "AXPro/Support/AXTargetProfile.m",
+      "AXPro/UI/AXMenuItem.m",
+      "AXPro/UI/AXSettingsStore.h",
+      "AXPro/UI/AXSettingsStore.m",
+      "AXPro.xcodeproj/project.pbxproj",
+      "docs/ARCHITECTURE.md",
+      "docs/BUILD.md",
+      "docs/EXPLOIT.md",
+      "docs/LIMITS.md",
+      "docs/PARITY-FIX.md",
+      "docs/PARITY.md",
+      "README.md",
+      "tools/check_project.py",
+      "tools/gen_project.py",
+      "Tweak/Makefile",
+      "Tweak/Tweak.xm"
+    ],
+    "added": [
+      "AXPro/Game/AXGuardProbe.h",
+      "AXPro/Game/AXGuardProbe.m",
+      "AXPro/Game/AXViewProjection.h",
+      "AXPro/Game/AXViewProjection.m",
+      "docs/ANTICHEAT.md",
+      "docs/REMOVED.md",
+      "docs/SOURCE-DIFF.md",
+      "docs/symbols.example.json",
+      "tools/selftest_checker.py"
+    ],
+    "removed": [
+      "AXPro/Game/AXAutoKill.h",
+      "AXPro/Game/AXAutoKill.m",
+      "AXPro/Touch/AXHIDInjector.h",
+      "AXPro/Touch/AXHIDInjector.m"
+    ]
+  },
+  "source_unchanged": true,
+  "tooling": {
+    "xcodebuild": null,
+    "clang": null,
+    "zig": null,
+    "make": null
+  },
+  "limitations": [
+    "No macOS/iOS SDK build or link",
+    "No device runtime, exploit, game, or network execution",
+    "Checker mutation tests validate textual rules, not runtime semantics"
+  ]
+}

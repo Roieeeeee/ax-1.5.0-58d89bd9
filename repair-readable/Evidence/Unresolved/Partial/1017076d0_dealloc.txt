@@ -1,0 +1,26 @@
+UNVERIFIED MECHANICAL TRANSCRIPT: not buildable source or an equivalent implementation.
+Original archive member: AXPro-src-full/AXPro/Classes/Partial.m
+Original IMP: 0x1017076d0
+
+- (void)dealloc
+{
+    uint8_t frame[0x30];
+L_1017076d0:;
+    if (self->_endOfCentralDirectory == 0) goto L_1017076f4;  /* 0x1017076ec */
+L_1017076f0:;
+    _free(self->_endOfCentralDirectory);  /* 0x1017076f0 */
+L_1017076f4:;
+    if (self->_endOfCentralDirectory64 == 0) goto L_101707700;  /* 0x1017076f8 */
+L_1017076fc:;
+    _free(self->_endOfCentralDirectory64);  /* 0x1017076fc */
+L_101707700:;
+    if (self->_centralDirectory == 0) goto L_10170770c;  /* 0x101707704 */
+L_101707708:;
+    _free(self->_centralDirectory);  /* 0x101707708 */
+L_10170770c:;
+    *(uint64_t *)(frame + 0x0) = self;  /* 0x101707714 */
+    *(uint64_t *)(frame + 0x8) = [Partial class];  /* 0x101707714 */
+    [sp dealloc:dealloc];  /* 0x101707724 */
+    return 0;  /* 0x101707734 */
+}
+

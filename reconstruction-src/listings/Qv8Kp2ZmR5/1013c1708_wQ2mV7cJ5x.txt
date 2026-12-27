@@ -1,0 +1,59 @@
+0x1013c1708: pacibsp  
+0x1013c170c: sub      sp, sp, #0x1c0
+0x1013c1710: stp      x22, x21, [sp, #0x190]
+0x1013c1714: stp      x20, x19, [sp, #0x1a0]
+0x1013c1718: stp      x29, x30, [sp, #0x1b0]
+0x1013c171c: add      x29, sp, #0x1b0
+0x1013c1720: mov      x20, x2
+0x1013c1724: mov      x19, x0
+0x1013c1728: sub      x21, x29, #0x28
+0x1013c172c: adrp     x8, #0x101fa4000
+0x1013c1730: add      x8, x8, #0xc90   ; global 0x101fa4c90
+0x1013c1734: str      x8, [x21]
+0x1013c1738: ldr      w0, [x0, #0x14]
+0x1013c173c: add      x1, sp, #0x20
+0x1013c1740: mov      w2, #0x1388
+0x1013c1744: mov      w3, #0
+0x1013c1748: bl       #0x10100cb50
+0x1013c174c: mov      x8, x0
+0x1013c1750: mov      w0, #0
+0x1013c1754: stur     w8, [x29, #-0x2c]
+0x1013c1758: ldr      x9, [x21]
+0x1013c175c: ldr      x8, [x9, w8, uxtw #3]
+0x1013c1760: adrp     x9, #0x101fa4000
+0x1013c1764: add      x9, x9, #0xca0   ; global 0x101fa4ca0
+0x1013c1768: str      x9, [sp, #0x18]
+0x1013c176c: adrp     x9, #0x101fa2000
+0x1013c1770: add      x9, x9, #0xae0   ; global 0x101fa2ae0
+0x1013c1774: str      x9, [sp, #8]
+0x1013c1778: mov      w9, #0xa0
+0x1013c177c: str      w9, [sp, #4]
+0x1013c1780: mov      x17, #0xaa3b
+0x1013c1784: braa     x8, x17
+0x1013c1788: ldr      w8, [sp, #0x16c]
+0x1013c178c: str      w8, [x20, #0x10c]
+0x1013c1790: ldr      x2, [x19, #0xe68]
+0x1013c1794: ldr      x4, [x20, #0x100]
+0x1013c1798: ldr      x5, [x20, #0xf0]
+0x1013c179c: adrp     x8, #0x10193d000
+0x1013c17a0: ldr      x1, [x8, #0x9b0]   ; global 0x10193d9b0
+0x1013c17a4: mov      x0, x19
+0x1013c17a8: mov      x3, x20
+0x1013c17ac: bl       #0x1018dae44  -> _objc_msgSend
+0x1013c17b0: add      x0, sp, #0x20
+0x1013c17b4: mov      x1, x20
+0x1013c17b8: bl       #0x10100cb8c
+0x1013c17bc: mov      x8, x0
+0x1013c17c0: mov      w0, #0
+0x1013c17c4: str      w8, [sp, #0x14]
+0x1013c17c8: ldr      x9, [sp, #0x18]
+0x1013c17cc: ldr      x8, [x9, w8, uxtw #3]
+0x1013c17d0: mov      x17, #0xaa3b
+0x1013c17d4: braa     x8, x17
+0x1013c17d8: strb     wzr, [x19, #0x170]
+0x1013c17dc: mov      w0, #1
+0x1013c17e0: ldp      x29, x30, [sp, #0x1b0]
+0x1013c17e4: ldp      x20, x19, [sp, #0x1a0]
+0x1013c17e8: ldp      x22, x21, [sp, #0x190]
+0x1013c17ec: add      sp, sp, #0x1c0
+0x1013c17f0: retab    

@@ -1,0 +1,26 @@
+0x1017076d0: pacibsp  
+0x1017076d4: sub      sp, sp, #0x30
+0x1017076d8: stp      x20, x19, [sp, #0x10]
+0x1017076dc: stp      x29, x30, [sp, #0x20]
+0x1017076e0: add      x29, sp, #0x20
+0x1017076e4: mov      x19, x0
+0x1017076e8: ldr      x0, [x0, #0x20]
+0x1017076ec: cbz      x0, #0x1017076f4
+0x1017076f0: bl       #0x1018da9d4  -> _free
+0x1017076f4: ldr      x0, [x19, #0x28]
+0x1017076f8: cbz      x0, #0x101707700
+0x1017076fc: bl       #0x1018da9d4  -> _free
+0x101707700: ldr      x0, [x19, #0x30]
+0x101707704: cbz      x0, #0x10170770c
+0x101707708: bl       #0x1018da9d4  -> _free
+0x10170770c: adrp     x8, #0x10193e000
+0x101707710: ldr      x8, [x8, #0xa30]   ; global 0x10193ea30
+0x101707714: stp      x19, x8, [sp]
+0x101707718: adrp     x8, #0x10193d000
+0x10170771c: ldr      x1, [x8, #0x1f0]   ; global 0x10193d1f0
+0x101707720: mov      x0, sp
+0x101707724: bl       #0x1018dae54  -> _objc_msgSendSuper2
+0x101707728: ldp      x29, x30, [sp, #0x20]
+0x10170772c: ldp      x20, x19, [sp, #0x10]
+0x101707730: add      sp, sp, #0x30
+0x101707734: retab    

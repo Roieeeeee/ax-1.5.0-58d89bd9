@@ -1,0 +1,75 @@
+[
+  {
+    "name": "input-dependent condition",
+    "pass": true,
+    "violations": [
+      {
+        "address": 4294971396,
+        "instruction": "b.eq #0x100001010",
+        "origins": [
+          "argument-input"
+        ],
+        "forbidden": [
+          "argument-input"
+        ]
+      }
+    ],
+    "external_writes": []
+  },
+  {
+    "name": "constant overwrite clears origin",
+    "pass": true,
+    "violations": [],
+    "external_writes": []
+  },
+  {
+    "name": "object-load-dependent condition",
+    "pass": true,
+    "violations": [
+      {
+        "address": 4294971400,
+        "instruction": "b.eq #0x100001014",
+        "origins": [
+          "object-input",
+          "self-address"
+        ],
+        "forbidden": [
+          "object-input",
+          "self-address"
+        ]
+      }
+    ],
+    "external_writes": []
+  },
+  {
+    "name": "stack forwarding preserves origin",
+    "pass": true,
+    "violations": [
+      {
+        "address": 4294971412,
+        "instruction": "b.eq #0x100001020",
+        "origins": [
+          "argument-input",
+          "stack-address"
+        ],
+        "forbidden": [
+          "argument-input"
+        ]
+      }
+    ],
+    "external_writes": []
+  },
+  {
+    "name": "extra pointed-heap write is observable",
+    "pass": true,
+    "violations": [],
+    "external_writes": [
+      {
+        "address": 549755879424,
+        "size": 8,
+        "pc": 4294971392,
+        "value": 165
+      }
+    ]
+  }
+]

@@ -1,0 +1,59 @@
+0x10148f7e0: sub      sp, sp, #0x30
+0x10148f7e4: mov      w8, #0x8847
+0x10148f7e8: movk     w8, #0x9f42, lsl #16
+0x10148f7ec: adrp     x9, #0x101fd1000
+0x10148f7f0: add      x9, x9, #0x960   ; global 0x101fd1960
+0x10148f7f4: str      x9, [sp, #0x28]
+0x10148f7f8: adrp     x9, #0x101fd1000
+0x10148f7fc: ldr      w9, [x9, #0x860]   ; global 0x101fd1860
+0x10148f800: adrp     x10, #0x101fd1000
+0x10148f804: ldr      w10, [x10, #0x864]   ; global 0x101fd1864
+0x10148f808: bic      w11, w10, w9
+0x10148f80c: bic      w12, w9, w10
+0x10148f810: mul      w11, w12, w11
+0x10148f814: and      w12, w9, w10
+0x10148f818: orr      w9, w9, w10
+0x10148f81c: madd     w9, w9, w12, w11
+0x10148f820: mvn      w10, w9
+0x10148f824: mov      w11, #0x7d9c
+0x10148f828: movk     w11, #0x5655, lsl #16
+0x10148f82c: and      w9, w9, w11
+0x10148f830: bic      w10, w10, w11
+0x10148f834: orr      w9, w9, w10
+0x10148f838: mov      w10, #0xe8f6
+0x10148f83c: movk     w10, #0x1350, lsl #16
+0x10148f840: cmp      w9, w10
+0x10148f844: cset     w9, ne
+0x10148f848: adrp     x10, #0x101fd1000
+0x10148f84c: add      x10, x10, #0x970   ; global 0x101fd1970
+0x10148f850: str      w9, [sp, #0x24]
+0x10148f854: str      x10, [sp, #0x18]
+0x10148f858: adrp     x9, #0x101fd1000
+0x10148f85c: add      x9, x9, #0x8b0   ; global 0x101fd18b0
+0x10148f860: str      x9, [sp, #8]
+0x10148f864: mov      w9, #3
+0x10148f868: str      w9, [sp, #4]
+0x10148f86c: adrp     x9, #0x101fd1000
+0x10148f870: adrp     x10, #0x101fd1000
+0x10148f874: mov      w11, #0xf46f
+0x10148f878: movk     w11, #0x7cfd, lsl #16
+0x10148f87c: mov      w12, #0x7f6f
+0x10148f880: movk     w12, #0x177f, lsl #16
+0x10148f884: mov      w13, #0x571
+0x10148f888: movk     w13, #0xed8b, lsl #16
+0x10148f88c: ldr      w14, [x9, #0x868]
+0x10148f890: ldr      w15, [x10, #0x86c]
+0x10148f894: add      w14, w14, w15
+0x10148f898: sub      w14, w14, w8
+0x10148f89c: add      w14, w14, w11
+0x10148f8a0: and      w14, w14, w12
+0x10148f8a4: cmp      w14, w13
+0x10148f8a8: cset     w14, lo
+0x10148f8ac: str      w14, [sp, #0x14]
+0x10148f8b0: ldr      x15, [sp, #0x18]
+0x10148f8b4: ldr      x14, [x15, w14, uxtw #3]
+0x10148f8b8: mov      x17, #0x9229
+0x10148f8bc: braa     x14, x17
+0x10148f8c0: mov      w0, #0
+0x10148f8c4: add      sp, sp, #0x30
+0x10148f8c8: ret      

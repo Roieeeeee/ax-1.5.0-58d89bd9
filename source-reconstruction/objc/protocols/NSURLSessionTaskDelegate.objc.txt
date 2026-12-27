@@ -1,0 +1,18 @@
+// Embedded protocol requirements, including SDK contracts; not application implementations.
+@protocol NSURLSessionTaskDelegate
+@required
+@required
+@optional
+- (void)URLSession:(id)arg0 didCreateTask:(id)arg1;
+- (void)URLSession:(id)arg0 task:(id)arg1 willBeginDelayedRequest:(id)arg2 completionHandler:(id /* block signature unavailable */)arg3;
+- (void)URLSession:(id)arg0 taskIsWaitingForConnectivity:(id)arg1;
+- (void)URLSession:(id)arg0 task:(id)arg1 willPerformHTTPRedirection:(id)arg2 newRequest:(id)arg3 completionHandler:(id /* block signature unavailable */)arg4;
+- (void)URLSession:(id)arg0 task:(id)arg1 didReceiveChallenge:(id)arg2 completionHandler:(id /* block signature unavailable */)arg3;
+- (void)URLSession:(id)arg0 task:(id)arg1 needNewBodyStream:(id /* block signature unavailable */)arg2;
+- (void)URLSession:(id)arg0 task:(id)arg1 needNewBodyStreamFromOffset:(long long)arg2 completionHandler:(id /* block signature unavailable */)arg3;
+- (void)URLSession:(id)arg0 task:(id)arg1 didSendBodyData:(long long)arg2 totalBytesSent:(long long)arg3 totalBytesExpectedToSend:(long long)arg4;
+- (void)URLSession:(id)arg0 task:(id)arg1 didReceiveInformationalResponse:(id)arg2;
+- (void)URLSession:(id)arg0 task:(id)arg1 didFinishCollectingMetrics:(id)arg2;
+- (void)URLSession:(id)arg0 task:(id)arg1 didCompleteWithError:(id)arg2;
+@optional
+@end

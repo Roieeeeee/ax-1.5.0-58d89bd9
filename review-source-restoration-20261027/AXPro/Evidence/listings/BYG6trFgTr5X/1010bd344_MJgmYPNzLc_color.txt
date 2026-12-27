@@ -1,0 +1,52 @@
+0x1010bd344: pacibsp  
+0x1010bd348: sub      sp, sp, #0x70
+0x1010bd34c: stp      x22, x21, [sp, #0x40]
+0x1010bd350: stp      x20, x19, [sp, #0x50]
+0x1010bd354: stp      x29, x30, [sp, #0x60]
+0x1010bd358: add      x29, sp, #0x60
+0x1010bd35c: mov      x20, x3
+0x1010bd360: mov      x19, x2
+0x1010bd364: mov      x21, x0
+0x1010bd368: mov      x0, x2
+0x1010bd36c: bl       #0x1018daea4  -> _objc_retain
+0x1010bd370: mov      x0, x20
+0x1010bd374: bl       #0x1018daea4  -> _objc_retain
+0x1010bd378: add      x8, sp, #8
+0x1010bd37c: add      x9, sp, #8
+0x1010bd380: movk     x9, #0x6ae1, lsl #48
+0x1010bd384: adrp     x10, #0x101930000
+0x1010bd388: ldr      x10, [x10, #0xe68]   ; global 0x101930e68
+0x1010bd38c: pacda    x10, x9
+0x1010bd390: str      x10, [sp, #8]
+0x1010bd394: adrp     x9, #0x1018eb000
+0x1010bd398: ldr      d0, [x9, #0xd60]
+0x1010bd39c: str      d0, [sp, #0x10]
+0x1010bd3a0: add      x8, x8, #0x10
+0x1010bd3a4: adrp     x9, #0x1010bd000
+0x1010bd3a8: add      x9, x9, #0x414   ; global 0x1010bd414
+0x1010bd3ac: adrp     x10, #0x101933000
+0x1010bd3b0: add      x10, x10, #0xc90   ; global 0x101933c90
+0x1010bd3b4: pacia    x9, x8
+0x1010bd3b8: stp      x9, x10, [sp, #0x18]
+0x1010bd3bc: stp      x21, x19, [sp, #0x28]
+0x1010bd3c0: str      x20, [sp, #0x38]
+0x1010bd3c4: bl       #0x1018daea4  -> _objc_retain
+0x1010bd3c8: mov      x0, x19
+0x1010bd3cc: bl       #0x1018daea4  -> _objc_retain
+0x1010bd3d0: adrp     x0, #0x101930000
+0x1010bd3d4: ldr      x0, [x0, #0xed0]   ; global 0x101930ed0
+0x1010bd3d8: add      x1, sp, #8
+0x1010bd3dc: bl       #0x1018da754  -> _dispatch_async
+0x1010bd3e0: ldr      x0, [sp, #0x38]
+0x1010bd3e4: bl       #0x1018dae94  -> _objc_release
+0x1010bd3e8: ldr      x0, [sp, #0x30]
+0x1010bd3ec: bl       #0x1018dae94  -> _objc_release
+0x1010bd3f0: mov      x0, x20
+0x1010bd3f4: bl       #0x1018dae94  -> _objc_release
+0x1010bd3f8: mov      x0, x19
+0x1010bd3fc: bl       #0x1018dae94  -> _objc_release
+0x1010bd400: ldp      x29, x30, [sp, #0x60]
+0x1010bd404: ldp      x20, x19, [sp, #0x50]
+0x1010bd408: ldp      x22, x21, [sp, #0x40]
+0x1010bd40c: add      sp, sp, #0x70
+0x1010bd410: retab    

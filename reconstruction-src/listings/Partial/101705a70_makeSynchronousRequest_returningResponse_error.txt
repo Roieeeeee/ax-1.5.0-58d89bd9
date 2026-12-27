@@ -1,0 +1,150 @@
+0x101705a70: pacibsp  
+0x101705a74: sub      sp, sp, #0x110
+0x101705a78: stp      x24, x23, [sp, #0xd0]
+0x101705a7c: stp      x22, x21, [sp, #0xe0]
+0x101705a80: stp      x20, x19, [sp, #0xf0]
+0x101705a84: stp      x29, x30, [sp, #0x100]
+0x101705a88: add      x29, sp, #0x100
+0x101705a8c: mov      x20, x4
+0x101705a90: mov      x21, x3
+0x101705a94: mov      x22, x0
+0x101705a98: mov      x0, x2
+0x101705a9c: bl       #0x1018daea4  -> _objc_retain
+0x101705aa0: mov      x19, x0
+0x101705aa4: mov      x0, #0
+0x101705aa8: bl       #0x1018da814  -> _dispatch_semaphore_create
+0x101705aac: sub      x8, x29, #0x60
+0x101705ab0: stp      xzr, x8, [x29, #-0x60]
+0x101705ab4: adrp     x9, #0x1018ec000
+0x101705ab8: ldr      d0, [x9, #0xe70]
+0x101705abc: stur     d0, [x29, #-0x50]
+0x101705ac0: add      x9, x8, #0x18
+0x101705ac4: adrp     x16, #0x101705000
+0x101705ac8: add      x16, x16, #0xcc8   ; global 0x101705cc8
+0x101705acc: pacia    x16, x9
+0x101705ad0: stur     x16, [x29, #-0x48]
+0x101705ad4: add      x9, x8, #0x20
+0x101705ad8: adrp     x16, #0x101705000
+0x101705adc: add      x16, x16, #0xcd8   ; global 0x101705cd8
+0x101705ae0: pacia    x16, x9
+0x101705ae4: stp      x16, xzr, [x29, #-0x40]
+0x101705ae8: add      x9, sp, #0x70
+0x101705aec: stp      xzr, x9, [sp, #0x70]
+0x101705af0: str      d0, [sp, #0x80]
+0x101705af4: add      x10, x9, #0x18
+0x101705af8: adrp     x16, #0x101705000
+0x101705afc: add      x16, x16, #0xcc8   ; global 0x101705cc8
+0x101705b00: pacia    x16, x10
+0x101705b04: str      x16, [sp, #0x88]
+0x101705b08: add      x10, x9, #0x20
+0x101705b0c: adrp     x16, #0x101705000
+0x101705b10: add      x16, x16, #0xcd8   ; global 0x101705cd8
+0x101705b14: pacia    x16, x10
+0x101705b18: stp      x16, xzr, [sp, #0x90]
+0x101705b1c: add      x10, sp, #0x40
+0x101705b20: stp      xzr, x10, [sp, #0x40]
+0x101705b24: str      d0, [sp, #0x50]
+0x101705b28: add      x11, x10, #0x18
+0x101705b2c: adrp     x16, #0x101705000
+0x101705b30: add      x16, x16, #0xcc8   ; global 0x101705cc8
+0x101705b34: pacia    x16, x11
+0x101705b38: str      x16, [sp, #0x58]
+0x101705b3c: add      x11, x10, #0x20
+0x101705b40: adrp     x16, #0x101705000
+0x101705b44: add      x16, x16, #0xcd8   ; global 0x101705cd8
+0x101705b48: pacia    x16, x11
+0x101705b4c: stp      x16, xzr, [sp, #0x60]
+0x101705b50: ldr      x23, [x22, #0x10]
+0x101705b54: mov      x11, sp
+0x101705b58: adrp     x16, #0x101930000
+0x101705b5c: ldr      x16, [x16, #0xe68]   ; global 0x101930e68
+0x101705b60: mov      x17, x11
+0x101705b64: movk     x17, #0x6ae1, lsl #48
+0x101705b68: pacda    x16, x17
+0x101705b6c: str      x16, [sp]
+0x101705b70: adrp     x12, #0x1018eb000
+0x101705b74: ldr      d0, [x12, #0xd60]
+0x101705b78: str      d0, [sp, #8]
+0x101705b7c: add      x11, x11, #0x10
+0x101705b80: adrp     x16, #0x101705000
+0x101705b84: add      x16, x16, #0xce0   ; global 0x101705ce0
+0x101705b88: pacia    x16, x11
+0x101705b8c: adrp     x11, #0x101935000
+0x101705b90: add      x11, x11, #0x568   ; global 0x101935568
+0x101705b94: stp      x16, x11, [sp, #0x10]
+0x101705b98: stp      x8, x9, [sp, #0x28]
+0x101705b9c: str      x10, [sp, #0x38]
+0x101705ba0: bl       #0x1018daea4  -> _objc_retain
+0x101705ba4: mov      x22, x0
+0x101705ba8: str      x0, [sp, #0x20]
+0x101705bac: mov      x3, sp
+0x101705bb0: mov      x0, x23
+0x101705bb4: mov      x2, x19
+0x101705bb8: bl       #0x1018db700  -> objc_msgSend$dataTaskWithRequest:completionHandler:
+0x101705bbc: mov      x29, x29
+0x101705bc0: bl       #0x1018daed4  -> _objc_retainAutoreleasedReturnValue
+0x101705bc4: mov      x23, x0
+0x101705bc8: bl       #0x1018dbae0  -> objc_msgSend$resume
+0x101705bcc: mov      x0, x22
+0x101705bd0: mov      x1, #-1
+0x101705bd4: bl       #0x1018da834  -> _dispatch_semaphore_wait
+0x101705bd8: cbz      x21, #0x101705bec
+0x101705bdc: ldr      x8, [sp, #0x78]
+0x101705be0: ldr      x0, [x8, #0x28]
+0x101705be4: bl       #0x1018daeb4  -> _objc_retainAutorelease
+0x101705be8: str      x0, [x21]
+0x101705bec: cbz      x20, #0x101705c00
+0x101705bf0: ldr      x8, [sp, #0x48]
+0x101705bf4: ldr      x0, [x8, #0x28]
+0x101705bf8: bl       #0x1018daeb4  -> _objc_retainAutorelease
+0x101705bfc: str      x0, [x20]
+0x101705c00: ldur     x8, [x29, #-0x58]
+0x101705c04: ldr      x0, [x8, #0x28]
+0x101705c08: bl       #0x1018daea4  -> _objc_retain
+0x101705c0c: mov      x20, x0
+0x101705c10: mov      x0, x23
+0x101705c14: bl       #0x1018dae94  -> _objc_release
+0x101705c18: ldr      x0, [sp, #0x20]
+0x101705c1c: bl       #0x1018dae94  -> _objc_release
+0x101705c20: add      x0, sp, #0x40
+0x101705c24: mov      w1, #8
+0x101705c28: bl       #0x1018da334  -> __Block_object_dispose
+0x101705c2c: ldr      x0, [sp, #0x68]
+0x101705c30: bl       #0x1018dae94  -> _objc_release
+0x101705c34: add      x0, sp, #0x70
+0x101705c38: mov      w1, #8
+0x101705c3c: bl       #0x1018da334  -> __Block_object_dispose
+0x101705c40: ldr      x0, [sp, #0x98]
+0x101705c44: bl       #0x1018dae94  -> _objc_release
+0x101705c48: sub      x0, x29, #0x60
+0x101705c4c: mov      w1, #8
+0x101705c50: bl       #0x1018da334  -> __Block_object_dispose
+0x101705c54: ldur     x0, [x29, #-0x38]
+0x101705c58: bl       #0x1018dae94  -> _objc_release
+0x101705c5c: mov      x0, x22
+0x101705c60: bl       #0x1018dae94  -> _objc_release
+0x101705c64: mov      x0, x19
+0x101705c68: bl       #0x1018dae94  -> _objc_release
+0x101705c6c: mov      x0, x20
+0x101705c70: ldp      x29, x30, [sp, #0x100]
+0x101705c74: ldp      x20, x19, [sp, #0xf0]
+0x101705c78: ldp      x22, x21, [sp, #0xe0]
+0x101705c7c: ldp      x24, x23, [sp, #0xd0]
+0x101705c80: add      sp, sp, #0x110
+0x101705c84: autibsp  
+0x101705c88: eor      x16, x30, x30, lsl #1
+0x101705c8c: tbz      x16, #0x3e, #0x101705c94
+0x101705c90: brk      #0xc471
+0x101705c94: b        #0x1018dad84
+0x101705c98: mov      x19, x0
+0x101705c9c: add      x0, sp, #0x40
+0x101705ca0: mov      w1, #8
+0x101705ca4: bl       #0x1018da334  -> __Block_object_dispose
+0x101705ca8: add      x0, sp, #0x70
+0x101705cac: mov      w1, #8
+0x101705cb0: bl       #0x1018da334  -> __Block_object_dispose
+0x101705cb4: sub      x0, x29, #0x60
+0x101705cb8: mov      w1, #8
+0x101705cbc: bl       #0x1018da334  -> __Block_object_dispose
+0x101705cc0: mov      x0, x19
+0x101705cc4: bl       #0x1018da354  -> __Unwind_Resume

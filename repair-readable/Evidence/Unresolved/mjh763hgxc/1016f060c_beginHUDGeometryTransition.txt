@@ -1,0 +1,146 @@
+UNVERIFIED MECHANICAL TRANSCRIPT: not buildable source or an equivalent implementation.
+Original archive member: AXPro-src-full/AXPro/Classes/mjh763hgxc.m
+Original IMP: 0x1016f060c
+
+- (unsigned long long)beginHUDGeometryTransition
+{
+    uint8_t frame[0x5f0];
+    uint64_t r_650;
+    uint64_t r_668;
+    uint64_t r_678;
+    uint64_t r_694;
+    uint64_t r_6ac;
+    uint64_t t_680;
+    uint64_t t_b08;
+    uint64_t t_b10;
+    uint64_t t_b60;
+    uint64_t t_b9c;
+    uint64_t v12_8e4;
+    uint64_t v12_910;
+    uint64_t v13_8d4;
+    uint64_t v14_8e0;
+    uint64_t v14_8f4;
+    uint64_t v8_87c;
+    uint64_t v8_b74;
+    uint64_t v8_bb4;
+    uint64_t v8_c24;
+    uint64_t v8_cb4;
+    uint64_t v8_d20;
+L_1016f060c:;
+    *(uint64_t *)(frame + 0xc1ffff90) = 0x102079d80;  /* 0x1016f0644 */
+    id r_650 = [self hudGeometryTransitionGeneration:beginHUDGeometryTransition];  /* 0x1016f0650 */
+    id r_668 = [self setHudGeometryTransitionGeneration:r_650 + 0x1];  /* 0x1016f0668 */
+    id r_678 = [self hudActiveGeometryTransitionIDs:r_650 + 0x1];  /* 0x1016f0678 */
+    uint64_t t_680 = (uint64_t)_objc_retainAutoreleasedReturnValue(r_678);  /* 0x1016f0680 */
+    id r_694 = [t_680 addIndex:r_650 + 0x1];  /* 0x1016f0694 */
+    _objc_release(t_680);  /* 0x1016f069c */
+    id r_6ac = [self hudReconcileInteractionGeometry:r_650 + 0x1];  /* 0x1016f06ac */
+    _objc_initWeak(frame + 0xc1ffff80, self, r_650 + 0x1);  /* 0x1016f06b8 */
+    *(uint64_t *)(frame + 0xc1ffff48) = 0x102079d90;  /* 0x1016f06c4 */
+    *(uint64_t *)(frame + 0xc1ffff38) = 0x102079da0;  /* 0x1016f06d0 */
+    *(uint64_t *)(frame + 0xc1ffff28) = 0x102079db0;  /* 0x1016f06dc */
+    *(uint64_t *)(frame + 0xc1ffff18) = 0x102079dc0;  /* 0x1016f06e8 */
+    *(uint64_t *)(frame + 0xc1ffff08) = 0x102079dd0;  /* 0x1016f06f4 */
+    *(uint64_t *)(frame + 0xc1fffef8) = 0x102079de0;  /* 0x1016f0700 */
+    *(uint64_t *)(frame + 0xc1fffee8) = 0x102078d30;  /* 0x1016f070c */
+    *(uint64_t *)(frame + 0xc1fffee4) = 0x74;  /* 0x1016f0714 */
+    *(uint64_t *)(frame + 0xc1fffed8) = 0x102078d30;  /* 0x1016f0718 */
+    *(uint64_t *)(frame + 0xc1fffed4) = 0x74;  /* 0x1016f071c */
+    *(uint64_t *)(frame + 0xc1fffec8) = 0x102078d30;  /* 0x1016f0720 */
+    *(uint64_t *)(frame + 0xc1fffec4) = 0x74;  /* 0x1016f0724 */
+    *(uint64_t *)(frame + 0xc1fffeb8) = 0x102079df0;  /* 0x1016f0730 */
+    *(uint64_t *)(frame + 0xc1fffea8) = 0x102079e00;  /* 0x1016f073c */
+    *(uint64_t *)(frame + 0xc1fffe98) = 0x102079e10;  /* 0x1016f0748 */
+    *(uint64_t *)(frame + 0xc1fffe88) = 0x102079e20;  /* 0x1016f0754 */
+    *(uint64_t *)(frame + 0xc1fffe78) = 0x102078d30;  /* 0x1016f0758 */
+    *(uint64_t *)(frame + 0xc1fffe74) = 0x64;  /* 0x1016f0760 */
+    *(uint64_t *)(frame + 0xc1fffe68) = 0x102078d30;  /* 0x1016f0764 */
+    *(uint64_t *)(frame + 0xc1fffe64) = 0x69;  /* 0x1016f076c */
+    *(uint64_t *)(frame + 0xc1fffe58) = 0x102078d30;  /* 0x1016f0770 */
+    *(uint64_t *)(frame + 0xc1fffe54) = 0x6c;  /* 0x1016f0778 */
+    *(uint64_t *)(frame + 0xc1fffe48) = 0x102078d30;  /* 0x1016f077c */
+    *(uint64_t *)(frame + 0xc1fffe44) = 0x72;  /* 0x1016f0784 */
+    *(uint64_t *)(frame + 0xc1fffe38) = 0x102078d30;  /* 0x1016f0788 */
+    *(uint64_t *)(frame + 0xc1fffe34) = 0x75;  /* 0x1016f0790 */
+    _CFAbsoluteTimeGetCurrent(0, self, r_650 + 0x1);  /* 0x1016f0794 */
+    /* 0x1016f0798: fmov d8, d0 */
+    *(uint64_t *)(frame + 0xc1fffe28) = *(uint64_t *)(*(uint64_t *)(0x101930000 + 0xf60));  /* 0x1016f07a8 */
+    *(uint64_t *)(frame + 0xc1ffff8c) = ((0x826a9b73 / 0x567c30b0) - 0xf500692 * 0x1a6bcac6 != 0x55dc38a9 ? 1 : 0);  /* 0x1016f0808 */
+    if (((0x826a9b73 / 0x567c30b0) - 0xf500692 * 0x1a6bcac6 != 0x55dc38a9 ) goto L_1016f0c70;  /* 0x1016f0824 */
+    goto L_1016f0c30;  /* 0x1016f0824 */
+    goto L_1016f083c;  /* 0x1016f082c */
+L_1016f0830:;
+    _objc_destroyWeak(t_680 + 0x20, self, r_650 + 0x1);  /* 0x1016f0838 */
+L_1016f083c:;
+    uint64_t v8_87c = (0x86030420 & ~ 0x3b537b60) - (0x3b537b60 & ~ 0x86030420) & ~ 0xdfb1ea62 - (0xdfb1ea62 & ~ (0x86030420 & ~ 0x3b537b60) - (0x3b537b60 & ~ 0x86030420));  /* 0x1016f087c */
+    /* 0x1016f0888: umull x8, w8, w9 */
+    *(uint64_t *)(frame + 0xc1fffe94) = ((v8_87c >> 0x3a) == 0x946e7bb2 ? 1 : 0);  /* 0x1016f08a0 */
+    if (((v8_87c >> 0x3a) == 0x946e7bb2 ) goto L_1016f0aa8;  /* 0x1016f08b0 */
+    goto L_1016f0ab0;  /* 0x1016f08b0 */
+    uint64_t v13_8d4 = (0xdfb1ea62 & ~ (0x86030420 & ~ 0x3b537b60) - (0x3b537b60 & ~ 0x86030420)) ^ (w11 & ~ 0x14dd530b4) | ~ (w11 | ~ 0x14dd530b4);  /* 0x1016f08d4 */
+    uint64_t v14_8e0 = (dispatch_table_102079e10[((v8_87c >> 0x3a) == 0x946e7bb2 ? 1 : 0)]) & ~ (w11 & ~ 0x14dd530b4) | ~ (w11 | ~ 0x14dd530b4) & ~ v13_8d4;  /* 0x1016f08e0 */
+    uint64_t v12_8e4 = (w11 & ~ 0x14dd530b4) | ~ (w11 | ~ 0x14dd530b4) & ~ v13_8d4 & ~ (dispatch_table_102079e10[((v8_87c >> 0x3a) == 0x946e7bb2 ? 1 : 0)]);  /* 0x1016f08e4 */
+    uint64_t v14_8f4 = (dispatch_table_102079e10[((v8_87c >> 0x3a) == 0x946e7bb2 ? 1 : 0)]) & ~ 0x102079e10 | (0x102079e10 & ~ (dispatch_table_102079e10[((v8_87c >> 0x3a) == 0x946e7bb2 ? 1 : 0)]));  /* 0x1016f08f4 */
+    uint64_t v12_910 = ((v14_8e0 | v12_8e4) ^ v14_8f4 | ~ (w11 & ~ 0x14dd530b4) | ~ (w11 | ~ 0x14dd530b4) & ~ v13_8d4 | ~ 0x102079e10 < 0x2c5977bb ? 1 : 0);  /* 0x1016f0910 */
+    *(uint64_t *)(frame + 0xc1ffff14) = v12_910;  /* 0x1016f0914 */
+    goto *(dispatch_102079dc0[v12_910]);  /* table 102079dc0, 64 entries; first: 0x1016f0928, 0x1016f08b4, 0x1016f09ac, 0x1016f09ac, 0x1016f09ac, 0x1016f09e8 ... */  /* 0x1016f0924 */
+    _CFRunLoopAddTimer(0, 0x1b1c61d6, *(uint64_t *)(*(uint64_t *)(0x101930000 + 0xf88)));  /* 0x1016f0938 */
+    /* 0x1016f0970: umull x9, w9, w10 */
+    *(uint64_t *)(frame + 0xc1ffff04) = 0x1;  /* 0x1016f0988 */
+    /* 0x1016f09c4: umull x14, w14, w12 */
+    *(uint64_t *)(frame + 0xc1fffef4) = ((0xa0465e52 | ~ 0x7139951 + 0x7139951) madd 0xf938844b >> 0x3b != 0xeb6917cf ? 1 : 0);  /* 0x1016f09d4 */
+    if (((0xa0465e52 | ~ 0x7139951 + 0x7139951) madd 0xf938844b >> 0x3b != 0xeb6917cf ) goto L_1016f09e8;  /* 0x1016f09e4 */
+    goto L_1016f09ac;  /* 0x1016f09e4 */
+    _CFRelease(0x1b1c61d6, 0x1b1c61d6, *(uint64_t *)(*(uint64_t *)(0x101930000 + 0xf88)));  /* 0x1016f09ec */
+    goto L_1016f0bc0;  /* 0x1016f09f0 */
+L_1016f09f4:;
+    return 0;  /* 0x1016f0a18 */
+    _CFRunLoopGetMain(0, 0x1b1c61d6, *(uint64_t *)(*(uint64_t *)(0x101930000 + 0xf88)));  /* 0x1016f0a1c */
+    *(uint64_t *)(frame + 0xc1ffff24) = 0x1;  /* 0x1016f0a90 */
+    goto L_1016f08b4;  /* dispatch[1] */  /* 0x1016f0aa0 */
+    goto L_1016f0830;  /* 0x1016f0aa4 */
+L_1016f0aa8:;
+    _objc_destroyWeak(frame + 0xc1ffff80, 0x1b1c61d6, *(uint64_t *)(*(uint64_t *)(0x101930000 + 0xf88)));  /* 0x1016f0aac */
+    _objc_destroyWeak(frame + 0xc1ffff80, 0x1b1c61d6, *(uint64_t *)(*(uint64_t *)(0x101930000 + 0xf88)));  /* 0x1016f0aec */
+    *(uint64_t *)(frame + 0xc2000074) = ((0xf7fae6fe & ~ 0xece68728) + 0x380139ba < 0x9b9d38c8 ? 1 : 0);  /* 0x1016f0af0 */
+    goto *(*(uint64_t *)((*(uint64_t *)(frame + 0xc2000078)) + ((0xf7fae6fe & ~ 0xece68728) + 0x380139ba < 0x9b9d38c8 ? 1 : 0)));  /* unresolved indirect jump */  /* 0x1016f0b00 */
+    uint64_t t_b08 = (uint64_t)__Unwind_Resume(0, 0x1b1c61d6, *(uint64_t *)(*(uint64_t *)(0x101930000 + 0xf88)));  /* 0x1016f0b08 */
+    uint64_t t_b10 = (uint64_t)_objc_destroyWeak(((0xf7fae6fe & ~ 0xece68728) + 0x380139ba < 0x9b9d38c8 ? 1 : 0) + 0x20, 0x1b1c61d6, *(uint64_t *)(*(uint64_t *)(0x101930000 + 0xf88)));  /* 0x1016f0b10 */
+    _objc_destroyWeak(frame + 0xc1ffff80, 0x1b1c61d6, *(uint64_t *)(*(uint64_t *)(0x101930000 + 0xf88)));  /* 0x1016f0b18 */
+    /* 0x1016f0b2c: eon w8, w8, w9 */
+    /* 0x1016f0b44: umull x8, w8, w9 */
+    uint64_t t_b60 = (uint64_t)_objc_destroyWeak(((0xf7fae6fe & ~ 0xece68728) + 0x380139ba < 0x9b9d38c8 ? 1 : 0) + 0x20, 0x1b1c61d6, *(uint64_t *)(*(uint64_t *)(0x101930000 + 0xf88)));  /* 0x1016f0b60 */
+    _objc_destroyWeak(frame + 0xc1ffff80, 0x1b1c61d6, *(uint64_t *)(*(uint64_t *)(0x101930000 + 0xf88)));  /* 0x1016f0b68 */
+    *(uint64_t *)(frame + 0xc2000094) = ((0xba4bd67f | ~ 0x1b1c61d6) | ~ 0xb0f5e71b >> 0x39 > 0x7a76506 ? 1 : 0);  /* 0x1016f0b6c */
+    uint64_t v8_b74 = *(uint64_t *)((*(uint64_t *)(frame + 0xc2000098)) + ((0xba4bd67f | ~ 0x1b1c61d6) | ~ 0xb0f5e71b >> 0x39 > 0x7a76506 ? 1 : 0));  /* 0x1016f0b74 */
+    goto *(v8_b74);  /* unresolved indirect jump */  /* 0x1016f0b7c */
+    /* 0x1016f0b80: fmov d0, #1.00000000 */
+    /* 0x1016f0b84: fadd d0, d8, d0 */
+    /* 0x1016f0b88: movi d1, #0000000000000000 */
+    uint64_t t_b9c = (uint64_t)_CFRunLoopTimerCreateWithHandler(*(uint64_t *)(frame + 0xc2000018), 0x0, 0x0);  /* 0x1016f0b9c */
+    *(uint64_t *)(frame + 0xc1ffff34) = (t_b9c == 0x0 ? 1 : 0);  /* 0x1016f0bac */
+    uint64_t v8_bb4 = *(uint64_t *)((*(uint64_t *)(((0xba4bd67f | ~ 0x1b1c61d6) | ~ 0xb0f5e71b >> 0x39 > 0x7a76506 ? 1 : 0) + 0x80)) + (t_b9c == 0x0 ? 1 : 0));  /* 0x1016f0bb4 */
+    goto *(v8_bb4);  /* unresolved indirect jump */  /* 0x1016f0bbc */
+L_1016f0bc0:;
+    *(uint64_t *)(frame + 0xc20000a4) = ((0x7cb87cbf / 0xe70c0c4e) - 0x58142420 * 0xb384f731 | ~ 0x1cf36176 > 0x3714f699 ? 1 : 0);  /* 0x1016f0c1c */
+    uint64_t v8_c24 = *(uint64_t *)((*(uint64_t *)(((0xba4bd67f | ~ 0x1b1c61d6) | ~ 0xb0f5e71b >> 0x39 > 0x7a76506 ? 1 : 0))) + ((0x7cb87cbf / 0xe70c0c4e) - 0x58142420 * 0xb384f731 | ~ 0x1cf36176 > 0x3714f699 ? 1 : 0));  /* 0x1016f0c24 */
+    goto *(v8_c24);  /* unresolved indirect jump */  /* 0x1016f0c2c */
+    /* 0x1016f0c40: pacda x10, x9 */
+    *(uint64_t *)(((0xba4bd67f | ~ 0x1b1c61d6) | ~ 0xb0f5e71b >> 0x39 > 0x7a76506 ? 1 : 0) + 0x98) = 0x101930000;  /* 0x1016f0c44 */
+    *(uint64_t *)(((0xba4bd67f | ~ 0x1b1c61d6) | ~ 0xb0f5e71b >> 0x39 > 0x7a76506 ? 1 : 0) + 0xa0) = 0xc2000000;  /* 0x1016f0c4c */
+    *(uint64_t *)(((0xba4bd67f | ~ 0x1b1c61d6) | ~ 0xb0f5e71b >> 0x39 > 0x7a76506 ? 1 : 0) + 0xa8) = 0x8e8dc5ff;  /* 0x1016f0c5c */
+    *(uint64_t *)(((0xba4bd67f | ~ 0x1b1c61d6) | ~ 0xb0f5e71b >> 0x39 > 0x7a76506 ? 1 : 0) + 0xb0) = 0x101935278;  /* 0x1016f0c5c */
+    _objc_copyWeak((frame + 0xc1ffff50) + 0xc2000000, frame + 0x0, 0x0);  /* 0x1016f0c68 */
+    uint64_t v8_cb4 = (0x14115000 | ~ (0xb4995ef9 | ~ 0x5f53d102)) - 0x56430968 - 0xa2bf0000 + 0x56430968 - 0x6c39305e - 0x924a0000 + 0x6c39305e;  /* 0x1016f0cb4 */
+    /* 0x1016f0cc0: umull x8, w8, w9 */
+    /* 0x1016f0ce8: pacda x9, x8 */
+    *(uint64_t *)(((0xba4bd67f | ~ 0x1b1c61d6) | ~ 0xb0f5e71b >> 0x39 > 0x7a76506 ? 1 : 0) + 0x98) = 0x101930000;  /* 0x1016f0cec */
+    *(uint64_t *)(((0xba4bd67f | ~ 0x1b1c61d6) | ~ 0xb0f5e71b >> 0x39 > 0x7a76506 ? 1 : 0) + 0xa0) = 0xc2000000;  /* 0x1016f0cf4 */
+    *(uint64_t *)(((0xba4bd67f | ~ 0x1b1c61d6) | ~ 0xb0f5e71b >> 0x39 > 0x7a76506 ? 1 : 0) + 0xa8) = 0x8e8dc5ff;  /* 0x1016f0d04 */
+    *(uint64_t *)(((0xba4bd67f | ~ 0x1b1c61d6) | ~ 0xb0f5e71b >> 0x39 > 0x7a76506 ? 1 : 0) + 0xb0) = 0x101935278;  /* 0x1016f0d04 */
+    _objc_copyWeak((frame + 0x0) + 0xc2000000, frame + 0x0, 0x0);  /* 0x1016f0d10 */
+    *(uint64_t *)(frame + 0xc1ffff44) = ((v8_cb4 >> 0xc2000000) == 0x1550000 ? 1 : 0);  /* 0x1016f0d18 */
+    uint64_t v8_d20 = *(uint64_t *)((*(uint64_t *)(((0xba4bd67f | ~ 0x1b1c61d6) | ~ 0xb0f5e71b >> 0x39 > 0x7a76506 ? 1 : 0) + 0x90)) + ((v8_cb4 >> 0xc2000000) == 0x1550000 ? 1 : 0));  /* 0x1016f0d20 */
+    goto *(v8_d20);  /* unresolved indirect jump */  /* 0x1016f0d28 */
+}
+

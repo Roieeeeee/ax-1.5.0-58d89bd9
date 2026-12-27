@@ -1,0 +1,26 @@
+0x1013c9804: pacibsp  
+0x1013c9808: sub      sp, sp, #0x30
+0x1013c980c: stp      x20, x19, [sp, #0x10]
+0x1013c9810: stp      x29, x30, [sp, #0x20]
+0x1013c9814: add      x29, sp, #0x20
+0x1013c9818: mov      x19, x0
+0x1013c981c: strb     wzr, [sp, #0xf]
+0x1013c9820: adrp     x8, #0x10193d000
+0x1013c9824: ldr      x1, [x8, #0xa48]   ; global 0x10193da48
+0x1013c9828: bl       #0x1018dae44  -> _objc_msgSend
+0x1013c982c: mov      x29, x29
+0x1013c9830: bl       #0x1018daed4  -> _objc_retainAutoreleasedReturnValue
+0x1013c9834: mov      x20, x0
+0x1013c9838: ldr      x2, [x19, #0x10]
+0x1013c983c: adrp     x8, #0x10193c000
+0x1013c9840: ldr      x1, [x8, #0xe60]   ; global 0x10193ce60
+0x1013c9844: add      x3, sp, #0xf
+0x1013c9848: mov      w4, #1
+0x1013c984c: bl       #0x1018dae44  -> _objc_msgSend
+0x1013c9850: mov      x0, x20
+0x1013c9854: bl       #0x1018dae94  -> _objc_release
+0x1013c9858: ldrb     w0, [sp, #0xf]
+0x1013c985c: ldp      x29, x30, [sp, #0x20]
+0x1013c9860: ldp      x20, x19, [sp, #0x10]
+0x1013c9864: add      sp, sp, #0x30
+0x1013c9868: retab    

@@ -1,0 +1,69 @@
+FUNCTION 0x1013e9450..0x1013e9560 ; SHA256 60160c70cd62e52ebcbd04f5c17c0eec2b75405a58c21ce120a1c88e4a85f4af
+0x1013e9450: pacibsp 
+0x1013e9454: sub sp, sp, #0x70
+0x1013e9458: stp x20, x19, [sp, #0x50]
+0x1013e945c: stp x29, x30, [sp, #0x60]
+0x1013e9460: add x29, sp, #0x60
+0x1013e9464: adrp x8, #0x101fa8000
+0x1013e9468: add x8, x8, #0xbf0 ;  ; global 0x101fa8bf0
+0x1013e946c: stur x8, [x29, #-0x18]
+0x1013e9470: mov w0, #9
+0x1013e9474: mov w1, #0
+0x1013e9478: bl #0x1018db114 ; _pthread_set_qos_class_self_np
+0x1013e947c: mov w0, #0x1e
+0x1013e9480: mov w1, #2
+0x1013e9484: mov w2, #0x3a
+0x1013e9488: bl #0x1018db1f4 ; _socket
+0x1013e948c: mov x19, x0
+0x1013e9490: mov w0, #0x19
+0x1013e9494: mov w1, #0
+0x1013e9498: bl #0x1018db114 ; _pthread_set_qos_class_self_np
+0x1013e949c: cmn w19, #1
+0x1013e94a0: cset w8, eq
+0x1013e94a4: ldur x9, [x29, #-0x18]
+0x1013e94a8: ldr x9, [x9, w8, uxtw #3]
+0x1013e94ac: stur w8, [x29, #-0x1c]
+0x1013e94b0: adrp x8, #0x101fa7000
+0x1013e94b4: add x8, x8, #0x480 ;  ; global 0x101fa7480
+0x1013e94b8: stur x8, [x29, #-0x28]
+0x1013e94bc: mov w8, #0x142
+0x1013e94c0: stur w8, [x29, #-0x2c]
+0x1013e94c4: mov x17, #0x7f31
+0x1013e94c8: braa x9, x17
+0x1013e94cc: stur wzr, [x29, #-0x20]
+0x1013e94d0: sub x1, x29, #0x20
+0x1013e94d4: mov x0, x19
+0x1013e94d8: bl #0x1018da974 ; _fileport_makeport
+0x1013e94dc: mov x0, x19
+0x1013e94e0: bl #0x1018da6e4 ; _close
+0x1013e94e4: adrp x19, #0x102094000
+0x1013e94e8: add x19, x19, #0x358 ;  ; global 0x102094358
+0x1013e94ec: mov w20, #0x400
+0x1013e94f0: mov x0, x19
+0x1013e94f4: mov w1, #0x400
+0x1013e94f8: bl #0x1018da684 ; _bzero
+0x1013e94fc: bl #0x1018daa94 ; _getpid
+0x1013e9500: ldur w8, [x29, #-0x20]
+0x1013e9504: stp x19, x20, [sp, #0x20]
+0x1013e9508: mov w9, #3
+0x1013e950c: stp x9, x8, [sp, #0x10]
+0x1013e9510: mov w8, #6
+0x1013e9514: stp x8, x0, [sp]
+0x1013e9518: mov w0, #0x150
+0x1013e951c: bl #0x1018db2e4 ; _syscall
+0x1013e9520: ldr x8, [x19, #0x110]
+0x1013e9524: ldur w0, [x29, #-0x20]
+0x1013e9528: adrp x9, #0x102084000
+0x1013e952c: ldr x9, [x9, #0x320] ;  ; global 0x102084320
+0x1013e9530: adrp x10, #0x102094000
+0x1013e9534: add x10, x10, #0x758 ;  ; global 0x102094758
+0x1013e9538: str w0, [x10, x9, lsl #2]
+0x1013e953c: adrp x10, #0x1020b4000
+0x1013e9540: add x10, x10, #0x758 ;  ; global 0x1020b4758
+0x1013e9544: str x8, [x10, x9, lsl #3]
+0x1013e9548: b #0x1013e9550
+0x1013e954c: mov w0, #-1
+0x1013e9550: ldp x29, x30, [sp, #0x60]
+0x1013e9554: ldp x20, x19, [sp, #0x50]
+0x1013e9558: add sp, sp, #0x70
+0x1013e955c: retab 

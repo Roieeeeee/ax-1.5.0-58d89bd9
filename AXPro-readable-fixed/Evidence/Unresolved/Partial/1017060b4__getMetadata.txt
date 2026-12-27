@@ -1,0 +1,124 @@
+UNVERIFIED MECHANICAL TRANSCRIPT: not buildable source or an equivalent implementation.
+Original archive member: AXPro-src-full/AXPro/Classes/Partial.m
+Original IMP: 0x1017060b4
+
+- (id)_getMetadata
+{
+    uint8_t frame[0x120];
+    uint64_t t_60f4;
+    uint64_t t_60fc;
+    uint64_t t_6124;
+    uint64_t t_612c;
+    uint64_t t_6134;
+    uint64_t t_6140;
+    uint64_t t_6174;
+    uint64_t t_617c;
+    uint64_t t_61b4;
+    uint64_t t_61cc;
+    uint64_t t_61d4;
+    uint64_t t_61e4;
+    uint64_t t_61f0;
+    uint64_t t_622c;
+    uint64_t t_6234;
+    uint64_t t_627c;
+    uint64_t t_6284;
+    uint64_t t_62a4;
+    uint64_t t_62ac;
+    uint64_t t_62c8;
+    uint64_t t_62d0;
+    uint64_t t_6370;
+    uint64_t t_6378;
+    uint64_t t_63c0;
+    uint64_t t_63c8;
+    uint64_t t_63e8;
+    uint64_t t_63f0;
+    uint64_t t_640c;
+    uint64_t t_6414;
+L_1017060b4:;
+    *(uint64_t *)(frame + 0x70) = *(uint64_t *)(*(uint64_t *)(0x101930000 + 0xeb8));  /* 0x1017060e4 */
+    uint64_t t_60f4 = (uint64_t)objc_msgSend$requestWithURL:(0x4008000000000228, a1, self->_url);  /* 0x1017060f4 */
+    uint64_t t_60fc = (uint64_t)_objc_retainAutoreleasedReturnValue(t_60f4);  /* 0x1017060fc */
+    objc_msgSend$setHTTPMethod:(t_60fc, a1, 0x101936c28);  /* 0x10170610c */
+    *(uint64_t *)(frame + 0x0) = 0;  /* 0x101706110 */
+    *(uint64_t *)(frame + 0x8) = 0;  /* 0x101706110 */
+    uint64_t t_6124 = (uint64_t)objc_msgSend$_makeSynchronousRequest:returningResponse:error:(self, a1, t_60fc);  /* 0x101706124 */
+    uint64_t t_612c = (uint64_t)_objc_unsafeClaimAutoreleasedReturnValue(t_6124, a1, t_60fc);  /* 0x10170612c */
+    uint64_t t_6134 = (uint64_t)_objc_retain(*(uint64_t *)(frame + 0x8));  /* 0x101706134 */
+    uint64_t t_6140 = (uint64_t)_objc_retain(*(uint64_t *)(frame + 0x0));  /* 0x101706140 */
+    if (t_6140 == 0) goto L_1017061b0;  /* 0x101706148 */
+L_10170614c:;
+    *(uint64_t *)(frame + 0x50) = *(uint64_t *)(*(uint64_t *)(0x101930000 + 0xd78));  /* 0x101706160 */
+    uint64_t t_6174 = (uint64_t)objc_msgSend$stringWithFormat:(0x4008000000000214, a1, 0x101936c48);  /* 0x101706174 */
+    uint64_t t_617c = (uint64_t)_objc_retainAutoreleasedReturnValue(t_6174);  /* 0x10170617c */
+    *(uint64_t *)(frame + 0x58) = *(uint64_t *)(*(uint64_t *)(0x101930000 + 0xda8));  /* 0x101706190 */
+    *(uint64_t *)(frame + 0x60) = t_617c;  /* 0x101706194 */
+    *(uint64_t *)(frame + 0x68) = t_6140;  /* 0x101706194 */
+    goto L_1017062a4;  /* 0x1017061ac */
+L_1017061b0:;
+    uint64_t t_61b4 = (uint64_t)objc_msgSend$statusCode(t_6134, a1, frame + 0x60);  /* 0x1017061b4 */
+    if (t_61b4 != 0xc8) goto L_101706254;  /* 0x1017061bc */
+L_1017061c0:;
+    uint64_t t_61cc = (uint64_t)objc_msgSend$valueForHTTPHeaderField:(t_6134, a1, 0x101936c88);  /* 0x1017061cc */
+    uint64_t t_61d4 = (uint64_t)_objc_retainAutoreleasedReturnValue(t_61cc);  /* 0x1017061d4 */
+    uint64_t t_61e4 = (uint64_t)objc_msgSend$isEqualToString:(t_61d4, a1, 0x101936ca8);  /* 0x1017061e4 */
+    if (((t_61e4 >> 0) & 1) == 0) goto L_101706348;  /* 0x1017061e8 */
+L_1017061ec:;
+    uint64_t t_61f0 = (uint64_t)objc_msgSend$expectedContentLength(t_6134, a1, 0x101936ca8);  /* 0x1017061f0 */
+    self->_size = t_61f0;  /* 0x1017061f4 */
+    if (t_61f0 == 0) goto L_101706398;  /* 0x1017061f8 */
+L_1017061fc:;
+    if (t_61f0 != 0x1) goto L_101706428;  /* 0x101706200 */
+L_101706204:;
+    *(uint64_t *)(frame + 0x20) = *(uint64_t *)(*(uint64_t *)(0x101930000 + 0xd78));  /* 0x101706218 */
+    uint64_t t_622c = (uint64_t)objc_msgSend$stringWithFormat:(0x4008000000000214, a1, 0x101936ce8);  /* 0x10170622c */
+    uint64_t t_6234 = (uint64_t)_objc_retainAutoreleasedReturnValue(t_622c);  /* 0x101706234 */
+    *(uint64_t *)(frame + 0x28) = t_6234;  /* 0x10170623c */
+    goto L_1017063e4;  /* 0x101706250 */
+L_101706254:;
+    *(uint64_t *)(frame + 0x40) = *(uint64_t *)(*(uint64_t *)(0x101930000 + 0xd78));  /* 0x101706268 */
+    uint64_t t_627c = (uint64_t)objc_msgSend$stringWithFormat:(0x4008000000000214, a1, 0x101936c68);  /* 0x10170627c */
+    uint64_t t_6284 = (uint64_t)_objc_retainAutoreleasedReturnValue(t_627c);  /* 0x101706284 */
+    *(uint64_t *)(frame + 0x48) = t_6284;  /* 0x10170628c */
+L_1017062a4:;
+    uint64_t t_62a4 = (uint64_t)objc_msgSend$dictionaryWithObjects:forKeys:count:(0x4008000000000212, a1, frame + 0x48);  /* 0x1017062a4 */
+    uint64_t t_62ac = (uint64_t)_objc_retainAutoreleasedReturnValue(t_62a4);  /* 0x1017062ac */
+    uint64_t t_62c8 = (uint64_t)objc_msgSend$errorWithDomain:code:userInfo:(x24, a1, 0x101936be8);  /* 0x1017062c8 */
+    uint64_t t_62d0 = (uint64_t)_objc_retainAutoreleasedReturnValue(t_62c8);  /* 0x1017062d0 */
+L_1017062d8:;
+    _objc_release(t_62ac);  /* 0x1017062dc */
+L_1017062e0:;
+    _objc_release(t_6284);  /* 0x1017062e4 */
+    _objc_release(t_6140);  /* 0x1017062ec */
+    _objc_release(t_6134);  /* 0x1017062f4 */
+    _objc_release(t_60fc);  /* 0x1017062fc */
+    if ((*(uint64_t *)(*(uint64_t *)(0x101930000 + 0xeb8))) != (*(uint64_t *)(*(uint64_t *)(0x101930000 + 0xeb8)))) goto L_101706430;  /* 0x101706314 */
+L_101706318:;
+    if (((x30 ^ x30 >> 62) & 1) == 0) goto L_101706344;  /* 0x10170633c */
+L_101706340:;
+    __builtin_trap();  /* brk ##0xc471 */  /* 0x101706340 */
+L_101706344:;
+    goto L_1018dad84;  /* 0x101706344 */
+L_101706348:;
+    *(uint64_t *)(frame + 0x100) = *(uint64_t *)(*(uint64_t *)(0x101930000 + 0xd78));  /* 0x10170635c */
+    uint64_t t_6370 = (uint64_t)objc_msgSend$stringWithFormat:(0x4008000000000214, a1, 0x101936cc8);  /* 0x101706370 */
+    uint64_t t_6378 = (uint64_t)_objc_retainAutoreleasedReturnValue(t_6370);  /* 0x101706378 */
+    *(uint64_t *)(frame + 0x108) = t_6378;  /* 0x101706380 */
+    goto L_1017063e4;  /* 0x101706394 */
+L_101706398:;
+    *(uint64_t *)(frame + 0xe0) = *(uint64_t *)(*(uint64_t *)(0x101930000 + 0xd78));  /* 0x1017063ac */
+    uint64_t t_63c0 = (uint64_t)objc_msgSend$stringWithFormat:(0x4008000000000214, a1, 0x101936d08);  /* 0x1017063c0 */
+    uint64_t t_63c8 = (uint64_t)_objc_retainAutoreleasedReturnValue(t_63c0);  /* 0x1017063c8 */
+    *(uint64_t *)(frame + 0xe8) = t_63c8;  /* 0x1017063d0 */
+L_1017063e4:;
+    uint64_t t_63e8 = (uint64_t)objc_msgSend$dictionaryWithObjects:forKeys:count:(0x4008000000000212, a1, frame + 0xe8);  /* 0x1017063e8 */
+    uint64_t t_63f0 = (uint64_t)_objc_retainAutoreleasedReturnValue(t_63e8);  /* 0x1017063f0 */
+    uint64_t t_640c = (uint64_t)objc_msgSend$errorWithDomain:code:userInfo:(t_62d0, a1, 0x101936be8);  /* 0x10170640c */
+    uint64_t t_6414 = (uint64_t)_objc_retainAutoreleasedReturnValue(t_640c);  /* 0x101706414 */
+    _objc_release(t_63f0);  /* 0x101706420 */
+    goto L_1017062d8;  /* 0x101706424 */
+L_101706428:;
+    goto L_1017062e0;  /* 0x10170642c */
+L_101706430:;
+    ___stack_chk_fail(0, a1, 0x101936be8);  /* 0x101706430 */
+}
+

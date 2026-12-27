@@ -1,0 +1,41 @@
+0x1013c92d0: pacibsp  
+0x1013c92d4: stp      x22, x21, [sp, #-0x30]!
+0x1013c92d8: stp      x20, x19, [sp, #0x10]
+0x1013c92dc: stp      x29, x30, [sp, #0x20]
+0x1013c92e0: add      x29, sp, #0x20
+0x1013c92e4: mov      x19, x2
+0x1013c92e8: mov      x20, x0
+0x1013c92ec: adrp     x8, #0x10193d000
+0x1013c92f0: ldr      x21, [x8, #0xa48]   ; global 0x10193da48
+0x1013c92f4: mov      x0, x2
+0x1013c92f8: bl       #0x1018daea4  -> _objc_retain
+0x1013c92fc: mov      x0, x20
+0x1013c9300: mov      x1, x21
+0x1013c9304: bl       #0x1018dae44  -> _objc_msgSend
+0x1013c9308: mov      x29, x29
+0x1013c930c: bl       #0x1018daed4  -> _objc_retainAutoreleasedReturnValue
+0x1013c9310: mov      x21, x0
+0x1013c9314: ldr      x20, [x20, #0x10]
+0x1013c9318: mov      x0, x19
+0x1013c931c: bl       #0x1018daeb4  -> _objc_retainAutorelease
+0x1013c9320: adrp     x8, #0x10193c000
+0x1013c9324: ldr      x1, [x8, #0x178]   ; global 0x10193c178
+0x1013c9328: bl       #0x1018dae44  -> _objc_msgSend
+0x1013c932c: mov      x22, x0
+0x1013c9330: mov      x0, x19
+0x1013c9334: bl       #0x1018dae94  -> _objc_release
+0x1013c9338: adrp     x8, #0x10193d000
+0x1013c933c: ldr      x1, [x8, #0xa50]   ; global 0x10193da50
+0x1013c9340: mov      x0, x21
+0x1013c9344: mov      x2, x20
+0x1013c9348: mov      x3, x22
+0x1013c934c: bl       #0x1018dae44  -> _objc_msgSend
+0x1013c9350: mov      x0, x21
+0x1013c9354: ldp      x29, x30, [sp, #0x20]
+0x1013c9358: ldp      x20, x19, [sp, #0x10]
+0x1013c935c: ldp      x22, x21, [sp], #0x30
+0x1013c9360: autibsp  
+0x1013c9364: eor      x16, x30, x30, lsl #1
+0x1013c9368: tbz      x16, #0x3e, #0x1013c9370
+0x1013c936c: brk      #0xc471
+0x1013c9370: b        #0x1018dae94

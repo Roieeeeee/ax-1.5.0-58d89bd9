@@ -1,0 +1,19 @@
+0x1013bcca8: sub      sp, sp, #0x20
+0x1013bccac: adrp     x8, #0x101fa4000
+0x1013bccb0: add      x8, x8, #0x6f0   ; global 0x101fa46f0
+0x1013bccb4: str      x8, [sp, #0x18]
+0x1013bccb8: ldrb     w9, [x0, #0x13]
+0x1013bccbc: ldr      x8, [x8, x9, lsl #3]
+0x1013bccc0: str      w9, [sp, #0x14]
+0x1013bccc4: adrp     x9, #0x101fa2000
+0x1013bccc8: add      x9, x9, #0xae0   ; global 0x101fa2ae0
+0x1013bcccc: str      x9, [sp, #8]
+0x1013bccd0: mov      w9, #1
+0x1013bccd4: str      w9, [sp, #4]
+0x1013bccd8: mov      x17, #0x4710
+0x1013bccdc: braa     x8, x17
+0x1013bcce0: ldr      x0, [x0, #0xe48]
+0x1013bcce4: b        #0x1013bccec
+0x1013bcce8: mov      x0, #0
+0x1013bccec: add      sp, sp, #0x20
+0x1013bccf0: ret      

@@ -1,0 +1,59 @@
+0x100d728bc: pacibsp  
+0x100d728c0: sub      sp, sp, #0x60
+0x100d728c4: stp      x22, x21, [sp, #0x30]
+0x100d728c8: stp      x20, x19, [sp, #0x40]
+0x100d728cc: stp      x29, x30, [sp, #0x50]
+0x100d728d0: add      x29, sp, #0x50
+0x100d728d4: mov      x19, x2
+0x100d728d8: mov      x20, x0
+0x100d728dc: adrp     x8, #0x101dba000
+0x100d728e0: add      x8, x8, #0x170   ; global 0x101dba170 'D)�'
+0x100d728e4: str      x8, [sp, #0x28]
+0x100d728e8: mov      x0, x2
+0x100d728ec: bl       #0x1018daea4  -> _objc_retain
+0x100d728f0: adrp     x8, #0x10193e000
+0x100d728f4: ldr      x8, [x8, #0x9c0]   ; global 0x10193e9c0
+0x100d728f8: stp      x20, x8, [sp, #0x10]
+0x100d728fc: adrp     x8, #0x10193c000
+0x100d72900: ldr      x1, [x8, #0xc28]   ; global 0x10193cc28
+0x100d72904: adrp     x8, #0x101db8000
+0x100d72908: add      x8, x8, #0xd60   ; global 0x101db8d60 '0��'
+0x100d7290c: str      x8, [sp, #8]
+0x100d72910: mov      w8, #0xeb
+0x100d72914: str      w8, [sp, #4]
+0x100d72918: mov      x20, #0
+0x100d7291c: add      x0, sp, #0x10
+0x100d72920: bl       #0x1018dae54  -> _objc_msgSendSuper2
+0x100d72924: mov      x20, x0
+0x100d72928: cmp      x0, #0
+0x100d7292c: cset     w8, eq
+0x100d72930: str      w8, [sp, #0x24]
+0x100d72934: ldr      x9, [sp, #0x28]
+0x100d72938: ldr      x8, [x9, w8, uxtw #3]
+0x100d7293c: mov      x17, #0xeea4
+0x100d72940: braa     x8, x17
+0x100d72944: add      x0, x0, #8
+0x100d72948: mov      x1, x19
+0x100d7294c: bl       #0x1018daf14  -> _objc_storeStrong
+0x100d72950: mov      w0, #8
+0x100d72954: bl       #0x1018da6d4  -> _clock_gettime_nsec_np
+0x100d72958: ucvtf    d0, x0
+0x100d7295c: adrp     x8, #0x1018eb000
+0x100d72960: ldr      d1, [x8, #0xe50]
+0x100d72964: fdiv     d0, d0, d1
+0x100d72968: str      d0, [x20, #0x10]
+0x100d7296c: mov      x0, x19
+0x100d72970: bl       #0x1018dae94  -> _objc_release
+0x100d72974: mov      x0, x20
+0x100d72978: ldp      x29, x30, [sp, #0x50]
+0x100d7297c: ldp      x20, x19, [sp, #0x40]
+0x100d72980: ldp      x22, x21, [sp, #0x30]
+0x100d72984: add      sp, sp, #0x60
+0x100d72988: retab    
+0x100d7298c: mov      x21, x0
+0x100d72990: mov      x0, x19
+0x100d72994: bl       #0x1018dae94  -> _objc_release
+0x100d72998: mov      x0, x20
+0x100d7299c: bl       #0x1018dae94  -> _objc_release
+0x100d729a0: mov      x0, x21
+0x100d729a4: bl       #0x1018da354  -> __Unwind_Resume

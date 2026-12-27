@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+	  App target entitlements.
+
+	  A plain developer certificate cannot grant the private ones below; they are
+	  here because the tool needs them once it is signed by a jailbreak-aware
+	  signer (ldid -S with platform-application) or installed through a platform
+	  hook. Comment out anything your signer rejects.
+	-->
+	<key>application-identifier</key>
+	<string>$(AppIdentifierPrefix)$(CFBundleIdentifier)</string>
+	<key>com.apple.developer.team-identifier</key>
+	<string>$(DEVELOPMENT_TEAM)</string>
+	<key>get-task-allow</key>
+	<true/>
+
+	<!-- private: reach another process (task_for_pid) -->
+	<key>com.apple.private.cs.debugger</key>
+	<true/>
+	<key>task_for_pid-allow</key>
+	<true/>
+
+	<!-- private: HID event injection -->
+	<key>com.apple.private.hid.client.event-dispatch</key>
+	<true/>
+	<key>com.apple.private.hid.client.event-filter</key>
+	<true/>
+
+	<!-- private: overlay above other apps (HUD) -->
+	<key>com.apple.private.allow-unsafe-background</key>
+	<true/>
+	<key>com.apple.springboard.opensensitiveurl</key>
+	<true/>
+
+	<!-- platform application: what a jailbreak signer grants -->
+	<key>platform-application</key>
+	<true/>
+</dict>
+</plist>

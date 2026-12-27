@@ -1,0 +1,110 @@
+UNVERIFIED MECHANICAL TRANSCRIPT: not buildable source or an equivalent implementation.
+Original archive member: AXPro-src-full/AXPro/Classes/NormalAppDelegate.m
+Original IMP: 0x10103ac14
+
+- (BOOL)application:(id)application didFinishLaunchingWithOptions:(id)didFinishLaunchingWithOptions
+{
+    uint8_t frame[0x170];
+    uint64_t r_adb0;
+    uint64_t r_adc8;
+    uint64_t r_add8;
+    uint64_t r_adf0;
+    uint64_t r_ae20;
+    uint64_t r_ae38;
+    uint64_t r_ae54;
+    uint64_t r_ae68;
+    uint64_t r_af00;
+    uint64_t r_af18;
+    uint64_t r_af28;
+    uint64_t r_af40;
+    uint64_t r_af70;
+    uint64_t r_af88;
+    uint64_t r_afa4;
+    uint64_t r_afb8;
+    uint64_t t_ad98;
+    uint64_t t_adb8;
+    uint64_t t_ae0c;
+    uint64_t t_ae28;
+    uint64_t t_ae5c;
+    uint64_t t_aee8;
+    uint64_t t_af08;
+    uint64_t t_af5c;
+    uint64_t t_af78;
+    uint64_t t_afac;
+    uint64_t v11_b054;
+    uint64_t v11_b0d4;
+    uint64_t v13_b0c8;
+L_10103ac14:;
+    *(uint64_t *)(frame + 0xa4) = 0x101e8f428;  /* 0x10103ac48 */
+    /* 0x10103ac80: umull x10, w10, w11 */
+    *(uint64_t *)(frame + 0xa0) = 0x1;  /* 0x10103ac98 */
+    *(uint64_t *)(frame + 0x94) = 0x101e8f438;  /* 0x10103aca8 */
+    *(uint64_t *)(frame + 0x84) = 0x101e8f448;  /* 0x10103acb4 */
+    *(uint64_t *)(frame + 0x74) = 0x101e8f458;  /* 0x10103acc0 */
+    *(uint64_t *)(frame + 0x64) = 0x101e8f468;  /* 0x10103accc */
+    *(uint64_t *)(frame + 0x54) = 0x101e8e930;  /* 0x10103acd8 */
+    *(uint64_t *)(frame + 0x50) = 0x4f;  /* 0x10103ace0 */
+    *(uint64_t *)(frame + 0x44) = 0x101e8f478;  /* 0x10103acf4 */
+    *(uint64_t *)(frame + 0x34) = 0x101e8f488;  /* 0x10103acf8 */
+    *(uint64_t *)(frame + 0x24) = 0x101e8e930;  /* 0x10103acfc */
+    *(uint64_t *)(frame + 0x20) = 0x4a;  /* 0x10103ad04 */
+    *(uint64_t *)(frame + 0x14) = 0x101e8e930;  /* 0x10103ad10 */
+    *(uint64_t *)(frame + 0x10) = 0x4d;  /* 0x10103ad18 */
+    *(uint64_t *)(frame + 0x4) = 0x101e8e930;  /* 0x10103ad1c */
+    *(uint64_t *)(frame + 0x0) = 0x50;  /* 0x10103ad24 */
+    goto L_10103affc;  /* dispatch[1] */  /* 0x10103ad2c */
+    *(uint64_t *)(frame + 0x70) = 0x0;  /* 0x10103ad70 */
+    goto L_10103ae74;  /* dispatch[0] */  /* 0x10103ad8c */
+    uint64_t t_ad98 = (uint64_t)_objc_alloc([Qm7Vx2Lp9R class], a1, application);  /* 0x10103ad98 */
+    id r_adb0 = [0x400800000000023a mainScreen:application];  /* 0x10103adb0 */
+    uint64_t t_adb8 = (uint64_t)_objc_retainAutoreleasedReturnValue(r_adb0);  /* 0x10103adb8 */
+    id r_adc8 = [t_adb8 bounds:application];  /* 0x10103adc8 */
+    id r_add8 = [t_ad98 initWithFrame:application];  /* 0x10103add8 */
+    id r_adf0 = [self setWindow:r_add8];  /* 0x10103adf0 */
+    _objc_release(r_add8);  /* 0x10103adf8 */
+    _objc_release(t_adb8);  /* 0x10103ae00 */
+    uint64_t t_ae0c = (uint64_t)_objc_alloc_init([BYG6trFgTr5X class], @selector(setWindow:), r_add8);  /* 0x10103ae0c */
+    id r_ae20 = objc_msgSend(self, t_adb8);  /* 0x10103ae20 */
+    uint64_t t_ae28 = (uint64_t)_objc_retainAutoreleasedReturnValue(r_ae20);  /* 0x10103ae28 */
+    id r_ae38 = [t_ae28 setRootViewController:t_ae0c];  /* 0x10103ae38 */
+    _objc_release(t_ae28);  /* 0x10103ae40 */
+    _objc_release(t_ae0c);  /* 0x10103ae48 */
+    id r_ae54 = objc_msgSend(self, t_adb8);  /* 0x10103ae54 */
+    uint64_t t_ae5c = (uint64_t)_objc_retainAutoreleasedReturnValue(r_ae54);  /* 0x10103ae5c */
+    id r_ae68 = [t_ae5c makeKeyAndVisible:t_ae0c];  /* 0x10103ae68 */
+    _objc_release(t_ae5c);  /* 0x10103ae70 */
+    uint64_t t_aee8 = (uint64_t)_objc_alloc([Qm7Vx2Lp9R class], @selector(makeKeyAndVisible), t_ae0c);  /* 0x10103aee8 */
+    id r_af00 = [0x400800000000023a mainScreen:t_ae0c];  /* 0x10103af00 */
+    uint64_t t_af08 = (uint64_t)_objc_retainAutoreleasedReturnValue(r_af00);  /* 0x10103af08 */
+    id r_af18 = [t_af08 bounds:t_ae0c];  /* 0x10103af18 */
+    id r_af28 = [t_aee8 initWithFrame:t_ae0c];  /* 0x10103af28 */
+    id r_af40 = [self setWindow:r_af28];  /* 0x10103af40 */
+    _objc_release(r_af28);  /* 0x10103af48 */
+    _objc_release(t_af08);  /* 0x10103af50 */
+    uint64_t t_af5c = (uint64_t)_objc_alloc_init([BYG6trFgTr5X class], @selector(setWindow:), r_af28);  /* 0x10103af5c */
+    id r_af70 = objc_msgSend(self, t_af08);  /* 0x10103af70 */
+    uint64_t t_af78 = (uint64_t)_objc_retainAutoreleasedReturnValue(r_af70);  /* 0x10103af78 */
+    id r_af88 = [t_af78 setRootViewController:t_af5c];  /* 0x10103af88 */
+    _objc_release(t_af78);  /* 0x10103af90 */
+    _objc_release(t_af5c);  /* 0x10103af98 */
+    id r_afa4 = objc_msgSend(self, t_af08);  /* 0x10103afa4 */
+    uint64_t t_afac = (uint64_t)_objc_retainAutoreleasedReturnValue(r_afa4);  /* 0x10103afac */
+    id r_afb8 = [t_afac makeKeyAndVisible:t_af5c];  /* 0x10103afb8 */
+    _objc_release(t_afac);  /* 0x10103afc0 */
+    *(uint64_t *)(frame + 0x60) = 0x0;  /* 0x10103afc4 */
+    goto L_10103b074;  /* dispatch[0] */  /* 0x10103afd4 */
+    return 0x1;  /* 0x10103aff8 */
+    /* 0x10103b018: umull x10, w10, w11 */
+    *(uint64_t *)(frame + 0x90) = ((0x0 & ~ 0x9c48e501) & 0xf836e555 != 0x32edc59c ? 1 : 0);  /* 0x10103b04c */
+    uint64_t v11_b054 = *(uint64_t *)((*(uint64_t *)(dispatch_table_101e8f468[0x0] + 0x10)) + ((0x0 & ~ 0x9c48e501) & 0xf836e555 != 0x32edc59c ? 1 : 0));  /* 0x10103b054 */
+    goto *(v11_b054);  /* unresolved indirect jump */  /* 0x10103b05c */
+    *(uint64_t *)(frame + 0x80) = *(uint8_t *)(0x102083000 + 0xd10);  /* 0x10103b060 */
+    goto *(*(uint64_t *)((*(uint64_t *)(dispatch_table_101e8f468[0x0])) + *(uint8_t *)(0x102083000 + 0xd10)));  /* unresolved indirect jump */  /* 0x10103b070 */
+    /* 0x10103b0a8: umull x11, w11, w12 */
+    uint64_t v13_b0c8 = (0x8f519b1c / 0xe26ca44e) >> 0x3d & 0xfffffffd | ~ 0xb92a2d8b * (0x8f519b1c / 0xe26ca44e) >> 0x3d & 0xfffffffd & ~ 0xb92a2d8b;  /* 0x10103b0c8 */
+    uint64_t v11_b0d4 = (0x8f519b1c / 0xe26ca44e) >> 0x3d & 0xfffffffd | 0xb92a2d8b madd (0x8f519b1c / 0xe26ca44e) >> 0x3d & 0xfffffffd & 0xb92a2d8b;  /* 0x10103b0d4 */
+    *(uint64_t *)(frame + 0x160) = (v11_b0d4 < 0x3959bffd ? 1 : 0);  /* 0x10103b0e8 */
+    *(uint64_t *)(frame + 0x150) = 0x1;  /* 0x10103b14c */
+    goto *(*(uint64_t *)((*(uint64_t *)(frame + 0x154)) + 0x1));  /* unresolved indirect jump */  /* 0x10103b15c */
+}
+

@@ -1,0 +1,103 @@
+UNVERIFIED MECHANICAL TRANSCRIPT: not buildable source or an equivalent implementation.
+Original archive member: AXPro-src-full/AXPro/Classes/mjh763hgxc.m
+Original IMP: 0x1016ef284
+
+- (void)configureHUDInteractionCanvas:(id)configureHUDInteractionCanvas compactAnchorView:(id)compactAnchorView
+{
+    uint8_t frame[0xa0];
+    uint64_t r_f334;
+    uint64_t r_f348;
+    uint64_t r_f368;
+    uint64_t r_f388;
+    uint64_t r_f39c;
+    uint64_t r_f3bc;
+    uint64_t r_f3d8;
+    uint64_t r_f3ec;
+    uint64_t r_f400;
+    uint64_t r_f414;
+    uint64_t r_f428;
+    uint64_t r_f43c;
+    uint64_t r_f454;
+    uint64_t r_f468;
+    uint64_t r_f490;
+    uint64_t r_f4a4;
+    uint64_t r_f4bc;
+    uint64_t r_f4d4;
+    uint64_t r_f4f0;
+    uint64_t t_f31c;
+    uint64_t t_f324;
+    uint64_t t_f370;
+    uint64_t t_f3a4;
+    uint64_t t_f42c;
+    uint64_t t_f440;
+    uint64_t t_f458;
+    uint64_t t_f4c4;
+    uint64_t t_f4dc;
+    uint64_t v14_f5d0;
+L_1016ef284:;
+    *(uint64_t *)(frame + 0x44) = 0x102079b70;  /* 0x1016ef2ac */
+    /* 0x1016ef2b4: ccmp x3, #0, #4, ne */
+    *(uint64_t *)(frame + 0x40) = (configureHUDInteractionCanvas != 0x0 ? 1 : 0);  /* 0x1016ef2bc */
+    *(uint64_t *)(frame + 0x34) = 0x102078d30;  /* 0x1016ef2cc */
+    *(uint64_t *)(frame + 0x30) = 0x2f;  /* 0x1016ef2d4 */
+    *(uint64_t *)(frame + 0x24) = 0x102079b80;  /* 0x1016ef2e0 */
+    *(uint64_t *)(frame + 0x14) = 0x102079b90;  /* 0x1016ef2ec */
+    *(uint64_t *)(frame + 0x4) = 0x102078d30;  /* 0x1016ef2f0 */
+    *(uint64_t *)(frame + 0x0) = 0x30;  /* 0x1016ef2f8 */
+    if ((configureHUDInteractionCanvas != 0x0 ) goto L_1016ef304;  /* 0x1016ef300 */
+    goto L_1016ef514;  /* 0x1016ef300 */
+    uint64_t t_f31c = (uint64_t)_objc_retain(compactAnchorView);  /* 0x1016ef31c */
+    uint64_t t_f324 = (uint64_t)_objc_retain(configureHUDInteractionCanvas);  /* 0x1016ef324 */
+    id r_f334 = objc_msgSend(self, x22);  /* 0x1016ef334 */
+    id r_f348 = [self setHudCompactAnchorView:compactAnchorView];  /* 0x1016ef348 */
+    _objc_release(compactAnchorView);  /* 0x1016ef350 */
+    id r_f368 = objc_msgSend(0x400800000000025f, compactAnchorView);  /* 0x1016ef368 */
+    uint64_t t_f370 = (uint64_t)_objc_retainAutoreleasedReturnValue(r_f368);  /* 0x1016ef370 */
+    id r_f388 = [self setHudActivePointerIDs:t_f370];  /* 0x1016ef388 */
+    _objc_release(t_f370);  /* 0x1016ef390 */
+    id r_f39c = objc_msgSend(0x400800000000025f, compactAnchorView);  /* 0x1016ef39c */
+    uint64_t t_f3a4 = (uint64_t)_objc_retainAutoreleasedReturnValue(r_f39c);  /* 0x1016ef3a4 */
+    id r_f3bc = [self setHudActiveGeometryTransitionIDs:t_f3a4];  /* 0x1016ef3bc */
+    _objc_release(t_f3a4);  /* 0x1016ef3c4 */
+    id r_f3d8 = [self setHudContentRequiresFullScreen:0x0];  /* 0x1016ef3d8 */
+    id r_f3ec = [self setHudGeometryTransitionGeneration:0x0];  /* 0x1016ef3ec */
+    id r_f400 = [self setHudInteractionGeometryConfigured:0x1];  /* 0x1016ef400 */
+    id r_f414 = [self setHudCompactGeometryApplied:0x0];  /* 0x1016ef414 */
+    id r_f428 = objc_msgSend(configureHUDInteractionCanvas, t_f3a4);  /* 0x1016ef428 */
+    uint64_t t_f42c = (uint64_t)_CGRectGetWidth(r_f428, t_f3a4, 0x0);  /* 0x1016ef42c */
+    /* 0x1016ef430: fmov d8, d0 */
+    id r_f43c = objc_msgSend(configureHUDInteractionCanvas, t_f3a4);  /* 0x1016ef43c */
+    uint64_t t_f440 = (uint64_t)_CGRectGetHeight(r_f43c, t_f3a4, 0x0);  /* 0x1016ef440 */
+    /* 0x1016ef444: fcmp d8, d0 */
+    /* 0x1016ef448: fcsel d8, d8, d0, mi */
+    id r_f454 = objc_msgSend(configureHUDInteractionCanvas, t_f3a4);  /* 0x1016ef454 */
+    uint64_t t_f458 = (uint64_t)_CGRectGetWidth(r_f454, t_f3a4, 0x0);  /* 0x1016ef458 */
+    /* 0x1016ef45c: fmov d9, d0 */
+    id r_f468 = objc_msgSend(configureHUDInteractionCanvas, t_f3a4);  /* 0x1016ef468 */
+    _CGRectGetHeight(r_f468, t_f3a4, 0x0);  /* 0x1016ef46c */
+    /* 0x1016ef470: fcmp d9, d0 */
+    /* 0x1016ef474: fcsel d3, d0, d9, mi */
+    /* 0x1016ef480: movi d0, #0000000000000000 */
+    /* 0x1016ef484: movi d1, #0000000000000000 */
+    /* 0x1016ef48c: fmov d2, d8 */
+    id r_f490 = [self setHudSurfaceBounds:0x0];  /* 0x1016ef490 */
+    id r_f4a4 = [configureHUDInteractionCanvas setAutoresizingMask:0x0];  /* 0x1016ef4a4 */
+    _objc_release(configureHUDInteractionCanvas);  /* 0x1016ef4ac */
+    id r_f4bc = [self rootViewController:0x0];  /* 0x1016ef4bc */
+    uint64_t t_f4c4 = (uint64_t)_objc_retainAutoreleasedReturnValue(r_f4bc);  /* 0x1016ef4c4 */
+    id r_f4d4 = [t_f4c4 view:0x0];  /* 0x1016ef4d4 */
+    uint64_t t_f4dc = (uint64_t)_objc_retainAutoreleasedReturnValue(r_f4d4);  /* 0x1016ef4dc */
+    id r_f4f0 = [t_f4dc setClipsToBounds:0x1];  /* 0x1016ef4f0 */
+    _objc_release(t_f4dc);  /* 0x1016ef4f8 */
+    _objc_release(t_f4c4);  /* 0x1016ef500 */
+    [self hudReconcileInteractionGeometry:0x1];  /* 0x1016ef510 */
+    *(uint64_t *)(frame + 0x20) = ((0xfd957bfe & ~ 0x4f54fb54) - (0x4f54fb54 & ~ 0xfd957bfe) - 0xefc25759 & 0x29d7989 != 0x41222079 ? 1 : 0);  /* 0x1016ef574 */
+    /* 0x1016ef5c4: eon w14, w14, w9 */
+    uint64_t v14_f5d0 = (0x400e600 | (0x73ad0fb1632e640 & ~ 0xe405efb0)) + (0x6767fea9 & ~ (0x400e600 | (0x73ad0fb1632e640 & ~ 0xe405efb0)) - 0x6767fea9);  /* 0x1016ef5d0 */
+    /* 0x1016ef5d4: umull x14, w14, w12 */
+    *(uint64_t *)(frame + 0x10) = ((v14_f5d0 >> 0x3a) != 0x7107ef22 ? 1 : 0);  /* 0x1016ef5e4 */
+    if (((v14_f5d0 >> 0x3a) != 0x7107ef22 ) goto L_1016ef5f8;  /* 0x1016ef5f4 */
+    goto L_1016ef590;  /* 0x1016ef5f4 */
+    return 0;  /* 0x1016ef610 */
+}
+

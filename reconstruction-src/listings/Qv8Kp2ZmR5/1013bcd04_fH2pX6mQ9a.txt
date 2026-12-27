@@ -1,0 +1,360 @@
+0x1013bcd04: pacibsp  
+0x1013bcd08: stp      x28, x27, [sp, #-0x60]!
+0x1013bcd0c: stp      x26, x25, [sp, #0x10]
+0x1013bcd10: stp      x24, x23, [sp, #0x20]
+0x1013bcd14: stp      x22, x21, [sp, #0x30]
+0x1013bcd18: stp      x20, x19, [sp, #0x40]
+0x1013bcd1c: stp      x29, x30, [sp, #0x50]
+0x1013bcd20: add      x29, sp, #0x50
+0x1013bcd24: sub      sp, sp, #0x120
+0x1013bcd28: mov      x19, sp
+0x1013bcd2c: add      x27, x19, #0x88
+0x1013bcd30: adrp     x8, #0x101930000
+0x1013bcd34: ldr      x8, [x8, #0xeb8]   ; global 0x101930eb8
+0x1013bcd38: ldr      x8, [x8]
+0x1013bcd3c: stur     x8, [x29, #-0x60]
+0x1013bcd40: adrp     x8, #0x101fa4000
+0x1013bcd44: add      x8, x8, #0x700   ; global 0x101fa4700
+0x1013bcd48: str      x8, [x27, #0x80]
+0x1013bcd4c: adrp     x8, #0x102083000
+0x1013bcd50: add      x8, x8, #0xeec   ; global 0x102083eec
+0x1013bcd54: ldapr    w9, [x8]
+0x1013bcd58: cmp      w9, #0
+0x1013bcd5c: cset     w9, eq
+0x1013bcd60: stur     w9, [x29, #-0x6c]
+0x1013bcd64: ldr      x10, [x27, #0x80]
+0x1013bcd68: ldr      x9, [x10, w9, uxtw #3]
+0x1013bcd6c: adrp     x10, #0x101fa2000
+0x1013bcd70: add      x10, x10, #0xae0   ; global 0x101fa2ae0
+0x1013bcd74: str      x10, [x27, #0x70]
+0x1013bcd78: mov      w11, #3
+0x1013bcd7c: stur     w11, [x29, #-0x7c]
+0x1013bcd80: adrp     x11, #0x101fa4000
+0x1013bcd84: add      x11, x11, #0x710   ; global 0x101fa4710
+0x1013bcd88: str      x11, [x27, #0x60]
+0x1013bcd8c: adrp     x11, #0x101fa4000
+0x1013bcd90: add      x11, x11, #0x720   ; global 0x101fa4720
+0x1013bcd94: str      x11, [x27, #0x50]
+0x1013bcd98: adrp     x11, #0x101fa4000
+0x1013bcd9c: add      x11, x11, #0x730   ; global 0x101fa4730
+0x1013bcda0: str      x11, [x27, #0x40]
+0x1013bcda4: adrp     x11, #0x101fa4000
+0x1013bcda8: add      x11, x11, #0x740   ; global 0x101fa4740
+0x1013bcdac: str      x11, [x27, #0x30]
+0x1013bcdb0: str      x10, [x27, #0x20]
+0x1013bcdb4: mov      w11, #8
+0x1013bcdb8: str      w11, [x19, #0xa4]
+0x1013bcdbc: adrp     x11, #0x101fa4000
+0x1013bcdc0: add      x11, x11, #0x750   ; global 0x101fa4750
+0x1013bcdc4: str      x11, [x27, #0x10]
+0x1013bcdc8: adrp     x11, #0x101fa4000
+0x1013bcdcc: add      x11, x11, #0x760   ; global 0x101fa4760
+0x1013bcdd0: str      x11, [x27]
+0x1013bcdd4: str      x10, [x19, #0x78]
+0x1013bcdd8: mov      w11, #0xb
+0x1013bcddc: str      w11, [x19, #0x74]
+0x1013bcde0: adrp     x11, #0x101fa4000
+0x1013bcde4: add      x11, x11, #0x770   ; global 0x101fa4770
+0x1013bcde8: str      x11, [x19, #0x68]
+0x1013bcdec: adrp     x11, #0x101fa4000
+0x1013bcdf0: add      x11, x11, #0x780   ; global 0x101fa4780
+0x1013bcdf4: str      x11, [x19, #0x58]
+0x1013bcdf8: str      x10, [x19, #0x48]
+0x1013bcdfc: mov      w11, #0xe
+0x1013bce00: str      w11, [x19, #0x44]
+0x1013bce04: adrp     x11, #0x101fa4000
+0x1013bce08: add      x11, x11, #0x790   ; global 0x101fa4790
+0x1013bce0c: str      x11, [x19, #0x38]
+0x1013bce10: adrp     x11, #0x101fa4000
+0x1013bce14: add      x11, x11, #0x7a0   ; global 0x101fa47a0
+0x1013bce18: str      x11, [x19, #0x28]
+0x1013bce1c: str      x10, [x19, #0x18]
+0x1013bce20: mov      w11, #0x11
+0x1013bce24: str      w11, [x19, #0x14]
+0x1013bce28: str      x10, [x19, #8]
+0x1013bce2c: mov      w10, #0x12
+0x1013bce30: str      w10, [x19, #4]
+0x1013bce34: mov      x17, #0x3ede
+0x1013bce38: braa     x9, x17
+0x1013bce3c: adrp     x9, #0x101f9f000
+0x1013bce40: add      x9, x9, #0xd26   ; global 0x101f9fd26
+0x1013bce44: ldrb     w10, [x9]
+0x1013bce48: mov      w11, #0x86
+0x1013bce4c: eor      w10, w10, w11
+0x1013bce50: adrp     x11, #0x101f9f000
+0x1013bce54: add      x11, x11, #0xd32   ; global 0x101f9fd32
+0x1013bce58: strb     w10, [x11]
+0x1013bce5c: ldrb     w10, [x9, #1]
+0x1013bce60: mov      w12, #0xd8
+0x1013bce64: eor      w10, w10, w12
+0x1013bce68: strb     w10, [x11, #1]
+0x1013bce6c: ldrb     w10, [x9, #2]
+0x1013bce70: mov      w12, #0xcd
+0x1013bce74: bic      w12, w12, w10
+0x1013bce78: mov      w13, #0x32
+0x1013bce7c: and      w10, w10, w13
+0x1013bce80: orr      w10, w12, w10
+0x1013bce84: strb     w10, [x11, #2]
+0x1013bce88: ldrb     w10, [x9, #3]
+0x1013bce8c: mvn      w10, w10
+0x1013bce90: strb     w10, [x11, #3]
+0x1013bce94: ldrb     w10, [x9, #4]
+0x1013bce98: and      w12, w10, #0xffffffcf
+0x1013bce9c: sub      w10, w10, w12, lsl #1
+0x1013bcea0: add      w10, w10, #0x4f
+0x1013bcea4: strb     w10, [x11, #4]
+0x1013bcea8: ldrb     w10, [x9, #5]
+0x1013bceac: mov      w12, #0xec
+0x1013bceb0: eor      w10, w10, w12
+0x1013bceb4: strb     w10, [x11, #5]
+0x1013bceb8: ldrb     w10, [x9, #6]
+0x1013bcebc: mvn      w12, w10
+0x1013bcec0: and      w10, w10, #0x22222222
+0x1013bcec4: and      w12, w12, #0xdddddddd
+0x1013bcec8: orr      w10, w10, w12
+0x1013bcecc: mvn      w10, w10
+0x1013bced0: strb     w10, [x11, #6]
+0x1013bced4: ldrb     w10, [x9, #7]
+0x1013bced8: eor      w10, w10, #0xffffffe7
+0x1013bcedc: strb     w10, [x11, #7]
+0x1013bcee0: ldrb     w10, [x9, #8]
+0x1013bcee4: mov      w12, #0x45
+0x1013bcee8: eor      w10, w10, w12
+0x1013bceec: strb     w10, [x11, #8]
+0x1013bcef0: ldrb     w10, [x9, #9]
+0x1013bcef4: mov      w12, #0xa0
+0x1013bcef8: eor      w10, w10, w12
+0x1013bcefc: strb     w10, [x11, #9]
+0x1013bcf00: ldrb     w10, [x9, #0xa]
+0x1013bcf04: eor      w10, w10, #0xffffffc7
+0x1013bcf08: strb     w10, [x11, #0xa]
+0x1013bcf0c: ldrb     w9, [x9, #0xb]
+0x1013bcf10: mov      w10, #4
+0x1013bcf14: bic      w10, w10, w9
+0x1013bcf18: and      w9, w9, #0xfffffffb
+0x1013bcf1c: orr      w9, w10, w9
+0x1013bcf20: strb     w9, [x11, #0xb]
+0x1013bcf24: adrp     x9, #0x101f9f000
+0x1013bcf28: add      x9, x9, #0xd20   ; global 0x101f9fd20
+0x1013bcf2c: ldrb     w10, [x9]
+0x1013bcf30: mov      w11, #0x4e
+0x1013bcf34: eor      w10, w10, w11
+0x1013bcf38: adrp     x11, #0x101f9f000
+0x1013bcf3c: add      x11, x11, #0xd23   ; global 0x101f9fd23
+0x1013bcf40: strb     w10, [x11]
+0x1013bcf44: ldrb     w10, [x9, #1]
+0x1013bcf48: mov      w12, #0x4a
+0x1013bcf4c: eor      w10, w10, w12
+0x1013bcf50: strb     w10, [x11, #1]
+0x1013bcf54: ldrb     w9, [x9, #2]
+0x1013bcf58: mov      w10, #0xe2
+0x1013bcf5c: eor      w9, w9, w10
+0x1013bcf60: strb     w9, [x11, #2]
+0x1013bcf64: mov      w9, #1
+0x1013bcf68: stlr     w9, [x8]
+0x1013bcf6c: sub      x25, sp, #1, lsl #12
+0x1013bcf70: mov      sp, x25
+0x1013bcf74: sub      x23, sp, #1, lsl #12
+0x1013bcf78: mov      sp, x23
+0x1013bcf7c: sub      x24, sp, #0x10
+0x1013bcf80: mov      sp, x24
+0x1013bcf84: sub      x22, sp, #0x40
+0x1013bcf88: mov      sp, x22
+0x1013bcf8c: sub      x21, sp, #0x40
+0x1013bcf90: mov      sp, x21
+0x1013bcf94: sub      x20, sp, #0x40
+0x1013bcf98: mov      sp, x20
+0x1013bcf9c: bl       #0x101415d48
+0x1013bcfa0: mov      x8, x0
+0x1013bcfa4: mov      w0, #0
+0x1013bcfa8: stur     w8, [x29, #-0x8c]
+0x1013bcfac: ldr      x9, [x27, #0x60]
+0x1013bcfb0: ldr      x8, [x9, w8, uxtw #3]
+0x1013bcfb4: mov      x17, #0x3ede
+0x1013bcfb8: braa     x8, x17
+0x1013bcfbc: adrp     x28, #0x10193e000
+0x1013bcfc0: ldr      x0, [x28, #0x7b0]   ; global 0x10193e7b0
+0x1013bcfc4: adrp     x8, #0x10193d000
+0x1013bcfc8: ldr      x26, [x8, #0xaa0]   ; global 0x10193daa0
+0x1013bcfcc: adrp     x8, #0x10193c000
+0x1013bcfd0: ldr      x1, [x8, #0x960]   ; global 0x10193c960
+0x1013bcfd4: mov      x2, x26
+0x1013bcfd8: bl       #0x1018dae44  -> _objc_msgSend
+0x1013bcfdc: stur     w0, [x29, #-0x9c]
+0x1013bcfe0: ldr      x8, [x27, #0x50]
+0x1013bcfe4: ldr      x8, [x8, w0, uxtw #3]
+0x1013bcfe8: mov      x17, #0x3ede
+0x1013bcfec: braa     x8, x17
+0x1013bcff0: ldr      x0, [x28, #0x7b0]
+0x1013bcff4: mov      x1, x26
+0x1013bcff8: bl       #0x1018dae44  -> _objc_msgSend
+0x1013bcffc: stur     w0, [x29, #-0xac]
+0x1013bd000: ldr      x8, [x27, #0x40]
+0x1013bd004: ldr      x8, [x8, w0, uxtw #3]
+0x1013bd008: mov      w0, #1
+0x1013bd00c: mov      x17, #0x3ede
+0x1013bd010: braa     x8, x17
+0x1013bd014: movi     v0.2d, #0000000000000000
+0x1013bd018: str      q0, [x22, #0x30]
+0x1013bd01c: stur     q0, [x22, #0x21]
+0x1013bd020: stur     q0, [x22, #0x11]
+0x1013bd024: stur     q0, [x22, #1]
+0x1013bd028: stur     q0, [x21, #1]
+0x1013bd02c: stur     q0, [x21, #0x11]
+0x1013bd030: stur     q0, [x21, #0x21]
+0x1013bd034: str      q0, [x21, #0x30]
+0x1013bd038: stur     q0, [x20, #1]
+0x1013bd03c: stur     q0, [x20, #0x11]
+0x1013bd040: stur     q0, [x20, #0x21]
+0x1013bd044: str      q0, [x20, #0x30]
+0x1013bd048: strb     wzr, [x22]
+0x1013bd04c: strb     wzr, [x21]
+0x1013bd050: strb     wzr, [x20]
+0x1013bd054: bl       #0x1018daa94  -> _getpid
+0x1013bd058: mov      x1, x22
+0x1013bd05c: mov      w2, #0x40
+0x1013bd060: bl       #0x1018db034  -> _proc_name
+0x1013bd064: cmp      w0, #1
+0x1013bd068: cset     w8, lt
+0x1013bd06c: str      w8, [x19, #0xb4]
+0x1013bd070: ldr      x9, [x27, #0x30]
+0x1013bd074: ldr      x8, [x9, w8, uxtw #3]
+0x1013bd078: mov      x17, #0x3ede
+0x1013bd07c: braa     x8, x17
+0x1013bd080: strb     wzr, [x22]
+0x1013bd084: mov      w26, #0x1000
+0x1013bd088: mov      x0, x25
+0x1013bd08c: mov      w1, #0x1000
+0x1013bd090: bl       #0x1018da684  -> _bzero
+0x1013bd094: bl       #0x1018daa94  -> _getpid
+0x1013bd098: mov      x1, x25
+0x1013bd09c: mov      w2, #0x1000
+0x1013bd0a0: bl       #0x1018db044  -> _proc_pidpath
+0x1013bd0a4: cmp      w0, #0
+0x1013bd0a8: cset     w8, gt
+0x1013bd0ac: str      w8, [x19, #0x94]
+0x1013bd0b0: ldr      x9, [x27, #0x10]
+0x1013bd0b4: ldr      x8, [x9, w8, uxtw #3]
+0x1013bd0b8: mov      x17, #0x3ede
+0x1013bd0bc: braa     x8, x17
+0x1013bd0c0: mov      x0, x25
+0x1013bd0c4: mov      w1, #0x2f
+0x1013bd0c8: bl       #0x1018db2b4  -> _strrchr
+0x1013bd0cc: cmp      x0, #0
+0x1013bd0d0: csinc    x8, x25, x0, eq
+0x1013bd0d4: ldrb     w9, [x8]
+0x1013bd0d8: cmp      w9, #0
+0x1013bd0dc: cset     w9, eq
+0x1013bd0e0: str      w9, [x19, #0x84]
+0x1013bd0e4: ldr      x10, [x27]
+0x1013bd0e8: ldr      x9, [x10, w9, uxtw #3]
+0x1013bd0ec: mov      x17, #0x3ede
+0x1013bd0f0: braa     x9, x17
+0x1013bd0f4: str      x8, [sp, #-0x10]!
+0x1013bd0f8: adrp     x2, #0x101f9f000
+0x1013bd0fc: add      x2, x2, #0xd23   ; global 0x101f9fd23
+0x1013bd100: mov      x0, x21
+0x1013bd104: mov      w1, #0x40
+0x1013bd108: bl       #0x1018db1e4  -> _snprintf
+0x1013bd10c: add      sp, sp, #0x10
+0x1013bd110: mov      x0, x23
+0x1013bd114: mov      w1, #0x1000
+0x1013bd118: bl       #0x1018da684  -> _bzero
+0x1013bd11c: str      w26, [x24]
+0x1013bd120: mov      x0, x23
+0x1013bd124: mov      x1, x24
+0x1013bd128: bl       #0x1018da344  -> __NSGetExecutablePath
+0x1013bd12c: cmp      w0, #0
+0x1013bd130: cset     w8, eq
+0x1013bd134: str      w8, [x19, #0x64]
+0x1013bd138: ldr      x9, [x19, #0x68]
+0x1013bd13c: ldr      x8, [x9, w8, uxtw #3]
+0x1013bd140: mov      x17, #0x3ede
+0x1013bd144: braa     x8, x17
+0x1013bd148: mov      x0, x23
+0x1013bd14c: mov      w1, #0x2f
+0x1013bd150: bl       #0x1018db2b4  -> _strrchr
+0x1013bd154: cmp      x0, #0
+0x1013bd158: csinc    x8, x23, x0, eq
+0x1013bd15c: ldrb     w9, [x8]
+0x1013bd160: cmp      w9, #0
+0x1013bd164: cset     w9, eq
+0x1013bd168: str      w9, [x19, #0x54]
+0x1013bd16c: ldr      x10, [x19, #0x58]
+0x1013bd170: ldr      x9, [x10, w9, uxtw #3]
+0x1013bd174: mov      x17, #0x3ede
+0x1013bd178: braa     x9, x17
+0x1013bd17c: str      x8, [sp, #-0x10]!
+0x1013bd180: adrp     x2, #0x101f9f000
+0x1013bd184: add      x2, x2, #0xd23   ; global 0x101f9fd23
+0x1013bd188: mov      x0, x20
+0x1013bd18c: mov      w1, #0x40
+0x1013bd190: bl       #0x1018db1e4  -> _snprintf
+0x1013bd194: add      sp, sp, #0x10
+0x1013bd198: adrp     x8, #0x101f9f000
+0x1013bd19c: add      x8, x8, #0xd32   ; global 0x101f9fd32
+0x1013bd1a0: ldr      x9, [x22]
+0x1013bd1a4: ldr      x10, [x8]
+0x1013bd1a8: ldr      w11, [x22, #8]
+0x1013bd1ac: ldr      w8, [x8, #8]
+0x1013bd1b0: cmp      x9, x10
+0x1013bd1b4: ccmp     x11, x8, #0, eq
+0x1013bd1b8: cset     w8, eq
+0x1013bd1bc: str      w8, [x19, #0x34]
+0x1013bd1c0: ldr      x9, [x19, #0x38]
+0x1013bd1c4: ldr      x8, [x9, w8, uxtw #3]
+0x1013bd1c8: mov      w0, #1
+0x1013bd1cc: mov      x17, #0x3ede
+0x1013bd1d0: braa     x8, x17
+0x1013bd1d4: adrp     x8, #0x101f9f000
+0x1013bd1d8: add      x8, x8, #0xd32   ; global 0x101f9fd32
+0x1013bd1dc: ldr      x9, [x22]
+0x1013bd1e0: ldr      x10, [x8]
+0x1013bd1e4: ldr      w11, [x22, #8]
+0x1013bd1e8: ldr      w8, [x8, #8]
+0x1013bd1ec: cmp      x9, x10
+0x1013bd1f0: ccmp     x11, x8, #0, eq
+0x1013bd1f4: cset     w8, eq
+0x1013bd1f8: str      w8, [x19, #0x34]
+0x1013bd1fc: ldr      x9, [x19, #0x38]
+0x1013bd200: ldr      x8, [x9, w8, uxtw #3]
+0x1013bd204: mov      w0, #1
+0x1013bd208: mov      x17, #0x3ede
+0x1013bd20c: braa     x8, x17
+0x1013bd210: adrp     x8, #0x101f9f000
+0x1013bd214: add      x8, x8, #0xd32   ; global 0x101f9fd32
+0x1013bd218: ldr      x9, [x21]
+0x1013bd21c: ldr      x10, [x8]
+0x1013bd220: ldr      w11, [x21, #8]
+0x1013bd224: ldr      w12, [x8, #8]
+0x1013bd228: cmp      x9, x10
+0x1013bd22c: ccmp     x11, x12, #0, eq
+0x1013bd230: cset     w9, eq
+0x1013bd234: str      w9, [x19, #0x24]
+0x1013bd238: ldr      x10, [x19, #0x28]
+0x1013bd23c: ldr      x9, [x10, w9, uxtw #3]
+0x1013bd240: mov      x17, #0x3ede
+0x1013bd244: braa     x9, x17
+0x1013bd248: ldr      x9, [x20]
+0x1013bd24c: ldr      x10, [x8]
+0x1013bd250: ldr      w11, [x20, #8]
+0x1013bd254: ldr      w8, [x8, #8]
+0x1013bd258: cmp      x9, x10
+0x1013bd25c: ccmp     x11, x8, #0, eq
+0x1013bd260: cset     w0, eq
+0x1013bd264: b        #0x1013bd268
+0x1013bd268: ldur     x8, [x29, #-0x60]
+0x1013bd26c: adrp     x9, #0x101930000
+0x1013bd270: ldr      x9, [x9, #0xeb8]   ; global 0x101930eb8
+0x1013bd274: ldr      x9, [x9]
+0x1013bd278: cmp      x9, x8
+0x1013bd27c: b.ne     #0x1013bd2a0
+0x1013bd280: sub      sp, x29, #0x50
+0x1013bd284: ldp      x29, x30, [sp, #0x50]
+0x1013bd288: ldp      x20, x19, [sp, #0x40]
+0x1013bd28c: ldp      x22, x21, [sp, #0x30]
+0x1013bd290: ldp      x24, x23, [sp, #0x20]
+0x1013bd294: ldp      x26, x25, [sp, #0x10]
+0x1013bd298: ldp      x28, x27, [sp], #0x60
+0x1013bd29c: retab    
+0x1013bd2a0: bl       #0x1018da534  -> ___stack_chk_fail

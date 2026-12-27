@@ -1,0 +1,49 @@
+0x100d730bc: pacibsp  
+0x100d730c0: sub      sp, sp, #0x50
+0x100d730c4: stp      x22, x21, [sp, #0x20]
+0x100d730c8: stp      x20, x19, [sp, #0x30]
+0x100d730cc: stp      x29, x30, [sp, #0x40]
+0x100d730d0: add      x29, sp, #0x40
+0x100d730d4: mov      x19, x2
+0x100d730d8: mov      x20, x0
+0x100d730dc: adrp     x8, #0x101dba000
+0x100d730e0: add      x8, x8, #0x1d0   ; global 0x101dba1d0 '01�'
+0x100d730e4: str      x8, [sp, #0x18]
+0x100d730e8: mov      x0, x2
+0x100d730ec: bl       #0x1018daea4  -> _objc_retain
+0x100d730f0: adrp     x8, #0x10193e000
+0x100d730f4: ldr      x8, [x8, #0x9d0]   ; global 0x10193e9d0
+0x100d730f8: stp      x20, x8, [sp]
+0x100d730fc: adrp     x8, #0x10193c000
+0x100d73100: ldr      x1, [x8, #0xc28]   ; global 0x10193cc28
+0x100d73104: mov      x20, #0
+0x100d73108: mov      x0, sp
+0x100d7310c: bl       #0x1018dae54  -> _objc_msgSendSuper2
+0x100d73110: mov      x20, x0
+0x100d73114: cmp      x0, #0
+0x100d73118: cset     w8, eq
+0x100d7311c: str      w8, [sp, #0x14]
+0x100d73120: ldr      x9, [sp, #0x18]
+0x100d73124: ldr      x8, [x9, w8, uxtw #3]
+0x100d73128: mov      x17, #0x42e1
+0x100d7312c: braa     x8, x17
+0x100d73130: adrp     x8, #0x10193c000
+0x100d73134: ldr      x1, [x8, #0xca0]   ; global 0x10193cca0
+0x100d73138: mov      x0, x20
+0x100d7313c: mov      x2, x19
+0x100d73140: bl       #0x1018dae44  -> _objc_msgSend
+0x100d73144: mov      x0, x19
+0x100d73148: bl       #0x1018dae94  -> _objc_release
+0x100d7314c: mov      x0, x20
+0x100d73150: ldp      x29, x30, [sp, #0x40]
+0x100d73154: ldp      x20, x19, [sp, #0x30]
+0x100d73158: ldp      x22, x21, [sp, #0x20]
+0x100d7315c: add      sp, sp, #0x50
+0x100d73160: retab    
+0x100d73164: mov      x21, x0
+0x100d73168: mov      x0, x19
+0x100d7316c: bl       #0x1018dae94  -> _objc_release
+0x100d73170: mov      x0, x20
+0x100d73174: bl       #0x1018dae94  -> _objc_release
+0x100d73178: mov      x0, x21
+0x100d7317c: bl       #0x1018da354  -> __Unwind_Resume
